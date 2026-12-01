@@ -33,6 +33,14 @@ test("mobile docs navigation collapses to reveal the current lesson, then opens 
   const menu = page.locator(".docs-nav-mobile");
   await expect(menu).not.toHaveAttribute("open", "");
   await expect(menu.locator(":scope > summary")).toContainText("Paralel yollar");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(menu).toHaveAttribute("open", "");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(menu).not.toHaveAttribute("open", "");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(menu).toHaveAttribute("open", "");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(menu).not.toHaveAttribute("open", "");
   const heading = await page.locator(".docs-article h1").boundingBox();
   expect(heading.y).toBeLessThan(360);
   await menu.locator(":scope > summary").click();
