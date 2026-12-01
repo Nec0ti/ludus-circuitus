@@ -42,6 +42,8 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Son sürüm durumu
 
+- 2026-12-01: Paralel mantık örneği doğrudan Icarus fixture'ı ile doğrulanıyor; PR #64 (5a91f8c), PR CI 46741496403 ve Pages build/deploy 46741816331 başarılı. Atölye, paralel-yol dersi ve saat/yazmaç docs canlı rotaları HTTP 200 döndü. Doğrulama örnek devrenin sekiz giriş birleşimini kapsar; genel Verilog/FPGA veya öğrenme etkisi iddiası değildir.
+
 - 2026-12-01: Öğrenme sayfasında paralel yol çıkış tahmini ve atölyede tekrar akışı PR #60 ile eklendi (5038b2c). PR CI 46737030106, main Pages build/deploy 46737429707 başarılı; canlı /docs/paralel-yollar/ HTTP 200 ve yeni soru/link yayımlanmış HTML içinde doğrulandı. Bu öğrenme görevinin ürün adımıdır; öğrenci öğrenme etkisi ölçülmedi.
 - MVP'nin web uygulaması, Devre Atölyesi, altı modüllü başlangıç kursu ve yerel quiz'i GitHub Pages'te yayında. Teknik doğruluk benchmarkları ve Playwright kapıları geçmiştir; bunlar öğrenme etkisini kanıtlamaz.
 - Referans alınan son ana ürün yayını PR #43 (`f1d7f4b`). CI `45315138623` başarılı; Pages build/deploy tamamlandı. Son yayında Tanıtım, Dokümantasyon ve Devre Atölyesi rotaları HTTP 200 döndü.
