@@ -12,6 +12,7 @@ const el = (tag, className, text) => {
 const icons = { input: "IN", output: "OUT", constant: "#", and: "&", nand: "&○", or: "≥1", nor: "≥1○", xor: "=1", xnor: "=1○", not: "¬", mux: "MUX", signal: "SIG", register: "D" };
 const labels = { input: "GİRİŞ", output: "ÇIKIŞ", constant: "SABİT", and: "AND", nand: "NAND", or: "OR", nor: "NOR", xor: "XOR", xnor: "XNOR", not: "NOT", mux: "SEÇİCİ", signal: "ARA SİNYAL", register: "YAZMAÇ" };
 const storeKey = "ludus-circuitus-documents-v1";
+const activeStoreKey = "ludus-circuitus-active-document-v1";
 const maxImportBytes = 1024 * 1024;
 const snapToGrid = (value) => Math.round(value / 20) * 20;
 
@@ -128,6 +129,7 @@ function persist() {
   }
   try {
     localStorage.setItem(storeKey, JSON.stringify(documents));
+    localStorage.setItem(activeStoreKey, activeId);
     $("#save-state").innerHTML = "<i></i> Bu cihazda saklandı";
     return true;
   } catch {
@@ -317,6 +319,7 @@ function switchDocument(id) {
   pendingSource = null;
   state = { registers: projectState(activeDocument()), inputs: {}, tick: 0 };
   render();
+  persist();
 }
 
 function render() {
@@ -1186,7 +1189,9 @@ try {
     validateProject(saved);
     documents = saved;
     documents.forEach((doc) => snapBlueprintPositions(doc.bp));
-    activeId = documents[0].id;
+    let savedActiveId;
+    try { savedActiveId = localStorage.getItem(activeStoreKey); } catch {}
+    activeId = documents.some((doc) => doc.id === savedActiveId) ? savedActiveId : documents[0].id;
     state.registers = projectState(activeDocument());
   }
 } catch { recordError(ludusError("VL6001", "Yerel blueprint verisi okunamadı; kayıtlı içerik değiştirilmedi.")); announce("Yerel blueprint verisi okunamadı; kayıtlı içerik değiştirilmedi."); }
