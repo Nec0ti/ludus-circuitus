@@ -26,7 +26,7 @@ Gözlenen akışta quiz ve Atölye yalnızca izin verilen statik GET yollarını
 - `npm ci` başarılı; 0 npm açığı raporlandı.
 - `npm run build:css` ve `nix shell nixpkgs#jekyll -c jekyll build --destination _site` başarılı.
 - Nix Chromium ve `PLAYWRIGHT_PORT=4294` ile güncellenen `tests/e2e/privacy-flow.spec.mjs`: **1/1 geçti**; gözlenen bütün istek yolları açık statik izin listesindeydi.
-- `git diff --check` bu güncellemede başarılı. Tam E2E paketi çalıştırılmadı; PR CI sonucu, güncellenen başlık için ayrıca bekleniyor.
+- `git diff --check` bu güncellemede başarılı. Tam E2E paketi yerelde çalıştırılmadı; güncellenen test ve tam CI akışı PR #84 run `46765784143` üzerinde başarılı oldu.
 - Tarayıcı casusu bu test sunucusundan sayfa kodunun çıkarmaya çalıştığı istekleri görür; GitHub Pages/CDN erişim günlüklerini, tarayıcı eklentilerini, işletim sistemi ağ davranışını veya paylaşılan cihazdaki yerel dosya saklamasını denetlemez. Kullanıcı, Atölye'deki serbest dosya/blok adlarına kişisel bilgi yazabilir; bu içerik cihazda kalır.
 
 **Sonuç:** Bu incelemede quiz puanı/cevabı, ad/yaş veya oturum süresi için istemciden gönderim ya da kalıcı kayıt görülmedi. Atölye'nin beklenen blueprint saklaması cihaz içindedir. Bu, öğrenci denemesi izni veya KVKK uygunluk onayı değildir.

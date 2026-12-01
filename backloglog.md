@@ -885,4 +885,4 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 ## 2026-12-02 — Browser casusu inceleme düzeltmeleri
 
 - Bağımsız incelemede bulunan dört açıklık kapatıldı: istek casusu artık yalnız açıkça listelenen statik sayfa/asset yollarına izin veriyor; Atölye akışından sonra da IndexedDB boşluğu doğrulanıyor; beklenen localStorage anahtarlarının JSON değerleri, blueprint ad/şema/etkin kimlik ilişkisi ve quiz/katılımcı belirteçleri açısından denetleniyor; rapordaki doğrulama durumu gerçek komut sonucuyla tutarlı hale getirildi.
-- Güncel taban `bde694a` üzerine rebase edildi; #82 kayıtları korundu. Nix Chromium'da `PLAYWRIGHT_PORT=4294 npx playwright test tests/e2e/privacy-flow.spec.mjs`: 1/1 geçti. `git diff --check` geçti. Full PR CI bu kayıt hazırlanırken beklemede; katılımcı verisi kullanılmadı.
+- Güncel taban `bde694a` üzerine rebase edildi; #82 kayıtları korundu. Nix Chromium'da `PLAYWRIGHT_PORT=4294 npx playwright test tests/e2e/privacy-flow.spec.mjs`: 1/1 geçti. `git diff --check` geçti. PR #84 full CI run `46765784143` geçti (`npm test`, Verilog oracle'ları, Jekyll build ve tam Playwright E2E dahil); katılımcı verisi kullanılmadı.
