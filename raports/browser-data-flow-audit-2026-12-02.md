@@ -26,7 +26,7 @@ Quiz ve Atölye akışında sentetik taşıma denemeleri öncesinde yalnız izin
 - `npm ci` başarılı; 0 npm açığı raporlandı.
 - `npm run build:css` ve `nix shell nixpkgs#jekyll -c jekyll build --destination _site` başarılı.
 - Nix Chromium ve `PLAYWRIGHT_PORT=4298` ile güncellenen `tests/e2e/privacy-flow.spec.mjs`: **1/1 geçti**; normal quiz/Atölye akışında yalnız izinli statik yollar görüldü, sentetik EventSource/WebSocket denemeleri engellendi.
-- `git diff --check` bu güncellemede başarılı. Bu yeni transport ve nested-schema kontrollerinin PR CI doğrulaması güncel commit için bekleniyor; önceki CI run'ları bu değişiklikleri kapsamaz.
+- `git diff --check` bu güncellemede başarılı. Yeni transport ve nested-schema kontrolleri PR #84 full CI run `46767539493` üzerinde geçti (tam Playwright E2E dahil).
 - Tarayıcı casusu bu test sunucusundan sayfa kodunun çıkarmaya çalıştığı istekleri görür; GitHub Pages/CDN erişim günlüklerini, tarayıcı eklentilerini, işletim sistemi ağ davranışını veya paylaşılan cihazdaki yerel dosya saklamasını denetlemez. Kullanıcı, Atölye'deki serbest dosya/blok adlarına kişisel bilgi yazabilir; bu içerik cihazda kalır.
 
 **Sonuç:** Bu incelemede quiz puanı/cevabı, ad/yaş veya oturum süresi için istemciden gönderim ya da kalıcı kayıt görülmedi. Atölye'nin beklenen blueprint saklaması cihaz içindedir. Bu, öğrenci denemesi izni veya KVKK uygunluk onayı değildir.

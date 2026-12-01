@@ -891,4 +891,4 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 
 - İkinci bağımsız incelemenin açık bulguları giderildi: Chromium'da `BrowserContext.routeWebSocket` ile tüm WebSocket denemeleri sunucuya bağlanmadan kapatılıyor; EventSource resource type, URL izinli olsa bile kaydedilip abort ediliyor. E2E sentetik EventSource ve WebSocket denemelerinin engellendiğini de doğruluyor.
 - localStorage belgelerinin üst seviye blueprint, node, wire ve port yapısı kesin anahtar/tip denetimiyle doğrulanıyor; istenmeyen ek alan/payload reddediliyor. BP/node adları kullanıcı metni olarak kaldığından içerikleri taranmıyor; rapor bu sınıra göre daraltıldı.
-- `PLAYWRIGHT_PORT=4298 npx playwright test tests/e2e/privacy-flow.spec.mjs` Nix Chromium ile 1/1 geçti. `git diff --check` geçti. Bu ikinci düzeltme commitinin full PR CI sonucu beklemede; katılımcı verisi kullanılmadı.
+- `PLAYWRIGHT_PORT=4298 npx playwright test tests/e2e/privacy-flow.spec.mjs` Nix Chromium ile 1/1 geçti. `git diff --check` geçti. PR #84 full CI run `46767539493` başarılı (unit, Verilog, Jekyll ve tam Playwright E2E); katılımcı verisi kullanılmadı.
