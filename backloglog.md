@@ -704,6 +704,16 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Main Pages 46737429707 build/deploy başarılı. Canlı /docs/paralel-yollar/ HTTP 200; A=1 ve B=1 senaryosu ile atölye bağlantısı yayımlanmış HTML içinde doğrulandı.
 - Öğrenci katılımcısı/verisi yok; öğrenci öğrenme etkisi iddiası eklenmedi.
 
+## 2026-12-01 — Saat/yazmaç dersini gerçek Atölye akışına bağlama
+
+- `docs/saat-yazmac.md` içindeki indirilebilir tek bitlik `.bp` örneğine bağlanan gerçek tarayıcı E2E akışı eklendi. Playwright'ın temiz test bağlamındaki önceki `top.bp` korunurken `Yeni BP` açılır ve fixture yalnızca yeni belgeye içe aktarılır.
+- Browser E2E; import sonrası Q=X, reset ile 0, D=1 iken tik öncesi 0'ı tutma, tek yükselen kenarda 1'e geçme, D=0 iken sonraki tike kadar 1'i tutma ve sonraki tikte 0'a geçme davranışlarını, saat sayacını ve üretilen Verilog satırını doğruluyor. Doküman E2E'si fixture indirmesini ve Atölye bağlantısının yeni sekmede açılmasını da doğruluyor.
+- Dal güncel `origin/main` (`5a91f8c`, paralel örnek Icarus PR #64; bunun tabanında Undo/Redo PR #63 de var) üzerine güvenle rebase edildi. Backlog çakışması çözülürken main'deki Undo/Redo kaydı korundu; bu görevin başlangıç işareti eklendi.
+- Doğrulama: `npm run build:css`; `npm test` 30/30; `nix shell nixpkgs#iverilog -c npm run test:verilog`; `nix shell nixpkgs#jekyll -c jekyll build`; `PLAYWRIGHT_PORT=4189 ... npm run test:e2e -- --workers=2` 48/48 (güncel `5a91f8c` tabanına rebase sonrasında); `git diff --check`. İlk E2E denemesinde 4173 portundaki yerel sunucu testler sırasında bağlantıyı kesti; benzersiz portta tam paket başarıyla tekrarlandı.
+- Katılımcı verisi yok; E2E yalıtılmış Playwright bağlamında çalıştı ve test öncesi/açık `top.bp` kaydının korunmasını kontrol etti. Uygulama/Atölye editör kodu değiştirilmedi. Push yapılmadı.
+- İş commitleri (rebase sonrası): `ebe5f6c` (ders/fixture), `6f2c7a8` (ders linki E2E), `de85b2f` (fixture servis E2E), `26376ea` (gerçek import ve tik akışı). Düzeltme/izin konusu açık değil.
+
+
 ## 2026-12-01 — Paralel örnek oracle yayını
 
 - PR #64 ayrı Icarus test ve kanıt haritası özelliği olarak squash merge edildi: main 5a91f8c. Kaynak örnek 01_parallel_paths.v; sekiz A/B/C ikili birleşimi ortak B girişli AND/OR kolları ile bunların XOR çıkışını test ediyor.

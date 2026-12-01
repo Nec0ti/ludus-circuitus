@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 async function dragConnect(page, sourceName, targetName) {
   const source = page.getByRole("button", { name: sourceName, exact: true });
@@ -320,6 +321,54 @@ test("clocked registers change only on a manual tick; reset stays separate from 
   await expect(page.locator("#tick-count")).toHaveText("001");
   await page.getByRole("button", { name: "Yazmaçları sıfırla" }).click();
   await expect(page.locator("#sim-status")).toContainText("Yazmaç değerleri sıfırlandı");
+});
+
+test("register lesson import keeps the prior blueprint and demonstrates reset, hold and clock edges", async ({ page }) => {
+  await page.goto("/playground/");
+  await expect(page.getByRole("tab", { name: "top.bp" })).toBeVisible();
+  await expect(page.locator("#verilog-code")).toContainText("assign toplam = n_2;");
+
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await expect(page.locator("#file-name")).toHaveText("devre2.bp");
+  const fixture = await readFile(new URL("../../assets/examples/one-bit-register.bp", import.meta.url));
+  await page.locator("#import-file").setInputFiles({ name: "one-bit-register.bp", mimeType: "application/json", buffer: fixture });
+
+  await expect(page.locator("#file-name")).toHaveText("one-bit-register.bp");
+  await expect(page.getByRole("tab", { name: "top.bp" })).toBeVisible();
+  await expect(page.locator("#document-tabs .cad-tab-wrap")).toHaveCount(2);
+  await expect(page.locator("#verilog-code")).toContainText("always @(posedge clk or posedge reset)");
+
+  const input = page.locator("#variable-list .cad-variable.is-input");
+  const inputValue = input.locator(".cad-variable-value");
+  const outputs = page.locator("#variable-list .cad-variable:not(.is-input) .cad-variable-value");
+  const outputValue = outputs.nth(0);
+  const registerValue = outputs.nth(1);
+  await expect(inputValue).toHaveText("0");
+  await expect(outputValue).toHaveText("X");
+  await expect(registerValue).toHaveText("X");
+
+  await page.getByRole("button", { name: "Yazmaçları sıfırla" }).click();
+  await expect(outputValue).toHaveText("0");
+  await expect(registerValue).toHaveText("0");
+  await input.click();
+  await expect(inputValue).toHaveText("1");
+  await expect(outputValue).toHaveText("0");
+  await page.getByRole("button", { name: "Bir tik ilerle" }).click();
+  await expect(outputValue).toHaveText("1");
+  await expect(registerValue).toHaveText("1");
+  await expect(page.locator("#tick-count")).toHaveText("001");
+
+  await input.click();
+  await expect(inputValue).toHaveText("0");
+  await expect(outputValue).toHaveText("1");
+  await expect(registerValue).toHaveText("1");
+  await page.getByRole("button", { name: "Bir tik ilerle" }).click();
+  await expect(outputValue).toHaveText("0");
+  await expect(registerValue).toHaveText("0");
+  await expect(page.locator("#tick-count")).toHaveText("002");
+
+  await page.getByRole("tab", { name: "top.bp" }).click();
+  await expect(page.locator("#verilog-code")).toContainText("assign toplam = n_2;");
 });
 
 test("composes open .bp files through named module ports and keeps the project after reload", async ({ page }) => {
