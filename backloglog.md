@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — `.bp` içe aktarma ve yerel kayıt güven sınırı incelemesi
+
+- İncelenen kaynak tabanı `1c484b407d8fb90cfe00b8b8790c738169589585`; PR #87 sonrasında güvenlik incelemesindeki uygulama/test dosyalarının değişmediği doğrulandı. Ayrıntı [`raports/bp-import-trust-boundary-2026-12-02.md`](raports/bp-import-trust-boundary-2026-12-02.md) içinde.
+- Import boyut/JSON hataları, `VL6001`/`VL6002` ve validator kodları, önceki belgenin korunması, 8 BP / 500 düğüm / 2.000 bağlantı / 500 genişletilmiş düğüm sınırları, modül (`VL4003`) ve kombinasyonel döngü (`VL1004`), yerel kayıt hata yolu ve DOM metin kullanımı incelendi. Somut açık bulunmadı; bu kapsamlı güvenlik sertifikası değildir.
+- Snapshot üzerinde `npm test` 31/31 geçti. Yerel targeted Playwright koşulmadı: taze Jekyll çıktısı bulunmadı ve `bundle` komutu yoktu. Main Pages CI run `46771254576`, aynı `1c484b4` SHA'sında `npm test`, `npm run test:verilog`, `npm run test:e2e` dahil build/deploy adımlarını başarıyla tamamladı.
+- Rapor ve kayıt değişikliği docs-only olarak PR'a taşındı; PR CI sonucu izleniyor, birleştirme yapılmayacak. Bu görev uygulama kodunu, kullanıcı verisini veya localStorage içeriğini değiştirmedi.
+
 ## 2026-12-02 — Başlangıç incelemesi ve metamorfik oracle yayın kayıtları
 
 - GitHub kayıtlarıyla PR #82 merge SHA `bde694a817d4e23aaa3ba25b995a74ae3861b7c1` doğrulandı; PR CI run `46764720241` ve main Pages run `46765003006` başarılı. Oracle'ın kapsamı bir-bitlik yarım toplayıcı, dört giriş vektörü ve tek clock tick ile sınırlı.
