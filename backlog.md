@@ -4,6 +4,10 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
+### Devre Atölyesi güvenli düzenleme
+
+- [x] Geri al/yinele geçmişi eklendi: blok, kablo, konum, yeniden adlandırma ve açık `.bp` dosyası değişiklikleri 80 adımlık oturum geçmişinde tutuluyor; araç çubuğu, Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z ve Ctrl/Cmd+Y çalışıyor. E2E, kabloyu kaldırıp geri getirmeyi ve yenileme sonrasında kaydı doğruluyor. İzole dal: `feat/workbench-undo-redo`.
+
 ### Danışmanla netleştir
 
 - [ ] Danışman öğretmeni belirle; iki ekip üyesinin 2204-A lise/yaş uygunluğunu ve danışman koşullarını doğrula.

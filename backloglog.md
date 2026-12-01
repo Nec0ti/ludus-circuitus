@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-01 — Devre Atölyesi geri al/yinele
+
+- `playground/index.html` içine erişilebilir Geri al/Yinele kontrolleri eklendi. `assets/js/playground.mjs` blueprint belge dizisinin 80 adımlık geçmişini tutuyor; düzenleme, kablo, blok konumu, içe aktarma, yeniden adlandırma ve dosya yaşam döngüsü değişikliklerinde mevcut `persist()` sınırında durum yakalıyor. Undo/redo mevcut belge durumunu yeniden çizer ve localStorage kaydını günceller. Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z ve Ctrl/Cmd+Y destekleniyor; yazı alanlarında yerel metin düzenleme kısayollarına dokunulmuyor.
+- `tests/e2e/playground.spec.mjs` içinde yanlış kabloyu geri alma, yineleme, yeni değişiklikte redo dalının temizlenmesi ve yenileme ardından düzenlenmiş dosya/kablonun kalması için E2E senaryosu eklendi.
+- Kontroller: `npm test` 29/29; `npm run build:css`; `nix shell nixpkgs#jekyll -c jekyll build --destination _site`; odaklı geri al/yinele E2E 1/1; `git diff --check` başarılı. Tam Playwright turunda 45/46 geçti. Tek başarısız olan, değişiklikle ilgisiz mevcut “mobil atölyede dışa aktarma” testi; ayrı koşturunca da aynı şekilde download olayı gelmedi. Kalan doğrulama: bu mevcut mobil dışa aktarma testinin nedeni ayrıca incelensin.
+- Başlangıç SHA `a17d23e5fb320ad1c043d8157ab87e9638760618`; `feat/workbench-undo-redo` worktree dalında çalışıldı. Push/merge yapılmadı.
+
 ## 2026-11-22 — Çalışma alanının kurulması
 
 - `AGENTS.md`, `const.md`, `backlog.md`, `backloglog.md`, `notes.md`, `README.md` ve `raports/.gitkeep` oluşturuldu.
