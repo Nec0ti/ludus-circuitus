@@ -761,4 +761,10 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - İki E2E eklendi: localStorage yazımı zorlanarak hata verdiğinde başarı metninin hiç duyurulmadığı ve başarısızlık duyurusunun verildiği; ikinci sekmedeyken Yeni BP oluşturulup geri alınınca ikinci sekmenin tekrar etkin olduğu doğrulandı.
 - Adayın ayrı entegrasyon çalışma ağacı güncel `origin/main` `96bd548` üzerine alındı; `backloglog.md` çakışmasında #68 ve #70 yayın kayıtları korunarak birleştirildi. Yazarın çalışma ağacına dokunulmadı.
 - Güncel taban `96bd548` doğrulaması: `npm run build:css` (izlenen CSS değişmedi); `npm test` (30/30); `nix shell nixpkgs#iverilog -c npm run test:verilog` (paralel 8 vektör ve scalar/project/vector oracle'ları başarılı); `nix shell nixpkgs#jekyll -c jekyll build`; `PLAYWRIGHT_PORT=4191` ve Nix Chromium ile Playwright E2E (52/52); `git diff --check`.
-- Simülasyon durumu Undo/Redo sırasında sıfırlanması kapsam dışı kaldı; yerel belge saklama şeması değişmedi. Değişiklik ayrı PR olarak yayımlanacak.
+- Simülasyon durumu Undo/Redo sırasında sıfırlanması kapsam dışı kaldı; yerel belge saklama şeması değişmedi.
+
+## 2026-12-02 — Undo/Redo güvenilirlik yayını
+
+- PR #72 (`5a64571`) `persist()` hata sonucunun başarı diye duyurulmasını engelledi ve yeni blueprint geri alınınca önceki etkin sekmeyi geri yükledi. PR CI `46750055670` başarılı olduktan sonra squash merge edildi.
+- Main Pages build/deploy `46750375579` başarılı. Canlı `/playground/` HTTP 200 verdi. Tarayıcıda `Kaydet` başarı durum metni göründü; iki yeni BP açıp ikinci sekmeye geçtikten sonra üçüncüyü oluşturup Undo çalıştırınca silinen yeni sekme kaldırıldı ve `devre2.bp` yeniden etkin oldu.
+- PR öncesi güncel tabanda `npm test` 30/30, Icarus scalar/project/vector ve paralel oracle'ları, CSS/Jekyll ve Playwright E2E 52/52 geçti. Kişisel/öğrenci verisi kullanılmadı; bu teknik doğrulamadır, öğrenme sonucu değildir.
