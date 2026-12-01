@@ -15,7 +15,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 - [~] Kullanıcı önerilen bir birincil (paralel yolların çıktısını tahmin etme) ve iki ikincil (blok↔Verilog eşlemesi; clock/yazmaç davranışı) kazanımı kabul etti. Quiz aracı, puanlama ve araştırma yöntemi danışman/alan öğretmeni incelemesine açık.
 - [ ] Kullanıcının tahmini yaklaşık 20 erişilebilir katılımcı; sayı kesin değil ve güç analizi değildir. Danışmanla iki kola ayrılmanın uygunluğunu değerlendir; küçük/dengesiz örneklemde pilot ve sınırlı iddia seçeneğini kararlaştır.
 - [ ] Araştırma düzenini ve gönüllü davet biçimini danışman/okul ile seç: eşit süreli Ludus/metin-şema karşılaştırması veya uygun görülürse nedensellik iddiasız tek grup pilotu.
-- [ ] Quiz maddelerini, cevap anahtarını ve A/B formlarını danışman/alan öğretmeniyle gözden geçir. Mevcut `/quiz/` geri bildirimli bir ürün alıştırmasıdır; geçerliği kanıtlı araştırma aracı değildir ve doğrudan ön-test/son-test aracı olarak kullanılmamalıdır.
+- [~] Quiz maddeleri, A/B anahtarı, puanlama örnekleri ve ipucusuz oturum yönergesi danışman/alan öğretmeni incelemesi için taslaklandı: [`scoring-and-session-protocol-draft.md`](research/measurement/scoring-and-session-protocol-draft.md). Danışman/izin onayı, A/B anlaşılabilirlik ve eşdeğerlik değerlendirmesi bekliyor. Mevcut `/quiz/` geri bildirimli ürün alıştırmasıdır; doğrudan araştırma ön/son testi olarak kullanılmamalıdır.
 - [ ] Başvuru öncesi 2204-A çağrı sayfasındaki değerlendirme formlarının yeni dönem sürümünü ve 2027 TYBS yapay zekâ beyanının kapsamını yeniden kontrol et.
 
 ### İzin ve veri koruma

@@ -667,6 +667,15 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - PR #58 (`28c140f`) merge edildi. PR CI run [`45393047000`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/45393047000) Node, Jekyll ve Playwright kapılarını geçti; Pages main run [`45393398657`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/45393398657) build/deploy adımlarını tamamladı.
 - Canlı `https://nec0ti.github.io/ludus-circuitus/docs/errors/vl5001/` HTTP 200 döndürdü; hata kodu sidebar bağlantıları mevcut ve düzeltilmiş VL5001 yardım bağlantısı sayfada bulundu.
 - Yerel test/görsel denetimin ayrıntıları bu görevden önceki kayıtta; quiz/API ve araştırma kapsamı değişmedi.
+
+## 2026-12-01 — Ön/son ölçüm puanlama ve uygulama yönergesi taslağı
+
+- `research/measurement/learning-study.md` ve `quiz-blueprint.md` incelendi. Üç kazanım, sekiz madde/form eşlemesi, cevap anahtarı, temel 0/1 puan kuralı zaten kayıtlıydı; asıl boşluklar kontrollü uygulama yönergesi ve puanı bağımsız denetlemeyi sağlayacak somut örneklerdi.
+- `research/measurement/scoring-and-session-protocol-draft.md` eklendi; kazanım-madde eşlemesini, A/B harf anahtarını, toplam/alt puanları, iki varsayımsal hesap örneğini, geri bildirimsiz/ipucusuz oturum akışını, A/B sıra dengeleme önerisini ve danışman karar noktalarını kapsıyor. `learning-study.md` ve `quiz-blueprint.md` buraya bağlandı.
+- Doğrulama: `git diff --check` geçti. Node doğrulaması 16 form/anahtar karşılığını `quiz-data.mjs` ile denetledi; örnek yanıt dizisini ürün puanlayıcısıyla 5/8 (63/100), paralel 3/4, Verilog 1/2, yazmaç 1/2 olarak hesapladı. Uygulama kodu değişmedi; test paketi çalıştırılmadı.
+- Danışman/alan öğretmeni onayı, anlaşılabilirlik ve A/B form eşdeğerliği değerlendirmesi, veri eşleştirme kodu gerekliliği, süre/eksik yanıt kararı ve MEB/okul izin sınıflandırması açık. Taslak veri toplama veya etki kanıtı değildir; hiçbir katılımcı verisi eklenmedi.
+- Commitler: `8f1bd54`, `f7e9949`, `c3755b9`. Yayın/PR doğrulaması bekleniyor.
+
 # 2026-12-01 — TÜBİTAK kanıt haritası ve kısa demo
 
 - Eklenen research/tubitak/evidence-map.md: kod doğrulama iddialarını test dosyaları ve tekrar çalıştırma komutlarıyla eşledi; her birinin kanıtlamadığı noktaları belirtti.
