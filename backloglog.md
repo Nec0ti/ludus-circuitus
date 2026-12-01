@@ -734,7 +734,6 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Canlı /docs/saat-yazmac/ ve /assets/examples/one-bit-register.bp HTTP 200; ders HTML'de BP indirme ve yeni sekmede Devre Atölyesi bağlantısı bulundu.
 - Gerçek tarayıcı E2E önceki top.bp belgesini koruyarak örnek importunu, X başlangıcı/reset, D hold, iki tikte Q değerlerini ve Verilog/tick sayacı eşleşmesini kontrol eder. Full E2E 48/48.
 - Katılımcı veya kişisel veri yok; eğitim etkisi iddiası yok.
-
 ## 2026-12-02 — İlk derste ikilik basamak değerleri
 
 - Sıfırdan başlayan öğrenci için çok bitli ikilik örneklerin zorunlu önkoşulu eksikti: `1001` ve yarım toplayıcıdaki `10` için basamak değerleri açıklanmıyordu. `docs/dijital-sinyaller.md` artık sağdan sola 1, 2, 4, 8 basamaklarını, ikilik yazımı belirten küçük `₂` işaretini, `1001₂ = 8+1 = 9` ve `10₂ = 2` hesaplarını kısa biçimde anlatıyor ve sonraki yarım toplayıcı dersine bağlıyor.
@@ -742,7 +741,6 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Değişen içerik/test dosyaları: `docs/dijital-sinyaller.md`, `tests/e2e/docs.spec.mjs`. Başlangıç işi ve tamamlanma durumu backlog'da güncellendi.
 - Güncel `origin/main` `53eb595` üzerine rebase edildi; upstream #67 saat/yazmaç yayın kayıtları backlog ve backloglog'da korundu. Bu tabanda `npm test` 30/30; Icarus `npm run test:verilog` başarılı (8 paralel örnek vektörü ve genel scalar/vector/project oracle'ları); CSS build ve Jekyll build başarılı; Playwright 49/49; `git diff --check` başarılı. CSS build izlenen CSS dosyasında değişiklik oluşturmadı.
 - Kapsam: yalnız beş istenen temel ders sırası gözden geçirildi. `docs/saat-yazmac.md`, gezinme ve CSS değiştirilmedi. Öğrenci verisi ve öğrenme etkisi iddiası yok; danışman/izin konusu bu içerik görevinin dışında.
-
 ## 2026-12-02 — Başlangıç dersi yayını
 
 - PR #68 (`33ab652`) ilk dijital sinyaller dersine ikilik basamak değerleri açıklamasını ve içeriğin korunmasını sağlayan E2E denetimini ekledi. PR CI `46744731874` başarılı olduktan sonra squash ile birleştirildi.
@@ -755,3 +753,12 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - PR CI build `46747208813` 50/50 Playwright dahil tüm kapıları geçti. Main Pages build/deploy `46748300077` başarılı.
 - Canlı `/docs/` ve `/docs/paralel-yollar/` Chromium ile 390 px'de açıldı: menü ilk durumda kapalı, açıldığında temel ders grupları ve mevcut ders görünür, yatay taşma yok. Aynı sayfada viewport 1280 px'e büyütülünce menü açıldı, tekrar 390 px'e dönünce kapandı. Stil dosyası yüklendi; masaüstü ve mobil ekran görüntüleri görsel olarak incelendi.
 - Öğrenci verisi/öğrenme sonucu yok; bu kayıt yalnız yayın ve arayüz doğrulamasıdır.
+
+# 2026-12-02 — Devre Atölyesi Undo/Redo güvenilirlik düzeltmeleri
+
+- `persist()` artık yerel yazma sonucunu `true`/`false` döndürüyor; yalnız `saveLocal()` sonucu kullanıp doğru başarı/başarısızlık duyurusunu veriyor. Diğer tüm `persist()` çağıranları dönüş değerini kullanmıyor; belge depolama şeması aynı JSON belge dizisi olarak kaldı.
+- Oturum geçmişi girdileri belge listesi ve etkin belge kimliğini tutuyor. Normal sekme geçişi geçmiş adımı eklemeden mevcut belge durumunun etkin kimlik temelini güncelliyor; yeni BP geri alındığında önceki etkin sekme dönüyor.
+- İki E2E eklendi: localStorage yazımı zorlanarak hata verdiğinde başarı metninin hiç duyurulmadığı ve başarısızlık duyurusunun verildiği; ikinci sekmedeyken Yeni BP oluşturulup geri alınınca ikinci sekmenin tekrar etkin olduğu doğrulandı.
+- Adayın ayrı entegrasyon çalışma ağacı güncel `origin/main` `96bd548` üzerine alındı; `backloglog.md` çakışmasında #68 ve #70 yayın kayıtları korunarak birleştirildi. Yazarın çalışma ağacına dokunulmadı.
+- Güncel taban `96bd548` doğrulaması: `npm run build:css` (izlenen CSS değişmedi); `npm test` (30/30); `nix shell nixpkgs#iverilog -c npm run test:verilog` (paralel 8 vektör ve scalar/project/vector oracle'ları başarılı); `nix shell nixpkgs#jekyll -c jekyll build`; `PLAYWRIGHT_PORT=4191` ve Nix Chromium ile Playwright E2E (52/52); `git diff --check`.
+- Simülasyon durumu Undo/Redo sırasında sıfırlanması kapsam dışı kaldı; yerel belge saklama şeması değişmedi. Değişiklik ayrı PR olarak yayımlanacak.

@@ -15,6 +15,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 ### Devre Atölyesi güvenli düzenleme
 
 - [x] Geri al/yinele geçmişi eklendi: blok, kablo, konum, yeniden adlandırma ve açık `.bp` dosyası değişiklikleri 80 adımlık oturum geçmişinde tutuluyor; araç çubuğu, Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z ve Ctrl/Cmd+Y çalışıyor. E2E, kabloyu kaldırıp geri getirmeyi ve yenileme sonrasında kaydı doğruluyor. İzole dal: `feat/workbench-undo-redo`.
+- [x] Geri al/yinele güvenilirliği: yerel kayıt başarısızlığında Kaydet başarısızlığı duyuruyor; Yeni BP geri alındığında önceki etkin sekme korunuyor. İki E2E ve güncel ana dalda tam kontrol paketi geçti.
 
 ### Danışmanla netleştir
 

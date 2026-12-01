@@ -118,7 +118,7 @@ function renderConsole() {
 }
 
 function persist() {
-  const snapshot = JSON.stringify(documents);
+  const snapshot = JSON.stringify({ documents, activeId });
   if (!restoringHistory && snapshot !== historySnapshot) {
     undoHistory.push(historySnapshot);
     if (undoHistory.length > historyLimit) undoHistory.shift();
@@ -127,10 +127,12 @@ function persist() {
     updateHistoryControls();
   }
   try {
-    localStorage.setItem(storeKey, snapshot);
+    localStorage.setItem(storeKey, JSON.stringify(documents));
     $("#save-state").innerHTML = "<i></i> Bu cihazda saklandı";
+    return true;
   } catch {
     $("#save-state").textContent = "Yerel kayıt kullanılamıyor";
+    return false;
   }
 }
 
@@ -142,7 +144,7 @@ function updateHistoryControls() {
 }
 
 function restoreHistorySnapshot(snapshot) {
-  documents = JSON.parse(snapshot);
+  ({ documents, activeId } = JSON.parse(snapshot));
   if (!documents.some((doc) => doc.id === activeId)) activeId = documents[0].id;
   selectedIds.clear();
   selectedWire = null;
@@ -150,7 +152,7 @@ function restoreHistorySnapshot(snapshot) {
   wireDrag = null;
   cameraReady = false;
   state = { registers: projectState(activeDocument()), inputs: {}, tick: 0 };
-  historySnapshot = JSON.stringify(documents);
+  historySnapshot = JSON.stringify({ documents, activeId });
   restoringHistory = true;
   render();
   persist();
@@ -266,6 +268,8 @@ function positionTooltip(link) {
 
 function switchDocument(id) {
   stopSignalAnimation();
+  const history = JSON.parse(historySnapshot);
+  if (JSON.stringify(history.documents) === JSON.stringify(documents)) historySnapshot = JSON.stringify({ documents, activeId: id });
   activeId = id;
   selectedIds.clear();
   pendingSource = null;
@@ -813,7 +817,7 @@ function newDocument() {
   persist();
 }
 
-function saveLocal() { persist(); announce("Blueprint bu cihazda kaydedildi."); }
+function saveLocal() { announce(persist() ? "Blueprint bu cihazda kaydedildi." : "Blueprint bu cihazda kaydedilemedi."); }
 function exportBlueprint() {
   const doc = activeDocument();
   snapBlueprintPositions(doc.bp);
@@ -1139,7 +1143,7 @@ try {
     state.registers = projectState(activeDocument());
   }
 } catch { recordError(ludusError("VL6001", "Yerel blueprint verisi okunamadı; kayıtlı içerik değiştirilmedi.")); announce("Yerel blueprint verisi okunamadı; kayıtlı içerik değiştirilmedi."); }
-historySnapshot = JSON.stringify(documents);
+historySnapshot = JSON.stringify({ documents, activeId });
 undoHistory = [];
 redoHistory = [];
 updateHistoryControls();
