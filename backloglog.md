@@ -17,10 +17,9 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 
 ## 2026-12-02 — Fixture oracle'ında bağımsız beklenen iz
 
-- İncelemede önceki oracle'ın beklenen altı değeri aynı engine'den hesapladığı ve ortak kusuru kaçırabileceği saptandı. `tests/register-fixture-oracle.mjs`, beklenen izi sabit `I=x, Z=0, H=0, T=1, K=1, N=0` değerleriyle karşılaştırıyor; Verilog hâlâ tam `.bp` fixture'ı ile `generateVerilog` üzerinden üretiliyor.
-- `research/quality/benchmark-gates.md`, backlog ve bu kayıt, doğrulama iddiasını yalnız bu fixture/izle sınırlar. PR #76 için önceki CI run'ı `46755877425` ve head `317964eefb9871dddad41bdd943e6a7e05ceefd3` yalnız tarihsel olarak tutulmuştur; sabit iz değişikliği için tam kapılar ve yeni head CI çalıştırılacak.
-- Sabit iz düzeltmesinin tam yerel kapıları geçti: `npm test` 30/30; Icarus `npm run test:verilog` içindeki tüm gruplar; CSS ve Jekyll build; Chromium E2E 55/55; `git diff --check`. CSS build izlenen dosyayı değiştirmedi. Yeni oracle head'i push edilince GitHub `build` CI yeniden izlenecek.
-- Düzeltilmiş oracle head'i `1d1e9ca` için GitHub Actions run `46756498303` / `build` job `143033363122` başarılı (1m1s); CI E2E, Icarus ve diğer adımları geçti. PR `deploy` job `143034037588` PR etkinliğinde atlandı; Pages canlı kontrolü merge sonrasına ait. PR açık kaldı, merge edilmedi.
+- İncelemede önceki oracle'ın beklenen değerleri aynı engine'den hesapladığı ve clock yüksek fazındaki tutmayı sınamadığı saptandı. `tests/register-fixture-oracle.mjs` artık bağımsız sabit `I=x, Z=0, H=0, T=1, L=1, K=1, N=0` izini denetler; `L`, D=0 iken clock yüksekken tutmayı, `K` clock düşükken tutmayı gösterir. Verilog tam `.bp` fixture'ıyla `generateVerilog` üzerinden üretiliyor.
+- `research/quality/benchmark-gates.md`, backlog ve bu kayıt iddiayı yalnız bu fixture/izle sınırlar. Önceki CI run'ları `46755877425`, `46756498303` ve eski head'ler için tarihsel kayıttır.
+- Son değişiklikte tam yerel kapılar geçti: `npm test` 30/30; Icarus `npm run test:verilog` bütün grupları (fixture izi `I=x Z=0 H=0 T=1 L=1 K=1 N=0`); CSS build; Jekyll build; Chromium E2E 55/55; `git diff --check`. CSS çıktısı değişmedi. Yeni head CI'si push sonrası beklenecek; PR merge edilmeyecek.
 
 ## 2026-12-02 — Saat/yazmaç ders fixture'ı Icarus oracle'ı
 

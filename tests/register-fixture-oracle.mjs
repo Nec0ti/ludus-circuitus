@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { generateVerilog } from "../assets/js/engine.mjs";
 
 const blueprint = JSON.parse(await readFile(new URL("../assets/examples/one-bit-register.bp", import.meta.url), "utf8"));
-const expected = [["I", "x"], ["Z", "0"], ["H", "0"], ["T", "1"], ["K", "1"], ["N", "0"]];
+const expected = [["I", "x"], ["Z", "0"], ["H", "0"], ["T", "1"], ["L", "1"], ["K", "1"], ["N", "0"]];
 
 const testbench = `module register_fixture_tb;
 reg d=0, clk=0, reset=0;
@@ -16,8 +16,8 @@ initial begin
   #1; $display("I=%b", q);
   reset=1; #1; $display("Z=%b", q); reset=0;
   d=1; #1; $display("H=%b", q);
-  clk=1; #1; $display("T=%b", q); clk=0;
-  d=0; #1; $display("K=%b", q);
+  clk=1; #1; $display("T=%b", q);
+  d=0; #1; $display("L=%b", q); clk=0; #1; $display("K=%b", q);
   clk=1; #1; $display("N=%b", q);
   $finish;
 end
@@ -37,8 +37,8 @@ try {
   const run = spawnSync("vvp", [outputPath], { encoding: "utf8", timeout: 15000 });
   if (run.error) throw new Error(`Icarus vvp is required for this oracle: ${run.error.message}`);
   assert.equal(run.status, 0, run.stderr || "one-bit-register.bp oracle'ı çalıştırılamadı");
-  const actual = [...run.stdout.matchAll(/^([IZHTKN])=([01x]+)$/gm)].map(([, step, value]) => [step, value.toLowerCase()]);
-  assert.deepEqual(actual, expected, "one-bit-register.bp: X, reset, pre-edge hold, tick, hold, next tick");
+  const actual = [...run.stdout.matchAll(/^([IZHTLKN])=([01x]+)$/gm)].map(([, step, value]) => [step, value.toLowerCase()]);
+  assert.deepEqual(actual, expected, "one-bit-register.bp: X, reset, pre-edge hold, rising edge, high-phase hold, low-phase hold, next rising edge");
   console.log(`Icarus verified one-bit-register.bp: ${actual.map(([step, value]) => `${step}=${value}`).join(" ")}`);
 } finally {
   await rm(directory, { recursive: true, force: true });
