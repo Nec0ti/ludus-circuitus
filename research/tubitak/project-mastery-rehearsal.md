@@ -6,6 +6,8 @@
 
 ## Kısa canlı gösterim
 
+Üç dakikalık jüri akışının zamanlı sürümü ve teknik kanıt bağlantıları [evidence-map.md](evidence-map.md) içindedir.
+
 Bu sırayı ezberlenmiş sunum gibi değil, her adımın neyi gösterdiğini açıklayarak uygulayın:
 
 1. Devre Atölyesi'nde basit iki girişli bir devre açın veya kurun. A ve B değerlerini değiştirip iki çıkışı ayrı ayrı takip edin.
