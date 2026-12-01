@@ -39,6 +39,7 @@ test("docs open only the current chapter and keep mobile content near the first 
   await page.goto("/docs/bloklar/");
   await expect(page.locator(".docs-nav details[open]")).toHaveCount(1);
   const heading = await page.locator(".docs-article h1").boundingBox();
-  expect(heading.y).toBeLessThan(680);
+  expect(heading.y).toBeLessThan(360);
+  await page.locator(".docs-nav-mobile > summary").click();
   await expect(page.getByRole("link", { name: /Blok kataloğu/ })).toHaveAttribute("aria-current", "page");
 });

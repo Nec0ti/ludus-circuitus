@@ -11,6 +11,13 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Ana dala entegrasyon için ayrı release worktree'sinde 852e420 main birleştirildi; fixture/test içeriği değiştirilmedi, özgün iki commit korundu.
 - PR/CI sonucu bekleniyor. Öğrenci verisi, FPGA zamanlaması veya bütün Verilog diline yönelik iddia yok.
 
+## 2026-12-01 — Landing ve docs görsel kalite kapısı
+
+- 1440×900, 768×1024 ve 390×844 boyutlarında ana sayfa, docs ana sayfası ve `Paralel yollar` dersinin gerçek Chromium ekran görüntüleri incelendi. Ekran görüntüleri ve ölçümler `/tmp/ludus-visual-evidence/` altında saklandı.
+- Tek anlamlı kullanılabilirlik kusuru 390×844 docs ekranlarında bulundu: tüm navigasyon grupları açık kalıyor, menü yaklaşık 498 px yüksekliğe ulaşıyor ve `h1` y=619 px'de başlıyordu. Küçük ekranda varsayılan kapalı “Öğrenme yolu” açıklaması eklendi; etkin sayfa adı görünür ve kullanıcı isterse menüyü açabiliyor. Ders başlığı y=242 px'ye taşındı. Masaüstü ve tablet düzeni korundu.
+- Kontroller: `npm run build:css`; Jekyll build; `npm test` 29/29; tam E2E 47/47; dokuz ekranın hepsinde `scrollWidth == viewport width`; `git diff --check` başarılı. Masaüstü/tablet docs h1 y=157 px, mobil docs h1 y=242 px.
+- Değişiklikler ayrı `review/landing-docs-visual-2026-12-01` worktree dalında hazırlandı; push yapılmadı. Diğer ekranlarda yüksek etkili hizalama, kırpılma, okuma süresi ya da öğrenme akışı kusuru görülmedi.
+
 ## 2026-12-01 — Devre Atölyesi geri al/yinele
 
 - `playground/index.html` içine erişilebilir Geri al/Yinele kontrolleri eklendi. `assets/js/playground.mjs` blueprint belge dizisinin 80 adımlık geçmişini tutuyor; düzenleme, kablo, blok konumu, içe aktarma, yeniden adlandırma ve dosya yaşam döngüsü değişikliklerinde mevcut `persist()` sınırında durum yakalıyor. Undo/redo mevcut belge durumunu yeniden çizer ve localStorage kaydını günceller. Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z ve Ctrl/Cmd+Y destekleniyor; yazı alanlarında yerel metin düzenleme kısayollarına dokunulmuyor.
