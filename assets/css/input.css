@@ -851,6 +851,7 @@ button.cad-variable:hover { border-color: #738295; }
   .cad-signal-view { min-height: 210px; }
   .cad-toolbar-spacer { display: none; }
   .cad-topbar { flex-wrap: wrap; height: auto; min-height: 52px; }
+  .cad-topbar { flex: 0 0 auto; }
   .cad-save-state { margin-left: auto; }
 }
 @media (max-width: 620px) {
@@ -860,6 +861,8 @@ button.cad-variable:hover { border-color: #738295; }
   .cad-title strong { font-size: 9px; }
   .cad-divider, .cad-save-state { display: none; }
   .cad-filename { font-size: 8px; }
+  .cad-history-action { min-width: 28px; padding-inline: 5px; }
+  .cad-history-label { display: none; }
   .cad-exit { margin-left: auto; }
   .cad-simulation-bar { min-height: 82px; flex-wrap: wrap; gap: 5px 9px; padding: 6px; }
   .cad-action { min-height: 28px; padding-inline: 6px; font-size: 9px; }
