@@ -667,3 +667,19 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Doğrulama: `git diff --check` geçti. Node doğrulaması 16 form/anahtar karşılığını `quiz-data.mjs` ile denetledi; örnek yanıt dizisini ürün puanlayıcısıyla 5/8 (63/100), paralel 3/4, Verilog 1/2, yazmaç 1/2 olarak hesapladı. Uygulama kodu değişmedi; test paketi çalıştırılmadı.
 - Danışman/alan öğretmeni onayı, anlaşılabilirlik ve A/B form eşdeğerliği değerlendirmesi, veri eşleştirme kodu gerekliliği, süre/eksik yanıt kararı ve MEB/okul izin sınıflandırması açık. Taslak veri toplama veya etki kanıtı değildir; hiçbir katılımcı verisi eklenmedi.
 - Commitler: `8f1bd54`, `f7e9949`, `c3755b9`. Yayın/PR doğrulaması bekleniyor.
+
+# 2026-12-01 — TÜBİTAK kanıt haritası ve kısa demo
+
+- Eklenen research/tubitak/evidence-map.md: kod doğrulama iddialarını test dosyaları ve tekrar çalıştırma komutlarıyla eşledi; her birinin kanıtlamadığı noktaları belirtti.
+- Ürün doğruluğunu öğrenci öğrenme etkisinden ayırdı. Öğrenci sonucu ve onaylı araştırma ölçümü bulunmadığını, mevcut quiz'in araştırma aracı olarak doğrulanmadığını görünür kıldı.
+- Beş adımlı, üç dakikalık jüri demosu project-mastery-rehearsal.md dosyasına bağlandı.
+- TÜBİTAK değerlendirme formu ağırlıkları 2026–2027 çağrı sayfasındaki bağlantılarda hâlâ 2025 dosya adlarıyla göründüğünden, yeni dönem kriteri diye kesin sunulmadı.
+- Doğrulama: dosya bağlantıları/komut adları mevcut depo yollarına göre kontrol edildi; git diff --check geçti. Yazılım/arayüz değişikliği olmadığı için davranış testi çalıştırılmadı.
+- Kalan: kanıt haritası ayrı PR olarak yeşil Pages CI sonrasında değerlendirilecek. Eğitim etkisi, karşılaştırmalı üstünlük ve araştırma izinleri bu belgeyle sonuçlanmış olmaz.
+
+### Bağımsız paralel-yol dersi yayını
+
+- Aday dal night/docs-workshop-lesson (39cea97 ders, bc55b58 E2E) incelendi; ders yalnız kullanıcıdan iki çıkışı tahmin ettiriyor, sık görülen seri yürütme yanılgısını geri bildirimle ele alıyor ve atölyede aynı devreyi tekrar ettiriyor.
+- PR #60 build CI 46737030106 yeşil olduktan sonra squash ile merge edildi (main 5038b2c). Repo ayarları merge-commit ve rebase yöntemlerini reddetti; özellik PR'ı ayrı tutuldu ve squash tek geri dönüş birimi oldu.
+- Main Pages 46737429707 build/deploy başarılı. Canlı /docs/paralel-yollar/ HTTP 200; A=1 ve B=1 senaryosu ile atölye bağlantısı yayımlanmış HTML içinde doğrulandı.
+- Öğrenci katılımcısı/verisi yok; öğrenci öğrenme etkisi iddiası eklenmedi.

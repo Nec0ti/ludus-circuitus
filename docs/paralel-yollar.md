@@ -20,17 +20,19 @@ docs_practice: true
     <h2 id="bagimlilik">Bağlantı varsa sonuç ona bağlıdır <span class="docs-section-time">~1 dk</span></h2>
     <p>Bir kapının çıkışını başka bir kapının girişine bağladıysan ikinci kapı ilk sinyalin değerini kullanır. Bu iki işlem arasında bir bağımlılık vardır. “Paralel” demek bütün bağlantı sırasını unutmak değil; birbirinden bağımsız yolların birlikte değerlendirilmesi demektir.</p>
     <h2 id="kendini-dene">Kendini dene <span class="docs-section-time">~1 dk</span></h2>
-    <form class="docs-practice" data-docs-practice data-answer="together" data-correct-text="Doğru. İki ayrı assign ilişkisi aynı giriş değerlerinden birlikte değerlendirilir." data-retry-text="Verilog satırlarını işlem sırası gibi değil, devredeki bağlantı tarifleri gibi düşün.">
+    <form class="docs-practice" data-docs-practice data-answer="together" data-correct-text="Doğru. 1 AND 1 taşıma 1, 1 XOR 1 toplam 0 verir. İki ayrı yol aynı girişlerden birlikte hesaplanır." data-retry-text="Önce kapıların kuralıyla iki çıkışı bul: AND iki giriş de 1 ise 1, XOR girişler aynıysa 0 verir. Sonra bir yolun diğerini bekleyip beklemediğini düşün.">
       <fieldset>
-        <legend>Aynı A ve B girişlerini kullanan XOR ve AND yolları nasıl değerlendirilir?</legend>
+        <legend>A=1 ve B=1 iken AND Taşımayı, XOR Toplamı hesaplıyor. Çıkış değerleri ve çalışma ilişkisi hangisidir?</legend>
         <div class="docs-practice-options">
-          <label class="docs-practice-option"><input type="radio" name="parallel-check" value="in-order" required> Önce XOR tamamlanır, sonra AND başlar</label>
-          <label class="docs-practice-option"><input type="radio" name="parallel-check" value="together" required> İki yol da kendi çıkışını birlikte hesaplar</label>
+          <label class="docs-practice-option"><input type="radio" name="parallel-check" value="serial" required> Taşıma 1, Toplam 0; önce XOR, sonra AND hesaplanır</label>
+          <label class="docs-practice-option"><input type="radio" name="parallel-check" value="wrong-values" required> Taşıma 0, Toplam 1; iki çıkış birlikte hesaplanır</label>
+          <label class="docs-practice-option"><input type="radio" name="parallel-check" value="together" required> Taşıma 1, Toplam 0; iki çıkış kendi yolunda birlikte hesaplanır</label>
         </div>
         <button class="btn btn-sm btn-primary" type="submit">Yanıtı denetle</button>
         <p class="docs-practice-feedback" data-feedback aria-live="polite"></p>
       </fieldset>
     </form>
+    <aside class="docs-callout"><b>Atölyede dene</b><p>Devre Atölyesi'nde başlangıç yarım toplayıcısında A ve B girişlerini 1 yap. Taşıma ve Toplam çıkışlarının ikisi de aynı giriş değişiminde güncellenir.</p><a href="{{ '/playground/' | relative_url }}">Devre Atölyesi'ni aç</a></aside>
     <div class="docs-next"><a href="{{ '/docs/saat-yazmac/' | relative_url }}">Sonraki: Saat ve yazmaç</a></div>
   </article>
 </div>

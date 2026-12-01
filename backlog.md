@@ -26,6 +26,8 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ### Araştırma kanıtı
 
+- [x] Teknik doğrulama kanıt haritası eklendi: her iddia için kaynak dosya/komut ve kanıt sınırı listeleniyor; üç dakikalık demo akışı prova kartına bağlandı. Bu, yazılım kanıtlarını erişilebilir kılar; eğitim etkisi veya özgünlük sonucu üretmez. Ayrıntı: research/tubitak/evidence-map.md.
+
 - [~] Yakın araçları aynı başlangıç göreviyle karşılaştır ve olası dar katkıyı sınamayı sürdür. HDLBoard, VeriSim ve Verilog Labs'te yarım-toplayıcı çalıştırıldı; CircuitVerse'te aynı görev güvenilir biçimde bitirilemedi, HDLPath görevi kilitli kaldı, VPLAS incelemesi makaleyle sınırlı. Bu gözlemler tam kıyas veya üstünlük kanıtı değildir. Ayrıntı: [`research/references/related-tools.md`](research/references/related-tools.md).
 - [~] Geçmiş yarışma örneklerini araştırmayı sürdür. 2023 ve 2024 Konya bölgesi derece listeleri tarihli Internet Archive kopyalarından indirildi/hash'lendi; 2023–2025 dokuz başlık sınırlı biçimde tarandı. 2025 listesi ve 2026 başlıksız davet PDF'si için doğrudan/Wayback dosya erişimi bulunamadı; Konya MEM kaynakları bazı derece kayıtlarını kısmen destekliyor. Bu tarama başvuru için güncel TÜBİTAK arşivi değildir ve özgünlük kanıtı sayılmaz. Ayrıntı: [`research/tubitak/past-award-title-scan.md`](research/tubitak/past-award-title-scan.md).
 - [ ] Ölçüm yapılmadıkça tanıtımda öğrenme artışını sonuç gibi ileri sürme. İzinli çalışma biterse ölçüm, sınırlılık ve örneklemle birlikte raporla.
@@ -33,6 +35,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Son sürüm durumu
 
+- 2026-12-01: Öğrenme sayfasında paralel yol çıkış tahmini ve atölyede tekrar akışı PR #60 ile eklendi (5038b2c). PR CI 46737030106, main Pages build/deploy 46737429707 başarılı; canlı /docs/paralel-yollar/ HTTP 200 ve yeni soru/link yayımlanmış HTML içinde doğrulandı. Bu öğrenme görevinin ürün adımıdır; öğrenci öğrenme etkisi ölçülmedi.
 - MVP'nin web uygulaması, Devre Atölyesi, altı modüllü başlangıç kursu ve yerel quiz'i GitHub Pages'te yayında. Teknik doğruluk benchmarkları ve Playwright kapıları geçmiştir; bunlar öğrenme etkisini kanıtlamaz.
 - Referans alınan son ana ürün yayını PR #43 (`f1d7f4b`). CI `45315138623` başarılı; Pages build/deploy tamamlandı. Son yayında Tanıtım, Dokümantasyon ve Devre Atölyesi rotaları HTTP 200 döndü.
 - Pages concurrency PR #49 (`db10412`) ile workflow/ref'e göre ayrıldı. En son kapsam notu PR #54 (`702acf5`) build CI `45323331670` ve main Pages build/deploy [`45323463002`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/45323463002) ile geçti. Değişiklik kayıt düzeyindedir; sonrasında tanıtım, docs ve atölye rotaları HTTP 200 döndü.
