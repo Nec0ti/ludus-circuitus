@@ -748,3 +748,10 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - PR #68 (`33ab652`) ilk dijital sinyaller dersine ikilik basamak değerleri açıklamasını ve içeriğin korunmasını sağlayan E2E denetimini ekledi. PR CI `46744731874` başarılı olduktan sonra squash ile birleştirildi.
 - Main Pages build/deploy `46745452641` başarılı. Canlı `/docs/dijital-sinyaller/` HTTP 200 döndü; 1, 2, 4, 8 basamak açıklaması, `1001₂`, `8+1=9` ve `10₂` metni yayımlanmış HTML'de doğrulandı.
 - Birleştirme öncesi güncel tabanda kontroller: npm 30/30; Icarus paralel, scalar, project ve vector oracle'ları başarılı; CSS build ve Jekyll build başarılı; Playwright 49/49; `git diff --check` başarılı. Öğrenci verisi toplanmadı ve öğrenme etkisi ölçülmedi.
+
+## 2026-12-02 — Dokümantasyon mobil gezintisi yayını
+
+- PR #70 (`026d802`) dokümantasyon yan menüsünü mobilde mevcut sayfayı gösteren açılır menüye dönüştürdü; geniş ekranda tam yan menü korunuyor. Viewport 390→1280→390 E2E denetimi `matchMedia` değişimini ve ilgili ders bağlantısını doğruluyor.
+- PR CI build `46747208813` 50/50 Playwright dahil tüm kapıları geçti. Main Pages build/deploy `46748300077` başarılı.
+- Canlı `/docs/` ve `/docs/paralel-yollar/` Chromium ile 390 px'de açıldı: menü ilk durumda kapalı, açıldığında temel ders grupları ve mevcut ders görünür, yatay taşma yok. Aynı sayfada viewport 1280 px'e büyütülünce menü açıldı, tekrar 390 px'e dönünce kapandı. Stil dosyası yüklendi; masaüstü ve mobil ekran görüntüleri görsel olarak incelendi.
+- Öğrenci verisi/öğrenme sonucu yok; bu kayıt yalnız yayın ve arayüz doğrulamasıdır.
