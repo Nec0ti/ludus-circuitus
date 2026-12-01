@@ -2,6 +2,12 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Ölçüm peer review raporunun yayını
+
+- Rapor [PR #79](https://github.com/Nec0ti/ludus-circuitus/pull/79) ile `9f34a9a50045f136823dcee55beddcc8c6635d9a` merge SHA'sında main'e alındı. PR CI [run `46760109312`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46760109312) build başarılı; Pages deploy PR bağlamında atlandı. Main'in yetkili build/deploy [run `46760522509`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46760522509) build ve deploy adımları başarılı tamamlandı.
+- Peer review yalnızca quiz taslağı ve puanlama seçeneklerinin betimleyici incelemesidir; öğrenme etkisi veya ölçme geçerliği kanıtı değildir. Quiz/test kodu ya da içeriği değişmedi; katılımcı testi ve katılımcı verisi yoktur.
+- Bu kayıt değişikliğinin amacı raporun merge/yayın kanıtını iş panosuna taşımaktır. `git diff --check` başarılı; yerel uygulama testleri bu docs-only kayıt için çalıştırılmadı.
+
 ## 2026-12-02 — 2204-A çağrı ve ölçüt kaynaklarının tazelik kontrolü
 
 - Ayrı `docs/2204-2027-freshness-audit` worktree/branch'inde kaynak düzeltmesi `9ef6826` güncel `origin/main` `b7dd795` üzerine rebase edildi; yeni kaynak commit'i `a9a8b4b` oldu. Yalnızca `research/tubitak/2027-2204-a.md` ve `research/tubitak/evaluation-alignment-2027.md` değişti.
