@@ -28,7 +28,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 - [ ] Kullanıcının tahmini yaklaşık 20 erişilebilir katılımcı; sayı kesin değil ve güç analizi değildir. Danışmanla iki kola ayrılmanın uygunluğunu değerlendir; küçük/dengesiz örneklemde pilot ve sınırlı iddia seçeneğini kararlaştır.
 - [ ] Araştırma düzenini ve gönüllü davet biçimini danışman/okul ile seç: eşit süreli Ludus/metin-şema karşılaştırması veya uygun görülürse nedensellik iddiasız tek grup pilotu.
 - [~] Quiz maddeleri, A/B anahtarı, puanlama örnekleri ve ipucusuz oturum yönergesi danışman/alan öğretmeni incelemesi için taslaklandı: [`scoring-and-session-protocol-draft.md`](research/measurement/scoring-and-session-protocol-draft.md). Danışman/izin onayı, A/B anlaşılabilirlik ve eşdeğerlik değerlendirmesi bekliyor. Mevcut `/quiz/` geri bildirimli ürün alıştırmasıdır; doğrudan araştırma ön/son testi olarak kullanılmamalıdır.
-- [ ] Başvuru öncesi 2204-A çağrı sayfasındaki değerlendirme formlarının yeni dönem sürümünü ve 2027 TYBS yapay zekâ beyanının kapsamını yeniden kontrol et.
+- [~] 2026-12-02 resmî sayfa kontrolünde ölçüt formları hâlâ `2025` adlı PDF'lere, TYBS kılavuzu ise `tybs_basvuru_kilavuzu_2026-2027.pdf` dosyasına gidiyor; ağırlıklar erişilebilir son formlardan koşullu kaydedildi. Aynı dönem benzer yarışma başvurusu ve başvuru belgelerinde marka öne çıkarma kuralları not edildi. Başvurudan önce form bağlantılarını ve canlı TYBS ÜYZ beyan alanlarını tekrar doğrula.
 
 ### İzin ve veri koruma
 
