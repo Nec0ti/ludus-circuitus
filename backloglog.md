@@ -703,3 +703,10 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - PR #60 build CI 46737030106 yeşil olduktan sonra squash ile merge edildi (main 5038b2c). Repo ayarları merge-commit ve rebase yöntemlerini reddetti; özellik PR'ı ayrı tutuldu ve squash tek geri dönüş birimi oldu.
 - Main Pages 46737429707 build/deploy başarılı. Canlı /docs/paralel-yollar/ HTTP 200; A=1 ve B=1 senaryosu ile atölye bağlantısı yayımlanmış HTML içinde doğrulandı.
 - Öğrenci katılımcısı/verisi yok; öğrenci öğrenme etkisi iddiası eklenmedi.
+
+## 2026-12-01 — Paralel örnek oracle yayını
+
+- PR #64 ayrı Icarus test ve kanıt haritası özelliği olarak squash merge edildi: main 5a91f8c. Kaynak örnek 01_parallel_paths.v; sekiz A/B/C ikili birleşimi ortak B girişli AND/OR kolları ile bunların XOR çıkışını test ediyor.
+- PR CI 46741496403 ve main Pages build/deploy 46741816331 başarılı. Canlı /playground/, /docs/paralel-yollar/ ve /docs/saat-yazmac/ rotaları HTTP 200 döndü.
+- Güncel tabanda merge öncesi yerel tekrar: npm test 29/29; Icarus doğrudan 8 vektör + scalar/seeded/project/vector oracle; CSS build; Jekyll build; Chromium Playwright 46/46; git diff --check.
+- Öğrenme etkisi, FPGA zamanlaması veya bütün Verilog dili hakkında çıkarım yapılmadı; öğrenci verisi toplanmadı.
