@@ -107,7 +107,7 @@ test("clock lesson gives a safe downloadable register example with concrete tick
 
 test("the first lesson explains binary place values before multi-bit examples", async ({ page }) => {
   await page.goto("/docs/dijital-sinyaller/");
-  const explanation = page.locator("#ikilik-gosterim");
+  const explanation = page.locator(".docs-article");
   await expect(explanation).toContainText("sağdan sola basamaklar 1, 2, 4, 8");
   await expect(explanation).toContainText("ikilik sayının yanına küçük bir");
   await expect(explanation).toContainText("1001₂");
