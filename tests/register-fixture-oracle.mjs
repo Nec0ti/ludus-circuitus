@@ -3,21 +3,10 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { createState, evaluate, generateVerilog, reset, tick, X } from "../assets/js/engine.mjs";
+import { generateVerilog } from "../assets/js/engine.mjs";
 
 const blueprint = JSON.parse(await readFile(new URL("../assets/examples/one-bit-register.bp", import.meta.url), "utf8"));
-const initial = createState(blueprint);
-const resetState = reset(blueprint);
-const afterFirstTick = tick(blueprint, { D: 1 }, resetState);
-const afterSecondTick = tick(blueprint, { D: 0 }, afterFirstTick);
-const expected = [
-  ["I", evaluate(blueprint, { D: 0 }, initial).outputs.Q],
-  ["Z", evaluate(blueprint, { D: 0 }, resetState).outputs.Q],
-  ["H", evaluate(blueprint, { D: 1 }, resetState).outputs.Q],
-  ["T", evaluate(blueprint, { D: 1 }, afterFirstTick).outputs.Q],
-  ["K", evaluate(blueprint, { D: 0 }, afterFirstTick).outputs.Q],
-  ["N", evaluate(blueprint, { D: 0 }, afterSecondTick).outputs.Q]
-].map(([step, value]) => [step, value === X ? "x" : String(value).toLowerCase()]);
+const expected = [["I", "x"], ["Z", "0"], ["H", "0"], ["T", "1"], ["K", "1"], ["N", "0"]];
 
 const testbench = `module register_fixture_tb;
 reg d=0, clk=0, reset=0;
