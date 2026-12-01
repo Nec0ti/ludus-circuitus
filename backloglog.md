@@ -17,6 +17,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Tek anlamlı kullanılabilirlik kusuru 390×844 docs ekranlarında bulundu: tüm navigasyon grupları açık kalıyor, menü yaklaşık 498 px yüksekliğe ulaşıyor ve `h1` y=619 px'de başlıyordu. Küçük ekranda varsayılan kapalı “Öğrenme yolu” açıklaması eklendi; etkin sayfa adı görünür ve kullanıcı isterse menüyü açabiliyor. Ders başlığı y=242 px'ye taşındı. Masaüstü ve tablet düzeni korundu.
 - Kontroller: `npm run build:css`; Jekyll build; `npm test` 29/29; tam E2E 47/47; dokuz ekranın hepsinde `scrollWidth == viewport width`; `git diff --check` başarılı. Masaüstü/tablet docs h1 y=157 px, mobil docs h1 y=242 px.
 - Değişiklikler ayrı `review/landing-docs-visual-2026-12-01` worktree dalında hazırlandı; push yapılmadı. Diğer ekranlarda yüksek etkili hizalama, kırpılma, okuma süresi ya da öğrenme akışı kusuru görülmedi.
+- PR #66 (`ddf9dc1`) sonrasında dal güncel `origin/main` üzerine rebase edildi; saat dersi, parallel oracle ve görsel kayıtlar korundu. Güncel tabanda CSS build, Jekyll, `npm test` 30/30, Icarus `npm run test:verilog`, tam E2E 49/49 ve `git diff --check` geçti. Dokuz ekran yeniden alınıp incelendi; 390×844 docs h1 y=242 px ve tüm viewportlarda yatay taşma yok. Güncel ekran kayıtları `/tmp/ludus-visual-evidence/` içinde.
 
 ## 2026-12-01 — Devre Atölyesi geri al/yinele
 
