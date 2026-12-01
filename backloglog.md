@@ -2,6 +2,12 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — 1 bit paralel mantıkta düğüm sırası metamorfik testi
+
+- `tests/engine.test.mjs` yarım toplayıcının özgün ve düğüm listesi ters çevrilmiş/koordinatları değiştirilmiş blueprint'lerini aynı dört 1-bit giriş çiftiyle karşılaştırıyor; iki blueprint de beklenen XOR ve AND çıktılarıyla eşleşiyor. Uygulama motoru değiştirilmedi.
+- Doğrulama: `npm test` 31/31; ilgili play/pause/stop ve manuel-tik E2E testleri 2/2; Jekyll build; `git diff --check`. Yalnızca geçici çalışma ağacında topolojik sıralama yerine `bp.nodes` sırası kullanan mutasyon denendi; yeni regresyon testi bu mutasyonda `undefined` çıktılarla başarısız oldu. Mutasyon geri alındı ve `assets/js/engine.mjs` farkı kalmadı.
+- Çok-bit kapsam veya kullanıcı arayüzü eklenmedi. PR/CI doğrulaması bekliyor.
+
 ## 2026-12-02 — Ölçüm peer review raporunun yayını
 
 - Rapor [PR #79](https://github.com/Nec0ti/ludus-circuitus/pull/79) ile `9f34a9a50045f136823dcee55beddcc8c6635d9a` merge SHA'sında main'e alındı. PR CI [run `46760109312`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46760109312) build başarılı; Pages deploy PR bağlamında atlandı. Main'in yetkili build/deploy [run `46760522509`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46760522509) build ve deploy adımları başarılı tamamlandı.

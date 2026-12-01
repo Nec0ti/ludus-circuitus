@@ -23,6 +23,24 @@ test("half adder matches all input vectors", () => {
   }
 });
 
+test("1-bit combinational outputs do not depend on blueprint node order or position", () => {
+  const original = halfAdderBlueprint();
+  const reordered = structuredClone(original);
+  reordered.nodes.reverse().forEach((node, index) => {
+    node.x = 700 - index * 113;
+    node.y = 500 - index * 79;
+  });
+
+  for (const [a, b, sum, carry] of [[0, 0, 0, 0], [0, 1, 1, 0], [1, 0, 1, 0], [1, 1, 0, 1]]) {
+    const expected = { toplam: sum, tasima: carry };
+    const first = evaluate(original, { a, b }).outputs;
+    const second = evaluate(reordered, { a, b }).outputs;
+    assert.deepEqual(first, expected);
+    assert.deepEqual(second, expected);
+    assert.deepEqual(second, first);
+  }
+});
+
 test("logic gates follow Verilog four-state truth tables", () => {
   const vectors = [0, 1, X];
   for (const a of vectors) for (const b of vectors) {
