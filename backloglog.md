@@ -874,3 +874,21 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Açılışta saklı kimlik kayıtlı belgelerle eşleşirse seçiliyor; anahtar eksik, eski ya da okunamazsa ilk belge güvenli varsayılan oluyor. E2E; ikinci geçerli BP'nin reload sonrasında etkin kalmasını, eski/okunamayan kimlik geri dönüşünü ve localStorage yazma hatasında sekme geçişi ile hata durumunun korunmasını doğruluyor.
 - Kod ve E2E commitleri `10ad487` / `ef9344c`, origin/main `8e48f2d` (PR #80 ölçüm inceleme kaydı) üzerine alındı. Kontrol: `npm test` 30/30; `npm run test:verilog` (paralel, one-bit register fixture, scalar, project ve vector oracle); CSS build; Jekyll build; Playwright E2E 57/57; `git diff --check`.
 - İzole çalışma ağacındaki bu takip kaydı ayrı commit olarak hazırlanıyor; PR/CI/Pages yayını bu kayıt yazılırken beklemede.
+
+## 2026-12-02 — Quiz ve Atölye tarayıcı veri akışı denetimi
+
+- `research/privacy/data-collection-plan.md`, önceki `raports/privacy-flow-review-2026-11-24.md` ve uygulama kaynakları incelendi. Quiz cevap/puanı yalnız DOM/sayfa belleğinde; yaş/ad alanı, sayaç, ağ API'si veya quiz storage yok. Atölye yalnız blueprint dizisini ve etkin BP kimliğini iki `localStorage` anahtarında tutuyor; hata konsolu zamanı yalnız bellek içi olay zamanıdır.
+- Önceki quiz E2E'sinin network spy'ı Atölye akışını kapsamıyordu. `tests/e2e/privacy-flow.spec.mjs` quiz tamamlama/reload ve yeni BP oluşturma boyunca bütün istekleri kaydedip external origin, GET dışı, query ve body'yi abort ediyor; aynı zamanda cookie, IndexedDB ve storage durumlarını kontrol ediyor.
+- Doğrulama: `npm ci` başarılı (0 npm açığı); CSS build; Jekyll build; Nix Chromium ile port 4293'te yeni E2E 1/1 geçti; `git diff --check` başarılı. Gözlenen istekler aynı origin statik GET'lerdi; quiz sonrası storage boş ve reload'da yanıt/puan yoktu; Atölye yalnız iki beklenen yerel blueprint anahtarını yazdı.
+- Katılımcı/öğrenci testi veya verisi kullanılmadı. Bu kaynak/browser denetimi GitHub Pages/CDN access loglarını, eklentileri, işletim sistemi ağ davranışını ya da kullanıcının serbest blueprint alanlarına yazabileceği kişisel bilgileri kapsamaz; hukuki uygunluk sonucu değildir.
+
+## 2026-12-02 — Browser casusu inceleme düzeltmeleri
+
+- Bağımsız incelemede bulunan dört açıklık kapatıldı: istek casusu artık yalnız açıkça listelenen statik sayfa/asset yollarına izin veriyor; Atölye akışından sonra da IndexedDB boşluğu doğrulanıyor; beklenen localStorage anahtarlarının JSON değerleri, blueprint ad/şema/etkin kimlik ilişkisi ve quiz/katılımcı belirteçleri açısından denetleniyor; rapordaki doğrulama durumu gerçek komut sonucuyla tutarlı hale getirildi.
+- Güncel taban `bde694a` üzerine rebase edildi; #82 kayıtları korundu. Nix Chromium'da `PLAYWRIGHT_PORT=4294 npx playwright test tests/e2e/privacy-flow.spec.mjs`: 1/1 geçti. `git diff --check` geçti. PR #84 full CI run `46765784143` geçti (`npm test`, Verilog oracle'ları, Jekyll build ve tam Playwright E2E dahil); katılımcı verisi kullanılmadı.
+
+## 2026-12-02 — Browser gizlilik testi ikinci inceleme düzeltmeleri
+
+- İkinci bağımsız incelemenin açık bulguları giderildi: Chromium'da `BrowserContext.routeWebSocket` ile tüm WebSocket denemeleri sunucuya bağlanmadan kapatılıyor; EventSource resource type, URL izinli olsa bile kaydedilip abort ediliyor. E2E sentetik EventSource ve WebSocket denemelerinin engellendiğini de doğruluyor.
+- localStorage belgelerinin üst seviye blueprint, node, wire ve port yapısı kesin anahtar/tip denetimiyle doğrulanıyor; istenmeyen ek alan/payload reddediliyor. BP/node adları kullanıcı metni olarak kaldığından içerikleri taranmıyor; rapor bu sınıra göre daraltıldı.
+- `PLAYWRIGHT_PORT=4298 npx playwright test tests/e2e/privacy-flow.spec.mjs` Nix Chromium ile 1/1 geçti. `git diff --check` geçti. PR #84 full CI run `46767539493` başarılı (unit, Verilog, Jekyll ve tam Playwright E2E); katılımcı verisi kullanılmadı.
