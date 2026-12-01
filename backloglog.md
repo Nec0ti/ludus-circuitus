@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Türkçe başlangıç yolu içerik incelemesi
+
+- Altı başlangıç dersi ilk olarak `3112a82` tabanında; konu sırası, 0/1 ve ikilik köprü, kapı tabloları, yarım toplayıcı, bağımsız paralel yollar, clock/yazmaç/tik ve bloktan Verilog eşlemesi açısından incelendi. PR #85 `00dd660` olarak main'e girdikten sonra raporun tüm dosya/satır referansları bu güncel tabanda yeniden doğrulandı. Maddi içerik kusuru bulunmadı; ders dosyalarına dokunulmadı.
+- Handoff raporu: [`raports/beginner-curriculum-content-review-2026-12-02.md`](raports/beginner-curriculum-content-review-2026-12-02.md). Süre hesabı 24 dakika temel + 20 dakika atölye + ayrı 6 dakika yerel kurulumdur; temel ve atölye tek başına 44 dakikadır. Rapor, öz kontrol E2E kaynağını ve ortaokulda anlaşılırlık, gerçek okuma süresi veya öğrenme etkisinin doğrulanmadığı sınırını kaydeder.
+- PR base `00dd660`; rapor commit head'i `345f51b445cbfc05416ccc1d80cf32f106ac144b`. Rebase sonrası rapordaki tüm lesson/index/E2E satır referansları doğrulandı; `git diff --check` ve Jekyll build geçti. E2E kaynağı incelendi, yerelde test çalıştırılmadı; katılımcı/öğrenci verisi kullanılmadı. Peer review rapor/süre/öz kontrol iddialarında uyuşmazlık bulmadı ve test çalıştırmadı.
+- PR #86 için rapor commit'indeki GitHub Actions run `46770268534` `build` adımı geçti (1m11s), PR `deploy` atlandı. Bu log ve backlog durumu düzeltmesi yeni PR head'idir; CI sonucu PR üzerinde izleniyor. PR açık kalacak; merge edilmeyecek.
+
 ## 2026-12-02 — Tek bitli node sırası metamorfik oracle'ı
 
 - Başlangıç tabanı `1635976103c9d07472602c92ee47451101657f75` idi. `tests/engine.test.mjs` içine yarım toplayıcıyı ters node sırası, değiştirilmiş canvas koordinatları ve ters wire sırasıyla karşılaştıran test eklendi. Dört 1-bit A/B vektöründe tüm çıkışları karşılaştırır; her vektörde tek `tick` ile XOR toplamını yazmaçta yakalayıp Q çıkışını denetler. Üretim motoru ve UI değiştirilmedi.
