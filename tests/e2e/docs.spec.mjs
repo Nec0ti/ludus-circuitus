@@ -105,6 +105,17 @@ test("clock lesson gives a safe downloadable register example with concrete tick
   await expect(await workshopTab).toHaveURL(/\/playground\/$/);
 });
 
+test("the first lesson explains binary place values before multi-bit examples", async ({ page }) => {
+  await page.goto("/docs/dijital-sinyaller/");
+  const explanation = page.locator("#ikilik-gosterim");
+  await expect(explanation).toContainText("sağdan sola basamaklar 1, 2, 4, 8");
+  await expect(explanation).toContainText("ikilik sayının yanına küçük bir");
+  await expect(explanation).toContainText("1001₂");
+  await expect(explanation).toContainText("8+1=9");
+  await expect(explanation).toContainText("10₂");
+  await expect(explanation).toContainText("yarım toplayıcı");
+});
+
 test("local setup guide lists test tools and builds the static site before E2E", async ({ page }) => {
   await page.goto("/docs/yerel-kurulum/");
   const article = page.locator(".docs-article");
