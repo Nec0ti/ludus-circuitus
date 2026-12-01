@@ -786,3 +786,11 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Değişiklik kapsamı `renderTabs`, Atölye sekme kabuğu/CSS ve ilgili E2E'dir. `switchDocument` mantığının içi ve önceki port/giriş odak düzeltmeleri değiştirilmedi.
 - Güncel `origin/main` `026d802` (#70 mobil dokümantasyon gezintisi) tabanında doğrulama: `npm test` 30/30; `npm run build:css`; Icarus ile `nix shell nixpkgs#iverilog -c npm run test:verilog`; Jekyll ile `nix shell nixpkgs#jekyll -c jekyll build`; ayrılmış `PLAYWRIGHT_PORT=4192` ve Nix Chromium ile tam E2E 52/52; `git diff --check`. #70'in mobil dokümantasyon E2E'si tam pakette geçti; üretilen CSS, ana dalın mobil docs stillerini ve sekme kuralını birlikte içeriyor.
 - Önceki odak düzeltmesi commitleri aynı izole audit dalında tutuluyor; push/PR/merge yok.
+
+## 2026-12-02 — Blueprint kapatma sonrası odak
+
+- Başarılı kapatmada silinen sekme/kapama düğümü DOM'dan kalkınca odak kayboluyordu. Etkin dosya kapatıldıktan sonra seçili kalan sekme odaklanıp görünür alana kaydırılıyor; etkin olmayan dosya kapatıldığında etkin belge değişmiyor ve onun sekmesine odak dönüyor.
+- Onay iptal edilirse belge/DOM değişmediğinden odak aynı kapatma düğmesine veriliyor.
+- E2E; iki BP ile iptal ve Enter'la etkin sekme kapatmayı, ardından etkin olmayan sekmeyi kapatınca mevcut seçimi korumayı doğruluyor. Aynı akış 390×844 ölçüsünde üç BP ile yineleniyor: uzun sekme adı yatay taşma oluşturuyor, şerit son sekmeye kaydırılıyor, kapatma düğmesi kendi sekmesiyle yatay ve dikey eksende en fazla 2 px sapmayla hizalanıyor; Enter sonrası seçili kalan sekme odaklanıyor ve görünür oluyor.
+- Güncel `origin/main` `baeb8b9` (#73 Undo/Redo güvenilirlik yayını; bu tabanda #70, #72 ve #73 yayın kayıtları korundu) üzerine rebase edildi. Doğrulama: `npm test` 30/30; CSS build; Icarus paralel/scalar/project/vector oracle'ları başarılı; Jekyll build; `PLAYWRIGHT_PORT=4195` ve Nix Chromium ile tam Playwright E2E 55/55; `git diff --check`.
+- Bu tarayıcı testi gerçek ekran okuyucu donanım/yazılımı (NVDA/JAWS/VoiceOver) ile sesli doğrulama değildir. Öğrenci/katılımcı verisi kullanılmadı. Push/PR/merge yapılmadı.

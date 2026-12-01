@@ -6,7 +6,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 - [x] 2026-12-02 Devre Atölyesi ilk kullanım klavye akışı denetlendi. Port bağlantısı ve giriş değiştirme sonrası odak kaybı düzeltildi; giriş/çıkış özeti mevcut simülasyon durum alanında duyuruluyor. E2E ve tam doğrulama geçti; ayrıntı backloglog kaydında.
 - [x] Atölye BP sekmelerinde roving odak, sarımlı sol/sağ ok gezinmesi ve tıklama/klavye sonrası odak korunması eklendi. Sekme kapatma düğmeleri tablist dışında ayrı erişilebilir kontroller olarak kaldı; E2E ve tam doğrulama geçti.
-- [~] BP dosya kapatma sonrasında odak korunması denetleniyor: etkin sekmeyi kapatınca kalan seçili sekmeye, iptal edilen onayda aynı kapatma düğmesine dönmeli.
+- [x] BP dosya kapatma sonrası odak korunuyor: etkin sekmeyi kapatınca kalan seçili sekmeye, iptal edilen onayda aynı kapatma düğmesine dönüyor; etkin olmayan dosya kapatılınca seçili sekme korunuyor. Masaüstü ve 390 px mobil E2E ile doğrulandı.
 - [x] Saat/yazmaç dersi örneğinin `Yeni BP` → içe aktarma → başlangıç X → reset/tik akışı gerçek tarayıcı E2E'siyle doğrulandı; önceki `top.bp` belgesi korunuyor.
 
 - [x] Başlangıç dersindeki çok bitli ikilik örneklerden önce basamak değerleri açıklandı; E2E, ilk dersteki ikilik yazım işaretini ve `1001₂` / `10₂` örneklerini koruyor.
