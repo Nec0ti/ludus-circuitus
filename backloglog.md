@@ -667,3 +667,10 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - TÜBİTAK değerlendirme formu ağırlıkları 2026–2027 çağrı sayfasındaki bağlantılarda hâlâ 2025 dosya adlarıyla göründüğünden, yeni dönem kriteri diye kesin sunulmadı.
 - Doğrulama: dosya bağlantıları/komut adları mevcut depo yollarına göre kontrol edildi; git diff --check geçti. Yazılım/arayüz değişikliği olmadığı için davranış testi çalıştırılmadı.
 - Kalan: kanıt haritası ayrı PR olarak yeşil Pages CI sonrasında değerlendirilecek. Eğitim etkisi, karşılaştırmalı üstünlük ve araştırma izinleri bu belgeyle sonuçlanmış olmaz.
+
+### Bağımsız paralel-yol dersi yayını
+
+- Aday dal night/docs-workshop-lesson (39cea97 ders, bc55b58 E2E) incelendi; ders yalnız kullanıcıdan iki çıkışı tahmin ettiriyor, sık görülen seri yürütme yanılgısını geri bildirimle ele alıyor ve atölyede aynı devreyi tekrar ettiriyor.
+- PR #60 build CI 46737030106 yeşil olduktan sonra squash ile merge edildi (main 5038b2c). Repo ayarları merge-commit ve rebase yöntemlerini reddetti; özellik PR'ı ayrı tutuldu ve squash tek geri dönüş birimi oldu.
+- Main Pages 46737429707 build/deploy başarılı. Canlı /docs/paralel-yollar/ HTTP 200; A=1 ve B=1 senaryosu ile atölye bağlantısı yayımlanmış HTML içinde doğrulandı.
+- Öğrenci katılımcısı/verisi yok; öğrenci öğrenme etkisi iddiası eklenmedi.
