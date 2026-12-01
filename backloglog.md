@@ -21,7 +21,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - `tests/project-verilog-oracle.mjs` içine modüler 1-bit yarım toplayıcı fixture'ı eklendi. Dört binary giriş vektöründe `evaluateProject` sonuçları beklenen `{sum, carry}` değerleriyle, Icarus ile çalıştırılan üretilmiş Verilog da aynı simülasyon sonuçlarıyla karşılaştırılıyor.
 - Geçici mutant kontrolünde yalnızca üretilen Verilog'daki XOR AND'e çevrildi; oracle uyuşmazlığı yakaladı. Mutasyon geri alındı ve üretim kodu değiştirilmedi.
 - İlk PR test head'i `84fb30f89e85ef1fba31773ca549647f7d8e3d3b` için CI run `46772638203` build başarılı, deploy atlandı. Yerel doğrulama: `npm test` 31/31; `nix shell nixpkgs#iverilog -c npm run test:verilog`; `npm run build:css`; `nix shell nixpkgs#jekyll -c jekyll build`; Nix Chromium ile tam Playwright E2E 59/59; `git diff --check`.
-- PR #88 açık ve birleştirilmedi. Bu kayıt güncellemesi yeni PR head'i oluşturuyor; son head'in CI sonucu henüz bekleniyor. Kapsam yalnız modüler 1-bit yarım toplayıcı fixture'ı ve dört binary vektördür; genel modül doğruluğu veya tüm Verilog davranışı hakkında iddia değildir.
+- PR #88 `10833ed25ade02f98a0deac6f2090d9d050b50db` SHA'sında main'e alındı. Final PR head `2c1746e3cdaaa527aec714e5e0dc227000a314ab` için CI run `46773074702` başarılı, deploy atlandı; main Pages run `46773305252` build ve deploy başarılı. Kapsam yalnız modüler 1-bit yarım toplayıcı fixture'ı ve dört binary vektördür; genel modül doğruluğu veya tüm Verilog davranışı hakkında iddia değildir.
 
 ## 2026-12-02 — Türkçe başlangıç yolu içerik incelemesi
 
