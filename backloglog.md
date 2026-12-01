@@ -20,6 +20,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - İncelemede önceki oracle'ın beklenen değerleri aynı engine'den hesapladığı ve clock yüksek fazındaki tutmayı sınamadığı saptandı. `tests/register-fixture-oracle.mjs` artık bağımsız sabit `I=x, Z=0, H=0, T=1, L=1, K=1, N=0` izini denetler; `L`, D=0 iken clock yüksekken tutmayı, `K` clock düşükken tutmayı gösterir. Verilog tam `.bp` fixture'ıyla `generateVerilog` üzerinden üretiliyor.
 - `research/quality/benchmark-gates.md`, backlog ve bu kayıt iddiayı yalnız bu fixture/izle sınırlar. Önceki CI run'ları `46755877425`, `46756498303` ve eski head'ler için tarihsel kayıttır.
 - Son değişiklikte tam yerel kapılar geçti: `npm test` 30/30; Icarus `npm run test:verilog` bütün grupları (fixture izi `I=x Z=0 H=0 T=1 L=1 K=1 N=0`); CSS build; Jekyll build; Chromium E2E 55/55; `git diff --check`. CSS çıktısı değişmedi. Yeni head CI'si push sonrası beklenecek; PR merge edilmeyecek.
+- `784deba` için GitHub Actions run `46757202932`, build job `143036048938` geçti (1m7s); CI Icarus, Jekyll ve 55 E2E dahil tüm adımları tamamladı. PR deploy job `143036790785` PR etkinliğinde atlandı. PR #76 açık ve merge edilmedi.
 
 ## 2026-12-02 — Saat/yazmaç ders fixture'ı Icarus oracle'ı
 
