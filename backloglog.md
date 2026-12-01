@@ -720,3 +720,10 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - PR CI 46741496403 ve main Pages build/deploy 46741816331 başarılı. Canlı /playground/, /docs/paralel-yollar/ ve /docs/saat-yazmac/ rotaları HTTP 200 döndü.
 - Güncel tabanda merge öncesi yerel tekrar: npm test 29/29; Icarus doğrudan 8 vektör + scalar/seeded/project/vector oracle; CSS build; Jekyll build; Chromium Playwright 46/46; git diff --check.
 - Öğrenme etkisi, FPGA zamanlaması veya bütün Verilog dili hakkında çıkarım yapılmadı; öğrenci verisi toplanmadı.
+
+## 2026-12-01 — Saat/yazmaç ders örneği yayını
+
+- PR #66, CI build 46742742920 yeşil olduktan sonra squash merge edildi: main ddf9dc1. Main Pages build/deploy 46743022922 başarılı.
+- Canlı /docs/saat-yazmac/ ve /assets/examples/one-bit-register.bp HTTP 200; ders HTML'de BP indirme ve yeni sekmede Devre Atölyesi bağlantısı bulundu.
+- Gerçek tarayıcı E2E önceki top.bp belgesini koruyarak örnek importunu, X başlangıcı/reset, D hold, iki tikte Q değerlerini ve Verilog/tick sayacı eşleşmesini kontrol eder. Full E2E 48/48.
+- Katılımcı veya kişisel veri yok; eğitim etkisi iddiası yok.
