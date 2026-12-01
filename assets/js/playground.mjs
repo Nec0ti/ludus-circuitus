@@ -36,6 +36,11 @@ function basicBlueprint(name = "yeni_devre") {
 
 let documents = [{ id: crypto.randomUUID(), name: "top.bp", bp: snapBlueprintPositions(halfAdderBlueprint()) }];
 let activeId = documents[0].id;
+const historyLimit = 80;
+let undoHistory = [];
+let redoHistory = [];
+let historySnapshot = JSON.stringify(documents);
+let restoringHistory = false;
 let selectedIds = new Set();
 let pendingSource = null;
 let wireDrag = null;
@@ -113,12 +118,58 @@ function renderConsole() {
 }
 
 function persist() {
+  const snapshot = JSON.stringify(documents);
+  if (!restoringHistory && snapshot !== historySnapshot) {
+    undoHistory.push(historySnapshot);
+    if (undoHistory.length > historyLimit) undoHistory.shift();
+    redoHistory = [];
+    historySnapshot = snapshot;
+    updateHistoryControls();
+  }
   try {
-    localStorage.setItem(storeKey, JSON.stringify(documents));
+    localStorage.setItem(storeKey, snapshot);
     $("#save-state").innerHTML = "<i></i> Bu cihazda saklandı";
   } catch {
     $("#save-state").textContent = "Yerel kayıt kullanılamıyor";
   }
+}
+
+function updateHistoryControls() {
+  const undo = $("#undo-bp"), redo = $("#redo-bp");
+  if (!undo || !redo) return;
+  undo.disabled = undoHistory.length === 0;
+  redo.disabled = redoHistory.length === 0;
+}
+
+function restoreHistorySnapshot(snapshot) {
+  documents = JSON.parse(snapshot);
+  if (!documents.some((doc) => doc.id === activeId)) activeId = documents[0].id;
+  selectedIds.clear();
+  selectedWire = null;
+  pendingSource = null;
+  wireDrag = null;
+  cameraReady = false;
+  state = { registers: projectState(activeDocument()), inputs: {}, tick: 0 };
+  historySnapshot = JSON.stringify(documents);
+  restoringHistory = true;
+  render();
+  persist();
+  restoringHistory = false;
+  updateHistoryControls();
+}
+
+function undo() {
+  if (!undoHistory.length) return;
+  redoHistory.push(historySnapshot);
+  restoreHistorySnapshot(undoHistory.pop());
+  announce("Son blueprint değişikliği geri alındı.");
+}
+
+function redo() {
+  if (!redoHistory.length) return;
+  undoHistory.push(historySnapshot);
+  restoreHistorySnapshot(redoHistory.pop());
+  announce("Blueprint değişikliği yine uygulandı.");
 }
 
 function renderTabs() {
@@ -850,6 +901,8 @@ document.querySelectorAll(".cad-help-icon").forEach((link) => {
 });
 $("#new-bp").addEventListener("click", newDocument);
 $("#save-bp").addEventListener("click", saveLocal);
+$("#undo-bp").addEventListener("click", undo);
+$("#redo-bp").addEventListener("click", redo);
 $("#export-bp").addEventListener("click", exportBlueprint);
 $("#import-bp").addEventListener("click", () => $("#import-file").click());
 $("#import-file").addEventListener("change", (event) => { if (event.target.files[0]) importBlueprint(event.target.files[0]); event.target.value = ""; });
@@ -860,6 +913,13 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Delete" && selectedIds.size) removeSelectedNodes();
   const shortcuts = { i: "input", o: "output", a: "and", r: "or", x: "xor", n: "not", q: "register" };
   if (shortcuts[event.key.toLowerCase()]) addNode(shortcuts[event.key.toLowerCase()]);
+});
+document.addEventListener("keydown", (event) => {
+  if (!(event.ctrlKey || event.metaKey) || ["INPUT", "TEXTAREA", "SELECT"].includes(event.target?.tagName) || event.target?.isContentEditable) return;
+  const key = event.key.toLowerCase();
+  if (key === "z" && event.shiftKey) { event.preventDefault(); redo(); }
+  else if (key === "z") { event.preventDefault(); undo(); }
+  else if (key === "y") { event.preventDefault(); redo(); }
 });
 $("#console-toggle").addEventListener("click", () => { consoleOpen = !consoleOpen; renderConsole(); });
 $("#console-clear").addEventListener("click", () => { consoleEntries = []; consoleOpen = true; renderConsole(); });
@@ -1079,4 +1139,8 @@ try {
     state.registers = projectState(activeDocument());
   }
 } catch { recordError(ludusError("VL6001", "Yerel blueprint verisi okunamadı; kayıtlı içerik değiştirilmedi.")); announce("Yerel blueprint verisi okunamadı; kayıtlı içerik değiştirilmedi."); }
+historySnapshot = JSON.stringify(documents);
+undoHistory = [];
+redoHistory = [];
+updateHistoryControls();
 render();
