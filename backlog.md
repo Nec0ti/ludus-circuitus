@@ -44,6 +44,8 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Son sürüm durumu
 
+- 2026-12-02: İlk dijital sinyaller dersine ikilik basamak değeri açıklaması PR #68 ile eklendi (`33ab652`). PR CI `46744731874` ve main Pages build/deploy `46745452641` başarılı. Canlı `/docs/dijital-sinyaller/` HTTP 200 döndü; 1, 2, 4, 8 basamakları, `1001₂ = 8+1=9` ve `10₂ = 2` açıklaması yayımlanmış HTML'de doğrulandı. Öğrenci öğrenme etkisi ölçülmedi.
+
 - 2026-12-01: Saat/yazmaç dersi indirilebilir tek bitlik BP örneğine ve gerçek Atölye tick akışına bağlandı; PR #66 (ddf9dc1), CI 46742742920 ve Pages 46743022922 başarılı. Canlı ders/fixture HTTP 200; örnek Q=X, reset 0, D değişiminde hold ve clock tikinde güncelleme için E2E ile kapsanıyor; öğrenci öğrenme etkisi ölçülmedi.
 
 - 2026-12-01: Paralel mantık örneği doğrudan Icarus fixture'ı ile doğrulanıyor; PR #64 (5a91f8c), PR CI 46741496403 ve Pages build/deploy 46741816331 başarılı. Atölye, paralel-yol dersi ve saat/yazmaç docs canlı rotaları HTTP 200 döndü. Doğrulama örnek devrenin sekiz giriş birleşimini kapsar; genel Verilog/FPGA veya öğrenme etkisi iddiası değildir.

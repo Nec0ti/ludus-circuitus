@@ -734,3 +734,9 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Değişen içerik/test dosyaları: `docs/dijital-sinyaller.md`, `tests/e2e/docs.spec.mjs`. Başlangıç işi ve tamamlanma durumu backlog'da güncellendi.
 - Güncel `origin/main` `53eb595` üzerine rebase edildi; upstream #67 saat/yazmaç yayın kayıtları backlog ve backloglog'da korundu. Bu tabanda `npm test` 30/30; Icarus `npm run test:verilog` başarılı (8 paralel örnek vektörü ve genel scalar/vector/project oracle'ları); CSS build ve Jekyll build başarılı; Playwright 49/49; `git diff --check` başarılı. CSS build izlenen CSS dosyasında değişiklik oluşturmadı.
 - Kapsam: yalnız beş istenen temel ders sırası gözden geçirildi. `docs/saat-yazmac.md`, gezinme ve CSS değiştirilmedi. Öğrenci verisi ve öğrenme etkisi iddiası yok; danışman/izin konusu bu içerik görevinin dışında.
+
+## 2026-12-02 — Başlangıç dersi yayını
+
+- PR #68 (`33ab652`) ilk dijital sinyaller dersine ikilik basamak değerleri açıklamasını ve içeriğin korunmasını sağlayan E2E denetimini ekledi. PR CI `46744731874` başarılı olduktan sonra squash ile birleştirildi.
+- Main Pages build/deploy `46745452641` başarılı. Canlı `/docs/dijital-sinyaller/` HTTP 200 döndü; 1, 2, 4, 8 basamak açıklaması, `1001₂`, `8+1=9` ve `10₂` metni yayımlanmış HTML'de doğrulandı.
+- Birleştirme öncesi güncel tabanda kontroller: npm 30/30; Icarus paralel, scalar, project ve vector oracle'ları başarılı; CSS build ve Jekyll build başarılı; Playwright 49/49; `git diff --check` başarılı. Öğrenci verisi toplanmadı ve öğrenme etkisi ölçülmedi.
