@@ -14,6 +14,8 @@
 
 `research/examples/01_parallel_paths.v`, doğrudan kendi kaynak dosyasından derlenen küçük bir Icarus oracle'ına sahiptir (`tests/parallel-paths-oracle.mjs`). Test sekiz A/B/C giriş birleşiminde aynı B girişini kullanan `left_path` ve `right_path` kollarını, ayrıca bu iki kolu XOR'layan `combined` çıkışını kontrol eder. Böylece örnek aynı girişten bağımsız kombinasyonel dallanmayı ve bu kollara bağlı sonraki hesabı birlikte gösterir. Bu tek fixture testidir; eğitim etkisini veya fiziksel zamanlamayı ölçmez.
 
+Saat/yazmaç dersinin tam `assets/examples/one-bit-register.bp` fixture'ı da doğrudan yüklenir; mevcut `generateVerilog` çıktısı Icarus ile derlenip çalıştırılır (`tests/register-fixture-oracle.mjs`). Beklenen Q değerleri `createState`, `evaluate`, `reset` ve `tick` ile elde edilir. Oracle başlangıç X'i, reset sonrası 0'ı, D=1 saat kenarı öncesi tutmayı, tikte 1'e geçişi, D=0 ile tutmayı ve sonraki tikte 0'a geçişi denetler. Böylece indirilebilir öğretim artefaktının kendisi üretici/engine tutarlılığına göre kontrol edilir; genel register oracle'ı tekrarlanmaz, donanım zamanlaması veya öğrenme etkisi ölçülmez.
+
 `tests/verilog-oracle.mjs` sabit tohumla 12 ayrı, 40 kapılı yönlü kombinasyonel devre üretir. AND, OR, XOR ve NOT kapıları önceki sinyallerden seçilir; her modül dört giriş ve bir çıkış kullanır. Icarus Verilog çıktısı saf JS motoruyla karşılaştırılır:
 
 - Her devrede 16 ikili giriş birleşimi;
