@@ -87,6 +87,9 @@ test("clock lesson gives a safe downloadable register example with concrete tick
   const download = page.getByRole("link", { name: "Bir bitlik yazmaç örneğini indir" });
   await expect(download).toHaveAttribute("href", /\/assets\/examples\/one-bit-register\.bp$/);
   await expect(download).toHaveAttribute("download", "");
+  const blueprintResponse = await page.request.get("/assets/examples/one-bit-register.bp");
+  expect(blueprintResponse.ok()).toBe(true);
+  await expect(blueprintResponse.json()).resolves.toMatchObject({ name: "bir_bit_yazmac" });
   await expect(page.locator(".docs-callout")).toContainText("Yeni BP");
   await expect(page.locator(".docs-callout")).toContainText("İçe aktar");
   await expect(page.locator(".docs-callout")).toContainText("Q=X");
