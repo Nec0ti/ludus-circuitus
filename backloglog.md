@@ -7,7 +7,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - İncelenen kaynak tabanı `1c484b407d8fb90cfe00b8b8790c738169589585`; PR #87 sonrasında güvenlik incelemesindeki uygulama/test dosyalarının değişmediği doğrulandı. Ayrıntı [`raports/bp-import-trust-boundary-2026-12-02.md`](raports/bp-import-trust-boundary-2026-12-02.md) içinde.
 - Import boyut/JSON hataları, `VL6001`/`VL6002` ve validator kodları, önceki belgenin korunması, 8 BP / 500 düğüm / 2.000 bağlantı / 500 genişletilmiş düğüm sınırları, modül (`VL4003`) ve kombinasyonel döngü (`VL1004`), yerel kayıt hata yolu ve DOM metin kullanımı incelendi. Somut açık bulunmadı; bu kapsamlı güvenlik sertifikası değildir.
 - Snapshot üzerinde `npm test` 31/31 geçti. Yerel targeted Playwright koşulmadı: taze Jekyll çıktısı bulunmadı ve `bundle` komutu yoktu. Main Pages CI run `46771254576`, aynı `1c484b4` SHA'sında `npm test`, `npm run test:verilog`, `npm run test:e2e` dahil build/deploy adımlarını başarıyla tamamladı.
-- Rapor ve kayıt değişikliği docs-only PR #89 ile açıldı. PR CI run `46772857599` başarılı; birleştirme yapılmadı. Bu görev uygulama kodunu, kullanıcı verisini veya localStorage içeriğini değiştirmedi.
+- Rapor ve kayıt değişikliği docs-only PR #89 ile açıldı. Önceki PR head `729d57f` için CI run `46773139551` başarılıydı. Dal `10833ed` güncel main'e yeniden tabanlandı; yeni head CI sonucu bekleniyor. Birleştirme yapılmadı. Bu görev uygulama kodunu, kullanıcı verisini veya localStorage içeriğini değiştirmedi.
 
 ## 2026-12-02 — Başlangıç incelemesi ve metamorfik oracle yayın kayıtları
 
