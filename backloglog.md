@@ -703,3 +703,12 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - PR #60 build CI 46737030106 yeşil olduktan sonra squash ile merge edildi (main 5038b2c). Repo ayarları merge-commit ve rebase yöntemlerini reddetti; özellik PR'ı ayrı tutuldu ve squash tek geri dönüş birimi oldu.
 - Main Pages 46737429707 build/deploy başarılı. Canlı /docs/paralel-yollar/ HTTP 200; A=1 ve B=1 senaryosu ile atölye bağlantısı yayımlanmış HTML içinde doğrulandı.
 - Öğrenci katılımcısı/verisi yok; öğrenci öğrenme etkisi iddiası eklenmedi.
+
+## 2026-12-02 — Saat/yazmaç dersini gerçek Atölye akışına bağlama
+
+- `docs/saat-yazmac.md` içindeki indirilebilir tek bitlik `.bp` örneğine bağlanan gerçek tarayıcı E2E akışı eklendi. Playwright'ın temiz test bağlamındaki önceki `top.bp` korunurken `Yeni BP` açılır ve fixture yalnızca yeni belgeye içe aktarılır.
+- Browser E2E; import sonrası Q=X, reset ile 0, D=1 iken tik öncesi 0'ı tutma, tek yükselen kenarda 1'e geçme, D=0 iken sonraki tike kadar 1'i tutma ve sonraki tikte 0'a geçme davranışlarını, saat sayacını ve üretilen Verilog satırını doğruluyor. Doküman E2E'si fixture indirmesini ve Atölye bağlantısının yeni sekmede açılmasını da doğruluyor.
+- Dal güncel `origin/main` (`4059b9e`, Undo/Redo PR #63) üzerine rebase edildi. Backlog çakışması çözülürken main'deki Undo/Redo kaydı korundu; bu görevin ölçüm/başlangıç işaretiyle birleştirildi.
+- Doğrulama: `npm run build:css`; `npm test` 30/30; `nix shell nixpkgs#iverilog -c npm run test:verilog`; `nix shell nixpkgs#jekyll -c jekyll build`; `PLAYWRIGHT_PORT=4189 ... npm run test:e2e -- --workers=2` 48/48; `git diff --check`. İlk E2E denemesinde 4173 portundaki yerel sunucu testler sırasında bağlantıyı kesti; benzersiz portta tam paket başarıyla tekrarlandı.
+- Katılımcı verisi yok; E2E yalıtılmış Playwright bağlamında çalıştı ve test öncesi/açık `top.bp` kaydının korunmasını kontrol etti. Uygulama/Atölye editör kodu değiştirilmedi. Push yapılmadı.
+- Commitler (rebase sonrası): `5fc7803`, `e50bc91`, `66f5456`, `a87860d`. Düzeltme/izin konusu açık değil.

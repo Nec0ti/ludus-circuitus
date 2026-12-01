@@ -4,7 +4,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
-- [~] Saat/yazmaç dersi örneğinin `Yeni BP` → içe aktarma → başlangıç X → reset/tik akışını tarayıcıda, mevcut BP'yi koruyarak doğrula.
+- [x] Saat/yazmaç dersi örneğinin `Yeni BP` → içe aktarma → başlangıç X → reset/tik akışı gerçek tarayıcı E2E'siyle doğrulandı; önceki `top.bp` belgesi korunuyor.
 
 ### Devre Atölyesi güvenli düzenleme
 
