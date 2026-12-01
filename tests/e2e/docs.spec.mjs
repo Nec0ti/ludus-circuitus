@@ -10,12 +10,12 @@ test.beforeEach(async ({ page }) => {
 
 test("course introduction is brief and docs use collapsible topic groups", async ({ page }) => {
   await page.goto("/docs/baslangic/");
-  await expect(page.locator(".docs-nav > .docs-nav-group")).toHaveCount(4);
+  await expect(page.locator(".docs-nav-content > .docs-nav-group")).toHaveCount(4);
   await expect(page.getByRole("link", { name: /Kurs planı/ })).toHaveAttribute("aria-current", "page");
   await expect(page.locator(".docs-reading-time")).toContainText("Yaklaşık 1 dakika");
   await expect(page.locator(".docs-article h2")).toHaveCount(2);
   await expect(page.getByRole("link", { name: /1. derse: Dijital sinyaller/ })).toBeVisible();
-  const developerGroup = page.locator(".docs-nav details").nth(2);
+  const developerGroup = page.locator(".docs-nav-content > .docs-nav-group").nth(2);
   await expect(developerGroup).not.toHaveAttribute("open", "");
   await developerGroup.locator("summary").click();
   await expect(developerGroup).toHaveAttribute("open", "");
@@ -25,6 +25,25 @@ test("course introduction is brief and docs use collapsible topic groups", async
     const overflowing = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflowing, `docs page overflow at ${width}px`).toBe(false);
   }
+});
+
+test("mobile docs navigation collapses to reveal the current lesson, then opens on request", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/docs/paralel-yollar/");
+  const menu = page.locator(".docs-nav-mobile");
+  await expect(menu).not.toHaveAttribute("open", "");
+  await expect(menu.locator(":scope > summary")).toContainText("Paralel yollar");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(menu).toHaveAttribute("open", "");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(menu).not.toHaveAttribute("open", "");
+  const heading = await page.locator(".docs-article h1").boundingBox();
+  expect(heading.y).toBeLessThan(360);
+  await menu.locator(":scope > summary").click();
+  const currentLesson = menu.getByRole("link", { name: /4 · Paralel yollar/ });
+  await expect(currentLesson).toBeVisible();
+  await currentLesson.click();
+  await expect(page.locator(".docs-article h1")).toHaveText("Paralel yollar nasıl çalışır?");
 });
 
 test("docs landing page orders concepts, workshop practice and contributor setup", async ({ page }) => {
@@ -191,7 +210,7 @@ test("error catalog lists categories and every diagnostic has its own deep-linke
     await page.goto(`/docs/errors/${code.toLowerCase()}/`);
     await expect(page.locator("h1")).toContainText(code);
     await expect(page.getByRole("link", { name: new RegExp(code) })).toHaveAttribute("aria-current", "page");
-    await expect(page.locator(".docs-nav > .docs-nav-group[open]")).toHaveCount(1);
+    await expect(page.locator(".docs-nav-content > .docs-nav-group[open]")).toHaveCount(1);
     await expect(page.locator(".docs-nav-subgroup[open]")).toHaveCount(1);
     await expect(page.locator(".docs-nav-subgroup[open] a[aria-current='page']")).toHaveCount(1);
     await expect(page.getByRole("link", { name: "Tüm hata kodlarına dön" })).toHaveAttribute("href", /\/ludus-circuitus\/docs\/errors\//);

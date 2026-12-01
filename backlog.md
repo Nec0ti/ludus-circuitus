@@ -8,6 +8,10 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 - [x] Başlangıç dersindeki çok bitli ikilik örneklerden önce basamak değerleri açıklandı; E2E, ilk dersteki ikilik yazım işaretini ve `1001₂` / `10₂` örneklerini koruyor.
 
+### Görsel kalite kapısı
+
+- [x] Ana sayfa, docs ana sayfası ve paralel yollar dersinin 1440×900, 768×1024 ve 390×844 ekranları incelendi. Mobil docs menüsü daraltılabilir hale getirildi; 9 ekranın hiçbirinde yatay taşma yok. Kanıt: `/tmp/ludus-visual-evidence/`.
+
 ### Devre Atölyesi güvenli düzenleme
 
 - [x] Geri al/yinele geçmişi eklendi: blok, kablo, konum, yeniden adlandırma ve açık `.bp` dosyası değişiklikleri 80 adımlık oturum geçmişinde tutuluyor; araç çubuğu, Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z ve Ctrl/Cmd+Y çalışıyor. E2E, kabloyu kaldırıp geri getirmeyi ve yenileme sonrasında kaydı doğruluyor. İzole dal: `feat/workbench-undo-redo`.

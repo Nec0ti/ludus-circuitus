@@ -1,4 +1,7 @@
 <nav class="docs-nav" aria-label="Dokümantasyon bölümleri">
+  <details class="docs-nav-mobile" open>
+  <summary>Öğrenme yolu <small>{{ page.title | escape }}</small></summary>
+  <div class="docs-nav-content">
   <p class="docs-nav-heading">Öğrenme yolu</p>
   <details class="docs-nav-group" {% if page.url == '/docs/' or page.url contains '/docs/baslangic' or page.url contains '/docs/dijital-sinyaller' or page.url contains '/docs/mantik-kapilari' or page.url contains '/docs/yarim-toplayici' or page.url contains '/docs/paralel-yollar' or page.url contains '/docs/saat-yazmac' or page.url contains '/docs/bloktan-verilog' %}open{% endif %}>
     <summary>Temeller <small>6 kısa ders</small></summary>
@@ -56,5 +59,7 @@
       <a href="{{ '/docs/errors/vl6002/' | relative_url }}" {% if page.url == '/docs/errors/vl6002/' %}aria-current="page"{% endif %}>VL6002 · Dosya boyutu</a>
       <a href="{{ '/docs/errors/vl9999/' | relative_url }}" {% if page.url == '/docs/errors/vl9999/' %}aria-current="page"{% endif %}>VL9999 · Beklenmeyen hata</a>
     </details>
+  </details>
+  </div>
   </details>
 </nav>

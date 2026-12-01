@@ -382,6 +382,9 @@ select:focus-visible {
   position: sticky;
   top: 1.5rem;
 }
+.docs-nav-mobile,
+.docs-nav-content { display: contents; }
+.docs-nav-mobile > summary { display: none; }
 
 .docs-nav-heading { margin: 0 0 0.7rem; color: color-mix(in srgb, var(--color-base-content) 58%, transparent); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; }
 .docs-nav-group { margin-block: 0.35rem; }
@@ -909,6 +912,15 @@ button.cad-variable:hover { border-color: #738295; }
   .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; }
   .docs-shell { grid-template-columns: minmax(0, 1fr); }
   .docs-nav { position: static; }
+  .docs-nav-mobile { display: block; border: 1px solid var(--color-base-300); border-radius: .4rem; background: var(--surface-panel); }
+  .docs-nav-mobile > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem .8rem; cursor: pointer; list-style: none; }
+  .docs-nav-mobile > summary::-webkit-details-marker { display: none; }
+  .docs-nav-mobile > summary::after { content: "+"; color: var(--color-primary); font-size: 1.2rem; }
+  .docs-nav-mobile[open] > summary::after { content: "−"; }
+  .docs-nav-mobile > summary small { color: var(--ink-soft); font-size: .85rem; }
+  .docs-nav-content { display: block; padding: .1rem .5rem .5rem; }
+  .docs-nav-mobile:not([open]) > .docs-nav-content { display: none; }
+  .docs-nav-heading { display: none; }
   .docs-nav-group summary { padding-block: .5rem; }
   .docs-nav-subgroup { margin-left: 0.35rem; }
   .docs-nav-subgroup a { padding-block: .28rem; }
