@@ -241,6 +241,15 @@ test("error detail makes its inline help link visible and separates it from the 
     expect(paragraph.y).toBeGreaterThanOrEqual(callout.y + callout.height + 12);
     if (width === 390) await testInfo.attach("error-detail-inline-link-mobile.png", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
   }
+  await page.goto("/docs/kullanim/");
+  const lessonLink = page.locator(".docs-article > p a").first();
+  const lessonStyle = await lessonLink.evaluate((element) => ({
+    color: getComputedStyle(element).color,
+    parentColor: getComputedStyle(element.parentElement).color,
+    decoration: getComputedStyle(element).textDecorationLine,
+  }));
+  expect(lessonStyle.color).toBe(lessonStyle.parentColor);
+  expect(lessonStyle.decoration).toBe("none");
 });
 
 test("core lessons provide keyboard-friendly local self-checks with immediate feedback", async ({ page }) => {
