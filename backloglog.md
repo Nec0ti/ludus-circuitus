@@ -886,3 +886,9 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 
 - Bağımsız incelemede bulunan dört açıklık kapatıldı: istek casusu artık yalnız açıkça listelenen statik sayfa/asset yollarına izin veriyor; Atölye akışından sonra da IndexedDB boşluğu doğrulanıyor; beklenen localStorage anahtarlarının JSON değerleri, blueprint ad/şema/etkin kimlik ilişkisi ve quiz/katılımcı belirteçleri açısından denetleniyor; rapordaki doğrulama durumu gerçek komut sonucuyla tutarlı hale getirildi.
 - Güncel taban `bde694a` üzerine rebase edildi; #82 kayıtları korundu. Nix Chromium'da `PLAYWRIGHT_PORT=4294 npx playwright test tests/e2e/privacy-flow.spec.mjs`: 1/1 geçti. `git diff --check` geçti. PR #84 full CI run `46765784143` geçti (`npm test`, Verilog oracle'ları, Jekyll build ve tam Playwright E2E dahil); katılımcı verisi kullanılmadı.
+
+## 2026-12-02 — Browser gizlilik testi ikinci inceleme düzeltmeleri
+
+- İkinci bağımsız incelemenin açık bulguları giderildi: Chromium'da `BrowserContext.routeWebSocket` ile tüm WebSocket denemeleri sunucuya bağlanmadan kapatılıyor; EventSource resource type, URL izinli olsa bile kaydedilip abort ediliyor. E2E sentetik EventSource ve WebSocket denemelerinin engellendiğini de doğruluyor.
+- localStorage belgelerinin üst seviye blueprint, node, wire ve port yapısı kesin anahtar/tip denetimiyle doğrulanıyor; istenmeyen ek alan/payload reddediliyor. BP/node adları kullanıcı metni olarak kaldığından içerikleri taranmıyor; rapor bu sınıra göre daraltıldı.
+- `PLAYWRIGHT_PORT=4298 npx playwright test tests/e2e/privacy-flow.spec.mjs` Nix Chromium ile 1/1 geçti. `git diff --check` geçti. Bu ikinci düzeltme commitinin full PR CI sonucu beklemede; katılımcı verisi kullanılmadı.
