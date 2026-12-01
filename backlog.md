@@ -20,7 +20,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 - [x] Geri al/yinele geçmişi eklendi: blok, kablo, konum, yeniden adlandırma ve açık `.bp` dosyası değişiklikleri 80 adımlık oturum geçmişinde tutuluyor; araç çubuğu, Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z ve Ctrl/Cmd+Y çalışıyor. E2E, kabloyu kaldırıp geri getirmeyi ve yenileme sonrasında kaydı doğruluyor. İzole dal: `feat/workbench-undo-redo`.
 - [x] Geri al/yinele güvenilirliği: yerel kayıt başarısızlığında Kaydet başarısızlığı duyuruyor; Yeni BP geri alındığında önceki etkin sekme korunuyor. İki E2E ve güncel ana dalda tam kontrol paketi geçti.
 - [x] Etkin BP sekmesi yenileme sonrasında korunuyor. Seçili belge kimliği ayrı localStorage anahtarında tutuluyor; ana belge dizisinin JSON şeması değişmedi ve yok/eski/okunamayan kimlikte ilk belge seçiliyor. E2E ve güncel ana dalda tam kontrol paketi geçti; ayrıntı backloglog kaydında.
-- [~] Tek bitli yarım toplayıcı için node sırası/konumu metamorfik motor testi eklendi; tüm 4 giriş vektörü ve bir clock tiki, ayrıca bilinen tek geçişli node-array evaluator mutasyonu sınandı. Ayrıntı backloglog'da; PR CI/merge bekleniyor.
+- [~] Tek bitli yarım toplayıcı için node sırası/konumu metamorfik motor testi eklendi; tüm 4 giriş vektörü ve bir clock tiki, ayrıca bilinen tek geçişli node-array evaluator mutasyonu sınandı. PR #82 (`fc5e201`) build CI run `46763707985` geçti; merge bekleniyor.
 
 ### Danışmanla netleştir
 

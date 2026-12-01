@@ -7,7 +7,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Başlangıç tabanı `1635976103c9d07472602c92ee47451101657f75` idi. `tests/engine.test.mjs` içine yarım toplayıcıyı ters node sırası, değiştirilmiş canvas koordinatları ve ters wire sırasıyla karşılaştıran test eklendi. Dört 1-bit A/B vektöründe tüm çıkışları karşılaştırır; her vektörde tek `tick` ile XOR toplamını yazmaçta yakalayıp Q çıkışını denetler. Üretim motoru ve UI değiştirilmedi.
 - Kötü mutant kontrolü: `evaluate` içindeki topolojik sırayı tek geçişli `bp.nodes` sırasıyla değiştiren geçici mutasyon yeni testi beklenen şekilde düşürdü (`toplam/tasima` undefined). Mutasyon dosyası geri yüklendi; commit'e dahil değil.
 - Doğrulama: `npm test` 31/31; Icarus `npm run test:verilog` tüm oracle grupları; Playwright playback ve manuel clock semantiği E2E'leri 2/2; Jekyll build; `git diff --check`. Mevcut E2E Play/Pause/Stop'un ilk giriş bitini ve tick sayacını koruduğunu, clocked E2E ise yazmaçların yalnız manuel tick ile güncellendiğini doğrular.
-- Kalan: branch/PR ve hosted CI bekleniyor. Bu test yalnız 1-bit yarım toplayıcı, kayıtlı toplam ve dört binary input vektörünü kapsar; genel Verilog paralellik veya donanım zamanlaması iddiası değildir.
+- PR #82 `fc5e201` için GitHub Actions run `46763707985` build job `143058697069` başarıyla tamamlandı (1m11s); PR deploy atlandı. Bu test yalnız 1-bit yarım toplayıcı, kayıtlı toplam ve dört binary input vektörünü kapsar; genel Verilog paralellik veya donanım zamanlaması iddiası değildir. PR merge edilmedi.
 
 ## 2026-12-02 — Ölçüm peer review raporunun yayını
 
