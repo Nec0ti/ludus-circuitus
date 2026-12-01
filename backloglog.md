@@ -9,6 +9,10 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Mobil incelemede, yeni geçmiş kontrolleri dar ekranda üst çubuğu ikinci satıra sardığında sabit 52 px flex basis'in araç çubuklarını üst üste bindirdiği bulundu; `flex: 0 0 auto` ile gerçek yüksekliğe göre düzenlendi ve küçük ekranda geçmiş etiketleri ikon görünümüne alındı. Hata, eklenen kontrollerin oluşturduğu gerçek bir yerleşim regresyonuydu; temiz `origin/main` üzerinde aynı test geçti.
 - Kontroller: `npm test` 29/29; `npm run build:css`; `nix shell nixpkgs#jekyll -c jekyll build --destination _site`; geri al/yinele odaklı E2E 1/1; mobil dışa aktarma odaklı E2E düzeltme sonrası geçti; tam Playwright E2E 46/46; `git diff --check` başarılı.
 - Başlangıç SHA `a17d23e5fb320ad1c043d8157ab87e9638760618`; `feat/workbench-undo-redo` worktree dalında çalışıldı. Push/merge yapılmadı.
+- Yayın çapraz kontrolü için ayrı release worktree'si oluşturuldu; aday 852e420 güncel main üzerine birleştirildi. Yazarın worktree'sine dokunulmadı, üç aday commit'i içerikte korundu.
+- Güncel tabanda npm test 29/29; nix shell nixpkgs#iverilog -c npm run test:verilog scalar, hiyerarşik ve 1/2/7/31/32 bit oracle'larını geçti; npm run build:css; nix shell nixpkgs#jekyll -c jekyll build; Nix Chromium ile full E2E 46/46 ve git diff --check başarılı.
+- CSS derlemesi tekrarda aynı SHA-256 çıktısını verdi; mevcut derlenmiş CSS'ye yalnızca Tailwind .flex{display:flex} yardımcı kuralını ekledi. Üretilmiş site.css farkı PR'a eşlik ediyor.
+- PR henüz açılmadı; sonraki adım bağımsız PR/yeşil CI, ardından Pages yayını ve canlı atölye doğrulaması. Katılımcı verisi veya öğrenme etkisi iddiası yok.
 
 ## 2026-11-22 — Çalışma alanının kurulması
 
