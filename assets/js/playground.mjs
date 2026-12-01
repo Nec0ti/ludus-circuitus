@@ -176,28 +176,66 @@ function redo() {
 
 function renderTabs() {
   const tabs = $("#document-tabs");
+  const tabList = el("div", "cad-document-tab-list");
+  tabList.setAttribute("role", "tablist");
+  tabList.setAttribute("aria-label", "Açık blueprint dosyaları");
+  const closeControls = [];
+  const selectTab = (id) => {
+    switchDocument(id);
+    tabs.querySelector('[role="tab"][aria-selected="true"]')?.focus({ preventScroll: true });
+  };
   tabs.replaceChildren();
   for (const doc of documents) {
     const wrap = el("div", `cad-tab-wrap${doc.id === activeId ? " is-active" : ""}`);
-    const button = el("button", `cad-document-tab${doc.id === activeId ? " is-active" : ""}`, doc.name);
+    wrap.setAttribute("role", "presentation");
+    const button = el("button", `cad-document-tab has-close${doc.id === activeId ? " is-active" : ""}`, doc.name);
     button.type = "button";
     button.role = "tab";
+    button.dataset.documentId = doc.id;
+    button.tabIndex = doc.id === activeId ? 0 : -1;
     button.setAttribute("aria-selected", String(doc.id === activeId));
-    button.addEventListener("click", () => switchDocument(doc.id));
+    button.addEventListener("click", () => selectTab(doc.id));
+    button.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const index = documents.findIndex((item) => item.id === doc.id);
+      const offset = event.key === "ArrowRight" ? 1 : -1;
+      const next = documents[(index + offset + documents.length) % documents.length];
+      selectTab(next.id);
+    });
     button.addEventListener("dblclick", () => renameDocument(doc));
     const close = el("button", "cad-tab-close", "×");
     close.type = "button";
     close.setAttribute("aria-label", `${doc.name} dosyasını kapat`);
     close.disabled = documents.length === 1;
-    close.addEventListener("click", () => deleteDocument(doc));
-    wrap.append(button, close);
-    tabs.append(wrap);
+    close.dataset.documentId = doc.id;
+    close.addEventListener("click", () => deleteDocument(doc, close));
+    wrap.append(button);
+    tabList.append(wrap);
+    tabs.append(close);
+    closeControls.push({ button, close });
   }
+  tabs.prepend(tabList);
   const add = el("button", "cad-add-tab", "+");
   add.type = "button";
   add.setAttribute("aria-label", "Yeni blueprint aç");
   add.addEventListener("click", newDocument);
   tabs.append(add);
+  const positionCloseControls = () => {
+    const tabsRect = tabs.getBoundingClientRect();
+    for (const { button, close } of closeControls) {
+      const rect = button.getBoundingClientRect();
+      close.style.left = `${rect.right - tabsRect.left + tabs.scrollLeft - close.offsetWidth}px`;
+      close.style.top = `${rect.top - tabsRect.top}px`;
+      close.style.height = `${rect.height}px`;
+    }
+  };
+  tabs.onscroll = positionCloseControls;
+  positionCloseControls();
+  tabs._tabResizeObserver?.disconnect();
+  tabs._tabResizeObserver = new ResizeObserver(positionCloseControls);
+  tabs._tabResizeObserver.observe(tabs);
+  tabs._tabResizeObserver.observe(tabList);
 }
 
 function renameDocument(doc) {
@@ -215,10 +253,13 @@ function renameDocument(doc) {
   render(); persist(); announce(`${previous}.bp yeniden adlandırıldı.`);
 }
 
-function deleteDocument(doc) {
+function deleteDocument(doc, closeButton) {
   if (documents.length === 1) return announce("Son blueprint dosyası kapatılamaz.");
   const users = documents.flatMap((item) => item.bp.nodes.filter((node) => node.type === "module" && node.module === doc.bp.name).map((node) => `${item.bp.name} içindeki ${node.name}`));
-  if (!window.confirm(users.length ? `${doc.name} silinsin mi? Bağlı modül blokları da kaldırılır:\n${users.join("\n")}` : `${doc.name} silinsin mi?`)) return;
+  if (!window.confirm(users.length ? `${doc.name} silinsin mi? Bağlı modül blokları da kaldırılır:\n${users.join("\n")}` : `${doc.name} silinsin mi?`)) {
+    closeButton?.focus({ preventScroll: true });
+    return;
+  }
   for (const item of documents) {
     const removed = new Set(item.bp.nodes.filter((node) => node.type === "module" && node.module === doc.bp.name).map((node) => node.id));
     item.bp.nodes = item.bp.nodes.filter((node) => !removed.has(node.id));
@@ -227,6 +268,7 @@ function deleteDocument(doc) {
   documents = documents.filter((item) => item.id !== doc.id);
   if (activeId === doc.id) switchDocument(documents[0].id);
   else render();
+  $("#document-tabs").querySelector('[role="tab"][aria-selected="true"]')?.focus();
   persist();
 }
 
@@ -567,7 +609,11 @@ function renderVariables(bp, result) {
           if (next === null) return announce(`0 ile ${(1n << BigInt(width)) - 1n} arasında bir tam sayı gir.`);
           state.inputs[node.name] = next;
         }
+        const result = safeEvaluate(activeDocument());
+        const outputs = activeDocument().bp.nodes.filter((item) => item.type === "output").map((item) => `${item.name}: ${displayValue(result.outputs[item.name] ?? X, nodeWidth(item))}`).join(", ");
         render();
+        [...list.querySelectorAll(".cad-variable.is-input")].find((item) => item.dataset.node === node.id)?.focus({ preventScroll: true });
+        announce(`Giriş ${node.name}: ${displayValue(state.inputs[node.name], width)}.${outputs ? ` Çıkışlar: ${outputs}.` : ""}`);
       });
     }
     item.append(el("span", "cad-variable-name", node.name || (node.type === "register" ? "Q" : "Sinyal")));
@@ -690,7 +736,8 @@ function connectPort(nodeId, port, direction) {
     return;
   }
   if (!pendingSource) return;
-  connectWire(pendingSource, { node: nodeId, port });
+  if (!connectWire(pendingSource, { node: nodeId, port })) return;
+  [...(renderedNodes.get(nodeId)?.querySelectorAll(".cad-port") || [])].find((button) => button.dataset.port === port && button.dataset.direction === "input")?.focus({ preventScroll: true });
 }
 
 function beginWireDrag(event, from) {

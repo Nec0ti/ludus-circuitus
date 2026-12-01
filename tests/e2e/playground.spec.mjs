@@ -167,6 +167,100 @@ test("undoing Yeni BP restores the previously active tab without recording tab s
   await expect(page.locator(".cad-document-tab.is-active")).toHaveText("devre2.bp");
 });
 
+test("BP tabs keep focus on click and support wrapping arrow-key navigation", async ({ page }) => {
+  await page.goto("/playground/");
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+
+  const topTab = page.getByRole("tab", { name: "top.bp" });
+  const secondTab = page.getByRole("tab", { name: "devre2.bp" });
+  const thirdTab = page.getByRole("tab", { name: "devre3.bp" });
+  const tabList = page.getByRole("tablist", { name: "Açık blueprint dosyaları" });
+  await expect(tabList.getByRole("tab")).toHaveCount(3);
+  await expect(tabList.getByRole("button", { name: /dosyasını kapat/ })).toHaveCount(0);
+  for (const name of ["top.bp", "devre2.bp", "devre3.bp"]) {
+    const tab = page.getByRole("tab", { name, exact: true });
+    const close = page.getByRole("button", { name: `${name} dosyasını kapat` });
+    const tabBox = await tab.boundingBox();
+    const closeBox = await close.boundingBox();
+    expect(Math.abs(tabBox.x + tabBox.width - (closeBox.x + closeBox.width))).toBeLessThanOrEqual(2);
+    expect(Math.abs(tabBox.y + tabBox.height / 2 - (closeBox.y + closeBox.height / 2))).toBeLessThanOrEqual(2);
+  }
+  await topTab.click();
+  await expect(topTab).toBeFocused();
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await expect(topTab).toHaveJSProperty("tabIndex", 0);
+  await expect(secondTab).toHaveJSProperty("tabIndex", -1);
+
+  await topTab.press("ArrowRight");
+  await expect(secondTab).toBeFocused();
+  await expect(secondTab).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#file-name")).toHaveText("devre2.bp");
+
+  await secondTab.press("ArrowRight");
+  await expect(thirdTab).toBeFocused();
+  await expect(page.locator("#file-name")).toHaveText("devre3.bp");
+  await thirdTab.press("ArrowRight");
+  await expect(topTab).toBeFocused();
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await topTab.press("ArrowLeft");
+  await expect(thirdTab).toBeFocused();
+  await expect(page.locator("#file-name")).toHaveText("devre3.bp");
+});
+test("closing a BP returns focus to the selected tab and cancel keeps the close control focused", async ({ page }) => {
+  await page.goto("/playground/");
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+
+  const topTab = page.getByRole("tab", { name: "top.bp" });
+  const secondTab = page.getByRole("tab", { name: "devre2.bp" });
+  const secondClose = page.getByRole("button", { name: "devre2.bp dosyasını kapat" });
+  await secondClose.focus();
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await secondClose.press("Enter");
+  await expect(secondClose).toBeFocused();
+  await expect(secondTab).toBeVisible();
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await secondClose.focus();
+  await secondClose.press("Enter");
+  await expect(secondTab).toHaveCount(0);
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await expect(topTab).toBeFocused();
+
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await topTab.click();
+  const inactiveClose = page.getByRole("button", { name: "devre2.bp dosyasını kapat" });
+  page.once("dialog", (dialog) => dialog.accept());
+  await inactiveClose.focus();
+  await inactiveClose.press("Enter");
+  await expect(page.getByRole("tab", { name: "devre2.bp" })).toHaveCount(0);
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await expect(topTab).toBeFocused();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  page.once("dialog", (dialog) => dialog.accept("devre3_uzun_mobil_ornek"));
+  await page.getByRole("tab", { name: "devre3.bp" }).dblclick();
+  const thirdTab = page.getByRole("tab", { name: "devre3_uzun_mobil_ornek.bp" });
+  const strip = page.locator("#document-tabs");
+  await strip.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
+  await expect.poll(() => strip.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  const thirdClose = page.getByRole("button", { name: "devre3_uzun_mobil_ornek.bp dosyasını kapat" });
+  const tabBox = await thirdTab.boundingBox();
+  const closeBox = await thirdClose.boundingBox();
+  expect(Math.abs(tabBox.x + tabBox.width - (closeBox.x + closeBox.width))).toBeLessThanOrEqual(2);
+  expect(Math.abs(tabBox.y + tabBox.height / 2 - (closeBox.y + closeBox.height / 2))).toBeLessThanOrEqual(2);
+  await expect(thirdClose).toBeInViewport();
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await thirdClose.focus();
+  await thirdClose.press("Enter");
+  await expect(thirdTab).toHaveCount(0);
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await expect(topTab).toBeFocused();
+  await expect(topTab).toBeInViewport();
+});
 test("undo and redo restore cable edits and keep the result after reload", async ({ page }) => {
   await page.goto("/playground/");
   await page.getByRole("button", { name: "Yeni BP" }).click();
@@ -268,7 +362,18 @@ test("dragging to blank space cancels the cable and keyboard users can connect p
   await target.focus();
   await target.press("Enter");
   await expect(page.locator("#wire-layer .cad-wire:not(.wire-pending)")).toHaveCount(1);
+  await expect(target).toBeFocused();
   await expect(page.locator("#verilog-code")).toContainText("assign cikis = giris;");
+});
+
+test("keyboard input changes keep focus and announce the updated outputs", async ({ page }) => {
+  await page.goto("/playground/");
+  const input = page.locator("#variable-list .cad-variable.is-input").first();
+  await input.focus();
+  await input.press("Enter");
+  await expect(input).toBeFocused();
+  await expect(input).toContainText("1");
+  await expect(page.locator("#sim-status")).toHaveText("Giriş a: 1. Çıkışlar: toplam: 1, tasima: 0.");
 });
 
 test("keeps the console out of the way while drafting and reports incomplete circuits when simulation is requested", async ({ page }) => {
@@ -432,7 +537,7 @@ test("renaming a blueprint updates module references and deleting it removes dep
   await expect(page.locator("#verilog-code")).toContainText("module devre3");
   page.removeAllListeners("dialog");
   page.on("dialog", (dialog) => dialog.accept());
-  await page.locator("#document-tabs .cad-tab-wrap").filter({ hasText: "yardimci.bp" }).getByRole("button", { name: "yardimci.bp dosyasını kapat" }).click();
+  await page.getByRole("button", { name: "yardimci.bp dosyasını kapat" }).click();
   await expect(page.locator(".node-module")).toHaveCount(0);
   await expect(page.locator("#document-tabs .cad-tab-wrap")).toHaveCount(2);
 });
