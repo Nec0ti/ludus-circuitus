@@ -720,10 +720,17 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - PR CI 46741496403 ve main Pages build/deploy 46741816331 başarılı. Canlı /playground/, /docs/paralel-yollar/ ve /docs/saat-yazmac/ rotaları HTTP 200 döndü.
 - Güncel tabanda merge öncesi yerel tekrar: npm test 29/29; Icarus doğrudan 8 vektör + scalar/seeded/project/vector oracle; CSS build; Jekyll build; Chromium Playwright 46/46; git diff --check.
 - Öğrenme etkisi, FPGA zamanlaması veya bütün Verilog dili hakkında çıkarım yapılmadı; öğrenci verisi toplanmadı.
-
 ## 2026-12-01 — Saat/yazmaç ders örneği yayını
 
 - PR #66, CI build 46742742920 yeşil olduktan sonra squash merge edildi: main ddf9dc1. Main Pages build/deploy 46743022922 başarılı.
 - Canlı /docs/saat-yazmac/ ve /assets/examples/one-bit-register.bp HTTP 200; ders HTML'de BP indirme ve yeni sekmede Devre Atölyesi bağlantısı bulundu.
 - Gerçek tarayıcı E2E önceki top.bp belgesini koruyarak örnek importunu, X başlangıcı/reset, D hold, iki tikte Q değerlerini ve Verilog/tick sayacı eşleşmesini kontrol eder. Full E2E 48/48.
 - Katılımcı veya kişisel veri yok; eğitim etkisi iddiası yok.
+
+## 2026-12-02 — İlk derste ikilik basamak değerleri
+
+- Sıfırdan başlayan öğrenci için çok bitli ikilik örneklerin zorunlu önkoşulu eksikti: `1001` ve yarım toplayıcıdaki `10` için basamak değerleri açıklanmıyordu. `docs/dijital-sinyaller.md` artık sağdan sola 1, 2, 4, 8 basamaklarını, ikilik yazımı belirten küçük `₂` işaretini, `1001₂ = 8+1 = 9` ve `10₂ = 2` hesaplarını kısa biçimde anlatıyor ve sonraki yarım toplayıcı dersine bağlıyor.
+- Playwright assertion'ı açıklamanın ilk dijital sinyaller dersinde yer aldığını ve ₂ gösterimini koruyor. İlk koşuda assertion metni yalnızca başlık elementinde arandığı için başarısız oldu; kapsam makale alanına alındı ve güncel 49 testin tamamı geçti. Bu içerik doğrulamasıdır, öğrenci etkisi ölçümü değildir.
+- Değişen içerik/test dosyaları: `docs/dijital-sinyaller.md`, `tests/e2e/docs.spec.mjs`. Başlangıç işi ve tamamlanma durumu backlog'da güncellendi.
+- Güncel `origin/main` `53eb595` üzerine rebase edildi; upstream #67 saat/yazmaç yayın kayıtları backlog ve backloglog'da korundu. Bu tabanda `npm test` 30/30; Icarus `npm run test:verilog` başarılı (8 paralel örnek vektörü ve genel scalar/vector/project oracle'ları); CSS build ve Jekyll build başarılı; Playwright 49/49; `git diff --check` başarılı. CSS build izlenen CSS dosyasında değişiklik oluşturmadı.
+- Kapsam: yalnız beş istenen temel ders sırası gözden geçirildi. `docs/saat-yazmac.md`, gezinme ve CSS değiştirilmedi. Öğrenci verisi ve öğrenme etkisi iddiası yok; danışman/izin konusu bu içerik görevinin dışında.
