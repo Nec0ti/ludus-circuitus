@@ -207,6 +207,60 @@ test("BP tabs keep focus on click and support wrapping arrow-key navigation", as
   await expect(thirdTab).toBeFocused();
   await expect(page.locator("#file-name")).toHaveText("devre3.bp");
 });
+test("closing a BP returns focus to the selected tab and cancel keeps the close control focused", async ({ page }) => {
+  await page.goto("/playground/");
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+
+  const topTab = page.getByRole("tab", { name: "top.bp" });
+  const secondTab = page.getByRole("tab", { name: "devre2.bp" });
+  const secondClose = page.getByRole("button", { name: "devre2.bp dosyasını kapat" });
+  await secondClose.focus();
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await secondClose.press("Enter");
+  await expect(secondClose).toBeFocused();
+  await expect(secondTab).toBeVisible();
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await secondClose.focus();
+  await secondClose.press("Enter");
+  await expect(secondTab).toHaveCount(0);
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await expect(topTab).toBeFocused();
+
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await topTab.click();
+  const inactiveClose = page.getByRole("button", { name: "devre2.bp dosyasını kapat" });
+  page.once("dialog", (dialog) => dialog.accept());
+  await inactiveClose.focus();
+  await inactiveClose.press("Enter");
+  await expect(page.getByRole("tab", { name: "devre2.bp" })).toHaveCount(0);
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await expect(topTab).toBeFocused();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  page.once("dialog", (dialog) => dialog.accept("devre3_uzun_mobil_ornek"));
+  await page.getByRole("tab", { name: "devre3.bp" }).dblclick();
+  const thirdTab = page.getByRole("tab", { name: "devre3_uzun_mobil_ornek.bp" });
+  const strip = page.locator("#document-tabs");
+  await strip.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
+  await expect.poll(() => strip.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  const thirdClose = page.getByRole("button", { name: "devre3_uzun_mobil_ornek.bp dosyasını kapat" });
+  const tabBox = await thirdTab.boundingBox();
+  const closeBox = await thirdClose.boundingBox();
+  expect(Math.abs(tabBox.x + tabBox.width - (closeBox.x + closeBox.width))).toBeLessThanOrEqual(2);
+  expect(Math.abs(tabBox.y + tabBox.height / 2 - (closeBox.y + closeBox.height / 2))).toBeLessThanOrEqual(2);
+  await expect(thirdClose).toBeInViewport();
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await thirdClose.focus();
+  await thirdClose.press("Enter");
+  await expect(thirdTab).toHaveCount(0);
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await expect(topTab).toBeFocused();
+  await expect(topTab).toBeInViewport();
+});
 test("undo and redo restore cable edits and keep the result after reload", async ({ page }) => {
   await page.goto("/playground/");
   await page.getByRole("button", { name: "Yeni BP" }).click();

@@ -209,7 +209,7 @@ function renderTabs() {
     close.setAttribute("aria-label", `${doc.name} dosyasını kapat`);
     close.disabled = documents.length === 1;
     close.dataset.documentId = doc.id;
-    close.addEventListener("click", () => deleteDocument(doc));
+    close.addEventListener("click", () => deleteDocument(doc, close));
     wrap.append(button);
     tabList.append(wrap);
     tabs.append(close);
@@ -253,10 +253,13 @@ function renameDocument(doc) {
   render(); persist(); announce(`${previous}.bp yeniden adlandırıldı.`);
 }
 
-function deleteDocument(doc) {
+function deleteDocument(doc, closeButton) {
   if (documents.length === 1) return announce("Son blueprint dosyası kapatılamaz.");
   const users = documents.flatMap((item) => item.bp.nodes.filter((node) => node.type === "module" && node.module === doc.bp.name).map((node) => `${item.bp.name} içindeki ${node.name}`));
-  if (!window.confirm(users.length ? `${doc.name} silinsin mi? Bağlı modül blokları da kaldırılır:\n${users.join("\n")}` : `${doc.name} silinsin mi?`)) return;
+  if (!window.confirm(users.length ? `${doc.name} silinsin mi? Bağlı modül blokları da kaldırılır:\n${users.join("\n")}` : `${doc.name} silinsin mi?`)) {
+    closeButton?.focus({ preventScroll: true });
+    return;
+  }
   for (const item of documents) {
     const removed = new Set(item.bp.nodes.filter((node) => node.type === "module" && node.module === doc.bp.name).map((node) => node.id));
     item.bp.nodes = item.bp.nodes.filter((node) => !removed.has(node.id));
@@ -265,6 +268,7 @@ function deleteDocument(doc) {
   documents = documents.filter((item) => item.id !== doc.id);
   if (activeId === doc.id) switchDocument(documents[0].id);
   else render();
+  $("#document-tabs").querySelector('[role="tab"][aria-selected="true"]')?.focus();
   persist();
 }
 
