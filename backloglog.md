@@ -2,6 +2,15 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-01 — Paralel yollar Verilog örnek oracle'ı
+
+- Başlangıç dalı night/parallel-dependency-oracle, base 2a64ffb. Kaynak örneğin testlerde derlenmediği fark edildi; shared-input/sonraki bağımlılık iddiası doğrudan fixture ile doğrulanmıyordu.
+- tests/parallel-paths-oracle.mjs kaynak Verilog dosyasını geçici dizinde derleyip çalıştırıyor; sekiz A/B/C ikili birleşiminde AND/OR bağımsız kollarını ve bunların XOR birleşik çıkışını kontrol ediyor. npm run test:verilog yeni oracle'ı diğer Icarus testlerine ekliyor.
+- research/quality/benchmark-gates.md, research/examples/README.md ve research/tubitak/evidence-map.md test kapsamı ve iddia sınırını güncelledi; önceki kanıt haritasındaki iki girişli XOR/AND örneği yanlış tanımlaması düzeltilerek gerçek 3 girişli AND/OR→XOR örneğine göre yazıldı.
+- Doğrulama: ajanın npm test 29/29; npm run test:verilog doğrudan fixture, scalar/seeded/project/vector oracle'ları geçti; git diff --check geçti. Uygulama arayüzü değişmedi, eğitim etkisi ölçülmedi.
+- Ana dala entegrasyon için ayrı release worktree'sinde 852e420 main birleştirildi; fixture/test içeriği değiştirilmedi, özgün iki commit korundu.
+- PR/CI sonucu bekleniyor. Öğrenci verisi, FPGA zamanlaması veya bütün Verilog diline yönelik iddia yok.
+
 ## 2026-11-22 — Çalışma alanının kurulması
 
 - `AGENTS.md`, `const.md`, `backlog.md`, `backloglog.md`, `notes.md`, `README.md` ve `raports/.gitkeep` oluşturuldu.
