@@ -36,6 +36,8 @@ Bu eşleme ve cevap anahtarı `assets/js/quiz-data.mjs` içinde soru `skill` ala
 - Quiz'de harcanan süre puana katılmaz ve alıştırma prototipinde saklanmaz/gönderilmez. Süre daha sonra izinli çalışmada toplanırsa yalnızca ikincil süreç ölçütü olarak değerlendirilmelidir.
 - Geri bildirimli deneme sayfasında doğru cevap ve açıklama sonuç ekranında görünür. Bu sürüm araştırma ön-son uygulaması için doğrudan kullanılamaz: katılımcı önceki cevap anahtarını görmüş olabilir.
 
+Danışman incelemesi için madde anahtarını, üç kazanımın ham puanlarını, örnek hesaplamaları ve geri bildirimsiz standart oturum yönergesini [`scoring-and-session-protocol-draft.md`](scoring-and-session-protocol-draft.md) içinde bulabilirsiniz. Bu ek uygulama onayı değildir.
+
 ## Denetim bulgusu ve yapılan değişiklik
 
 Bağımsız quiz denetiminde ilk sürümde 8 doğru yanıtın yalnız B/C seçeneklerinde olduğu ve dört birincil maddenin çoğunun kapı doğruluk tablosu hesaplaması kaldığı görüldü. Bunun için:
