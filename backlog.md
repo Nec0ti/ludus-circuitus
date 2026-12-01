@@ -13,7 +13,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ### Görsel kalite kapısı
 
-- [x] 2026-12-02 landing, hata kataloğu/detayı, quiz ve tam ekran Playground 1440×900 ile 390×844 ekranlarında incelendi; yalnız hata detayındaki içerik bağlantısı okunabilirliği düzeltildi. Playwright 58/58; yatay taşma yok. Ekran görüntüleri `/tmp/ludus-audit-*.png`; ayrıntı backloglog kaydında.
+- [x] 2026-12-02 landing, hata kataloğu/detayı, quiz ve tam ekran Playground 1440×900 ile 390×844 ekranlarında incelendi; yalnız hata detayındaki içerik bağlantısı okunabilirliği düzeltildi. Playwright 59/59; yatay taşma yok. Ekran görüntüleri `/tmp/ludus-audit-*.png`; ayrıntı backloglog kaydında.
 
 ### Devre Atölyesi güvenli düzenleme
 
