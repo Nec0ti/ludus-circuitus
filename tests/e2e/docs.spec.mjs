@@ -97,6 +97,12 @@ test("clock lesson gives a safe downloadable register example with concrete tick
   const workshop = page.getByRole("link", { name: "Devre Atölyesi'ni yeni sekmede aç" });
   await expect(workshop).toHaveAttribute("href", /\/playground\/$/);
   await expect(workshop).toHaveAttribute("target", "_blank");
+  const downloadEvent = page.waitForEvent("download");
+  await download.click();
+  expect((await downloadEvent).suggestedFilename()).toBe("one-bit-register.bp");
+  const workshopTab = page.context().waitForEvent("page");
+  await workshop.click();
+  await expect(await workshopTab).toHaveURL(/\/playground\/$/);
 });
 
 test("local setup guide lists test tools and builds the static site before E2E", async ({ page }) => {
