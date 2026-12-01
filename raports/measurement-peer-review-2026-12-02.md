@@ -1,6 +1,6 @@
 # Mantık Kontrolü ölçüm taslağı: bağımsız peer review
 
-**Tarih:** 2026-12-02  
+**Tarih:** 2026-12-02
 **Kapsam:** `research/measurement/scoring-and-session-protocol-draft.md`, `quiz-blueprint.md`, `learning-study.md`, `assets/js/quiz-data.mjs` ile izin notları. Uygulama ve quiz değiştirilmedi; katılımcı verisi kullanılmadı.
 
 ## Önceki denetim ve bağımsızlık sınırı

@@ -848,3 +848,9 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - 2026–2027 TÜBİTAK çağrı sayfası ve 2027 rehberi ile TTKB 2025 izin kılavuzu, resmi güncel kaynak olarak kontrol edildi. Rapor hukuki sonuç çıkarmıyor; somut izin sınıflandırmasını danışman ve izin makamına bırakıyor.
 - Kontrol: `git diff --check`; madde/anahtar içeriği kaynak dosyadan elle karşılaştırıldı. Test çalıştırılmadı; uygulama değişikliği yok.
 - Kalan: danışman/alan öğretmeni madde hedefi ve materyali gözden geçirmeli; izin ve onam akışı, uygun örneklem/tasarım, form anlaşılabilirliği ve A/B denkliği kanıtı hâlâ gerekli.
+
+## 2026-12-02 — Ölçüm peer review güncel tabana alındı
+
+- Peer review ve kaynak düzeltmesi `origin/main` `f34e17d` üzerine rebase edildi; backlog çakışmaları çözülürken PR #75/#76/#77/#78 yayın/doğrulama kayıtları korundu. Araştırma raporunun bulgu içeriği değişmedi.
+- Review sonucu aynı: mevcut 4 paralel maddeden yalnız p2 doğrudan yol bağımsızlığını soruyor; A/B denkliği ve öğrenme etkisi kanıtlanmış değil. Ayrıntı `raports/measurement-peer-review-2026-12-02.md` içinde.
+- Bu işlemde katılımcı/öğrenci verisi kullanılmadı; test çalıştırılmadı. `git diff --check` rebase sonrası yapılacak.
