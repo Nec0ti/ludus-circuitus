@@ -170,12 +170,22 @@ test("undoing Yeni BP restores the previously active tab without recording tab s
 test("BP tabs keep focus on click and support wrapping arrow-key navigation", async ({ page }) => {
   await page.goto("/playground/");
   await page.getByRole("button", { name: "Yeni BP" }).click();
+  await page.getByRole("button", { name: "Yeni BP" }).click();
 
   const topTab = page.getByRole("tab", { name: "top.bp" });
   const secondTab = page.getByRole("tab", { name: "devre2.bp" });
+  const thirdTab = page.getByRole("tab", { name: "devre3.bp" });
   const tabList = page.getByRole("tablist", { name: "Açık blueprint dosyaları" });
-  await expect(tabList.getByRole("tab")).toHaveCount(2);
+  await expect(tabList.getByRole("tab")).toHaveCount(3);
   await expect(tabList.getByRole("button", { name: /dosyasını kapat/ })).toHaveCount(0);
+  for (const name of ["top.bp", "devre2.bp", "devre3.bp"]) {
+    const tab = page.getByRole("tab", { name, exact: true });
+    const close = page.getByRole("button", { name: `${name} dosyasını kapat` });
+    const tabBox = await tab.boundingBox();
+    const closeBox = await close.boundingBox();
+    expect(Math.abs(tabBox.x + tabBox.width - (closeBox.x + closeBox.width))).toBeLessThanOrEqual(2);
+    expect(Math.abs(tabBox.y + tabBox.height / 2 - (closeBox.y + closeBox.height / 2))).toBeLessThanOrEqual(2);
+  }
   await topTab.click();
   await expect(topTab).toBeFocused();
   await expect(topTab).toHaveAttribute("aria-selected", "true");
@@ -188,11 +198,14 @@ test("BP tabs keep focus on click and support wrapping arrow-key navigation", as
   await expect(page.locator("#file-name")).toHaveText("devre2.bp");
 
   await secondTab.press("ArrowRight");
+  await expect(thirdTab).toBeFocused();
+  await expect(page.locator("#file-name")).toHaveText("devre3.bp");
+  await thirdTab.press("ArrowRight");
   await expect(topTab).toBeFocused();
   await expect(topTab).toHaveAttribute("aria-selected", "true");
   await topTab.press("ArrowLeft");
-  await expect(secondTab).toBeFocused();
-  await expect(page.locator("#file-name")).toHaveText("devre2.bp");
+  await expect(thirdTab).toBeFocused();
+  await expect(page.locator("#file-name")).toHaveText("devre3.bp");
 });
 test("undo and redo restore cable edits and keep the result after reload", async ({ page }) => {
   await page.goto("/playground/");

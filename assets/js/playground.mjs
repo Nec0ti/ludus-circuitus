@@ -179,6 +179,7 @@ function renderTabs() {
   const tabList = el("div", "cad-document-tab-list");
   tabList.setAttribute("role", "tablist");
   tabList.setAttribute("aria-label", "Açık blueprint dosyaları");
+  const closeControls = [];
   const selectTab = (id) => {
     switchDocument(id);
     tabs.querySelector('[role="tab"][aria-selected="true"]')?.focus({ preventScroll: true });
@@ -187,7 +188,7 @@ function renderTabs() {
   for (const doc of documents) {
     const wrap = el("div", `cad-tab-wrap${doc.id === activeId ? " is-active" : ""}`);
     wrap.setAttribute("role", "presentation");
-    const button = el("button", `cad-document-tab${doc.id === activeId ? " is-active" : ""}`, doc.name);
+    const button = el("button", `cad-document-tab has-close${doc.id === activeId ? " is-active" : ""}`, doc.name);
     button.type = "button";
     button.role = "tab";
     button.dataset.documentId = doc.id;
@@ -207,10 +208,12 @@ function renderTabs() {
     close.type = "button";
     close.setAttribute("aria-label", `${doc.name} dosyasını kapat`);
     close.disabled = documents.length === 1;
+    close.dataset.documentId = doc.id;
     close.addEventListener("click", () => deleteDocument(doc));
     wrap.append(button);
     tabList.append(wrap);
     tabs.append(close);
+    closeControls.push({ button, close });
   }
   tabs.prepend(tabList);
   const add = el("button", "cad-add-tab", "+");
@@ -218,6 +221,21 @@ function renderTabs() {
   add.setAttribute("aria-label", "Yeni blueprint aç");
   add.addEventListener("click", newDocument);
   tabs.append(add);
+  const positionCloseControls = () => {
+    const tabsRect = tabs.getBoundingClientRect();
+    for (const { button, close } of closeControls) {
+      const rect = button.getBoundingClientRect();
+      close.style.left = `${rect.right - tabsRect.left + tabs.scrollLeft - close.offsetWidth}px`;
+      close.style.top = `${rect.top - tabsRect.top}px`;
+      close.style.height = `${rect.height}px`;
+    }
+  };
+  tabs.onscroll = positionCloseControls;
+  positionCloseControls();
+  tabs._tabResizeObserver?.disconnect();
+  tabs._tabResizeObserver = new ResizeObserver(positionCloseControls);
+  tabs._tabResizeObserver.observe(tabs);
+  tabs._tabResizeObserver.observe(tabList);
 }
 
 function renameDocument(doc) {

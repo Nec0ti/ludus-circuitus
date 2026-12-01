@@ -712,9 +712,11 @@ select:focus-visible {
 .cad-tool-help b { color: var(--cad-amber); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
 .cad-selection { margin-top: 10px; color: #758291; font-size: 9px; }
 .cad-editor { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #151a22; }
-.cad-document-tabs { min-height: 37px; display: flex; align-items: stretch; gap: 2px; overflow-x: auto; border-bottom: 1px solid #10141a; background: #1b212a; padding: 4px 7px 0; }
+.cad-document-tabs { position: relative; min-height: 37px; display: flex; align-items: stretch; gap: 2px; overflow-x: auto; border-bottom: 1px solid #10141a; background: #1b212a; padding: 4px 7px 0; }
 .cad-document-tab-list { min-width: 0; display: flex; align-items: stretch; gap: 2px; }
 .cad-document-tab, .cad-add-tab { flex: 0 0 auto; border: 1px solid transparent; border-radius: 4px 4px 0 0; background: transparent; padding: 0 12px; color: #8e9baa; font: 10px var(--font-code); cursor: pointer; }
+.cad-document-tab.has-close { padding-right: 24px; }
+.cad-tab-close { position: absolute; z-index: 1; }
 .cad-document-tab.is-active { border-color: #37424f; border-bottom-color: #151a22; background: #151a22; color: var(--cad-amber); }
 .cad-add-tab { color: var(--cad-teal); font-size: 15px; }
 .cad-canvas-topline { min-height: 31px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #252d37; padding: 0 12px; color: #8492a0; font: 8px var(--font-code); letter-spacing: .08em; }
