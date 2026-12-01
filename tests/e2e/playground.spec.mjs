@@ -139,6 +139,34 @@ test("builds a connection, saves locally, reloads and exports a .bp file", async
   expect((await download).suggestedFilename()).toBe("devre2.bp");
 });
 
+test("does not announce a local save when localStorage writes fail", async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new DOMException("blocked", "QuotaExceededError"); };
+  });
+  await page.goto("/playground/");
+  await page.evaluate(() => {
+    window.__saveAnnouncements = [];
+    new MutationObserver(() => window.__saveAnnouncements.push(document.querySelector("#sim-status").textContent))
+      .observe(document.querySelector("#sim-status"), { childList: true, characterData: true, subtree: true });
+  });
+  await page.getByRole("button", { name: "Kaydet" }).click();
+  await expect(page.locator("#sim-status")).toHaveText("Blueprint bu cihazda kaydedilemedi.");
+  expect(await page.evaluate(() => window.__saveAnnouncements)).not.toContain("Blueprint bu cihazda kaydedildi.");
+});
+
+test("undoing Yeni BP restores the previously active tab without recording tab switches", async ({ page }) => {
+  await page.goto("/playground/");
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await page.getByRole("tab", { name: "devre2.bp" }).click();
+  await expect(page.locator(".cad-document-tab.is-active")).toHaveText("devre2.bp");
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await expect(page.locator(".cad-document-tab.is-active")).toHaveText("devre4.bp");
+  await page.locator("#undo-bp").click();
+  await expect(page.getByRole("tab", { name: "devre4.bp" })).toHaveCount(0);
+  await expect(page.locator(".cad-document-tab.is-active")).toHaveText("devre2.bp");
+});
+
 test("undo and redo restore cable edits and keep the result after reload", async ({ page }) => {
   await page.goto("/playground/");
   await page.getByRole("button", { name: "Yeni BP" }).click();
