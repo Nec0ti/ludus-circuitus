@@ -4,6 +4,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
+- [~] 2026-12-02 Türkçe başlangıç yolu içerik incelemesi raporlandı. Maddi kavram/sıra kusuru bulunmadı; ders içerikleri değiştirilmedi. İçerik incelemesinin yaş grubunda anlaşılabilirlik, okuma süresi veya öğrenme etkisi kanıtı olmadığı açıkça kaydedildi. Docs-only PR #86/CI bekliyor: [`beginner-curriculum-content-review-2026-12-02.md`](raports/beginner-curriculum-content-review-2026-12-02.md).
 - [x] 2026-12-02 Devre Atölyesi ilk kullanım klavye akışı denetlendi. Port bağlantısı ve giriş değiştirme sonrası odak kaybı düzeltildi; giriş/çıkış özeti mevcut simülasyon durum alanında duyuruluyor. E2E ve tam doğrulama geçti; ayrıntı backloglog kaydında.
 - [x] Atölye BP sekmelerinde roving odak, sarımlı sol/sağ ok gezinmesi ve tıklama/klavye sonrası odak korunması eklendi. Sekme kapatma düğmeleri tablist dışında ayrı erişilebilir kontroller olarak kaldı; E2E ve tam doğrulama geçti.
 - [x] BP dosya kapatma sonrası odak korunuyor: etkin sekmeyi kapatınca kalan seçili sekmeye, iptal edilen onayda aynı kapatma düğmesine dönüyor; etkin olmayan dosya kapatılınca seçili sekme korunuyor. Masaüstü ve 390 px mobil E2E ile doğrulandı.
