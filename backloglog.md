@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Başlangıç incelemesi ve metamorfik oracle yayın kayıtları
+
+- GitHub kayıtlarıyla PR #82 merge SHA `bde694a817d4e23aaa3ba25b995a74ae3861b7c1` doğrulandı; PR CI run `46764720241` ve main Pages run `46765003006` başarılı. Oracle'ın kapsamı bir-bitlik yarım toplayıcı, dört giriş vektörü ve tek clock tick ile sınırlı.
+- GitHub kayıtlarıyla PR #86 merge SHA `1c484b407d8fb90cfe00b8b8790c738169589585` doğrulandı; PR build run `46771009734` başarılı, main Pages run `46771254576` build ve deploy adımlarını tamamladı. Bu yayın beginner curriculum content review handoff raporunu ve takip kayıtlarını içeriyor.
+- `backlog.md` içindeki #82 oracle ve #86 handoff maddeleri tamamlandı olarak güncellendi. Açık danışman, örneklem, izin, ölçme aracı ve öğrenme doğrulaması maddeleri değiştirilmedi.
+- Yalnızca backlog ve yayın geçmişi güncellendi; uygulama, dersler ve araştırma ölçüm durumu değişmedi. `git diff --check` ve `nix shell nixpkgs#jekyll -c jekyll build` geçti; uygulama testleri bu takip güncellemesi için çalıştırılmadı.
+
 ## 2026-12-02 — Türkçe başlangıç yolu içerik incelemesi
 
 - Altı başlangıç dersi ilk olarak `3112a82` tabanında; konu sırası, 0/1 ve ikilik köprü, kapı tabloları, yarım toplayıcı, bağımsız paralel yollar, clock/yazmaç/tik ve bloktan Verilog eşlemesi açısından incelendi. PR #85 `00dd660` olarak main'e girdikten sonra raporun tüm dosya/satır referansları bu güncel tabanda yeniden doğrulandı. Maddi içerik kusuru bulunmadı; ders dosyalarına dokunulmadı.
