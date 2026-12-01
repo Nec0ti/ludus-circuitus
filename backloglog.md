@@ -746,7 +746,6 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - PR #68 (`33ab652`) ilk dijital sinyaller dersine ikilik basamak değerleri açıklamasını ve içeriğin korunmasını sağlayan E2E denetimini ekledi. PR CI `46744731874` başarılı olduktan sonra squash ile birleştirildi.
 - Main Pages build/deploy `46745452641` başarılı. Canlı `/docs/dijital-sinyaller/` HTTP 200 döndü; 1, 2, 4, 8 basamak açıklaması, `1001₂`, `8+1=9` ve `10₂` metni yayımlanmış HTML'de doğrulandı.
 - Birleştirme öncesi güncel tabanda kontroller: npm 30/30; Icarus paralel, scalar, project ve vector oracle'ları başarılı; CSS build ve Jekyll build başarılı; Playwright 49/49; `git diff --check` başarılı. Öğrenci verisi toplanmadı ve öğrenme etkisi ölçülmedi.
-
 ## 2026-12-02 — Dokümantasyon mobil gezintisi yayını
 
 - PR #70 (`026d802`) dokümantasyon yan menüsünü mobilde mevcut sayfayı gösteren açılır menüye dönüştürdü; geniş ekranda tam yan menü korunuyor. Viewport 390→1280→390 E2E denetimi `matchMedia` değişimini ve ilgili ders bağlantısını doğruluyor.
@@ -768,3 +767,13 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - PR #72 (`5a64571`) `persist()` hata sonucunun başarı diye duyurulmasını engelledi ve yeni blueprint geri alınınca önceki etkin sekmeyi geri yükledi. PR CI `46750055670` başarılı olduktan sonra squash merge edildi.
 - Main Pages build/deploy `46750375579` başarılı. Canlı `/playground/` HTTP 200 verdi. Tarayıcıda `Kaydet` başarı durum metni göründü; iki yeni BP açıp ikinci sekmeye geçtikten sonra üçüncüyü oluşturup Undo çalıştırınca silinen yeni sekme kaldırıldı ve `devre2.bp` yeniden etkin oldu.
 - PR öncesi güncel tabanda `npm test` 30/30, Icarus scalar/project/vector ve paralel oracle'ları, CSS/Jekyll ve Playwright E2E 52/52 geçti. Kişisel/öğrenci verisi kullanılmadı; bu teknik doğrulamadır, öğrenme sonucu değildir.
+
+## 2026-12-02 — Atölye klavye akışı erişilebilirlik düzeltmeleri
+
+- Klavye ile çıkış portuna Enter basarak bağlantı kurulduğunda canvas düğümleri yeniden çiziliyor ve odak BODY'ye düşüyordu. Başarılı bağlantıdan sonra odak yeniden hedef giriş portuna verildi; E2E artık hedefin odakta kaldığını doğruluyor.
+- Giriş değişkeni düğmesi render sırasında DOM'dan kaldırıldığı için Enter/Space sonrası odak kayboluyordu. Değer güncellemesinden sonra aynı giriş düğmesi yeniden odaklanıyor; mevcut `#sim-status` durum alanı yeni giriş ve hesaplanan çıkışları tek kısa mesajla duyuruyor. E2E odak, yeni değer ve erişilebilir durum metnini kontrol ediyor.
+- İnceleme kapsamı: ilk kullanımda blok ekleme/port bağlantısı, seçim/silme, sekmeler, geri al/yinele ve simülasyon/tik/reset kontrolleri. Simülasyon kontrolleri adlandırılmış yerel butonlar; mevcut durum alanı tik/reset bilgisi veriyor. Blok düğümleri ve portların adları var; düğüm seçimi/taşıma/silme klavyeyle çalışıyor. Bu görevde undo/persist veya sekme kodu değiştirilmedi.
+- Ayrı düşük öncelikli bulgu: BP sekmesi değişince `renderTabs()` sekme DOM'unu değiştirerek odağı BODY'ye bırakıyor; `tablist` içinde ok tuşlarıyla gezinme ve roving tabindex yok. Tekrar üretim: birden fazla BP aç, klavyeyle ilk sekmeye odaklanıp Enter ile diğerine geç; focus BODY olur. Backlog'a ayrı iş olarak eklendi.
+- Kanıt sınırı: gerçek ekran okuyucu (NVDA/JAWS/VoiceOver) ile sesli kullanım testi yapılamadı; semantik ad/state, DOM focus ve Playwright durum alanı kontrolleri kullanıldı. Atölyede blok kopyalama özelliği bulunmadığından kopyalama akışı kapsam dışıydı.
+- Doğrulama güncel `origin/main` `33ab652` tabanında: `npm test` 30/30; `npm run build:css`; Icarus ile `nix shell nixpkgs#iverilog -c npm run test:verilog`; Jekyll ile `nix shell nixpkgs#jekyll -c jekyll build`; ayrılmış `PLAYWRIGHT_PORT=4190` ve Nix Chromium ile tam Playwright E2E 50/50; `git diff --check`. Playwright varsayılan Chromium ikilisi eksik `libglib` nedeniyle açılamadı; ortamın Nix Chromium ikilisiyle yeniden çalıştırılan tam suite geçti.
+- Uygulama/test değişikliği yerel commit `a3742b5` (`Keep keyboard focus through circuit actions`) içinde. Bu audit dalında push, PR veya merge yapılmadı.

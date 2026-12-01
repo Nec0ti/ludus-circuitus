@@ -4,7 +4,8 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
-- [~] 2026-12-02 Devre Atölyesi ilk kullanımının klavye ve ekran okuyucu akışını denetle: blok ekleme/port bağlantısı, seçim/silme, sekmeler, geri al/yinele, simülasyon ve reset. Kaynak/E2E kapsamı okunuyor; kritik kusurlar için yeniden üretim ve dar düzeltme değerlendirilecek.
+- [x] 2026-12-02 Devre Atölyesi ilk kullanım klavye akışı denetlendi. Port bağlantısı ve giriş değiştirme sonrası odak kaybı düzeltildi; giriş/çıkış özeti mevcut simülasyon durum alanında duyuruluyor. E2E ve tam doğrulama geçti; ayrıntı backloglog kaydında.
+- [~] Atölye BP sekmeleri `tablist`/`tab` rolüne ve seçili duruma sahip; sekme değişiminde odak BODY'ye düşüyor, sekmeler arasında ok tuşlarıyla gezinme yok. Klavye kullanıcısı her seferinde Tab ile başa dönmek zorunda. Düşük öncelikli takip; ayrı değişiklik olarak ele alınmalı.
 - [x] Saat/yazmaç dersi örneğinin `Yeni BP` → içe aktarma → başlangıç X → reset/tik akışı gerçek tarayıcı E2E'siyle doğrulandı; önceki `top.bp` belgesi korunuyor.
 
 - [x] Başlangıç dersindeki çok bitli ikilik örneklerden önce basamak değerleri açıklandı; E2E, ilk dersteki ikilik yazım işaretini ve `1001₂` / `10₂` örneklerini koruyor.
