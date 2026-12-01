@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "bir_bit_yazmac",
+  "nodes": [
+    { "id": "data", "type": "input", "name": "D", "x": 48, "y": 104 },
+    { "id": "reg", "type": "register", "name": "", "x": 250, "y": 104 },
+    { "id": "stored", "type": "output", "name": "Q", "x": 480, "y": 104 }
+  ],
+  "wires": [
+    { "from": { "node": "data", "port": "out" }, "to": { "node": "reg", "port": "d" } },
+    { "from": { "node": "reg", "port": "out" }, "to": { "node": "stored", "port": "in" } }
+  ]
+}
