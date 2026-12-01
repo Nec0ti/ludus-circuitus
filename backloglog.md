@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Saat/yazmaç ders fixture'ı Icarus oracle'ı
+
+- `tests/register-fixture-oracle.mjs` tam `assets/examples/one-bit-register.bp` dosyasını okur, `generateVerilog` çıktısını geçici dizinde Icarus ile derleyip çalıştırır; beklenen altı Q değeri `createState/evaluate/reset/tick` üzerinden türetilir. Başlangıç X, reset 0, D=1 iken kenar öncesi tutma, ilk tikte 1, D=0 iken tutma ve sonraki tikte 0 denetlenir. `iverilog`/`vvp` yoksa oracle anlaşılır hata ile durur.
+- `npm run test:verilog` içine fixture oracle'ı eklendi; `research/quality/benchmark-gates.md` ve bu iş panosu tam öğretim artefaktının kontrol edildiğini ve kanıt sınırını kaydeder. Genel çok-bit register oracle'ı tekrarlanmadı; uygulama arayüzü veya fixture değiştirilmedi.
+- Başlangıç `4c4e69a`; değişiklikler iki küçük commit'e ayrıldı. Geçici Nix Icarus ile odaklı oracle, npm test, tüm Icarus kapısı, CSS/Jekyll build ve benzersiz 4317 portunda full Playwright E2E 49/49 geçti; `git diff --check` ve son origin/main rebase sonrası tekrar edilecek.
+- Öğrenci/katılımcı verisi yoktur. Oracle örnek fixture'ın motor/üretilen-Verilog tutarlılığını kapsar; genel Verilog/FPGA zamanlaması veya öğrenme etkisi iddiası oluşturmaz.
+
 ## 2026-12-01 — Paralel yollar Verilog örnek oracle'ı
 
 - Başlangıç dalı night/parallel-dependency-oracle, base 2a64ffb. Kaynak örneğin testlerde derlenmediği fark edildi; shared-input/sonraki bağımlılık iddiası doğrudan fixture ile doğrulanmıyordu.
