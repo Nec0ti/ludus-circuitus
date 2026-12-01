@@ -13,13 +13,14 @@ Bu depodaki otomatik kontroller yazılımın seçilmiş davranışlarını ve ya
 |---|---|---|---|
 | Tek blueprint'ten üretilen kombinasyonel Verilog, seçilmiş mantıksal örneklerde JS simülatörüyle aynı sonucu verir. | tests/verilog-oracle.mjs; 12 deterministik 40 kapılı devre ve 252 ikili/X'li vektör sonucu. | npm run test:verilog | Her Verilog programı, sentezlenebilirlik, fiziksel zamanlama veya FPGA kartı. |
 | Seçili çok-bitli operatörler ve yazmaç davranışı Icarus Verilog ile karşılaştırılır. | tests/vector-verilog-oracle.mjs; 1, 2, 7, 31, 32 bit; 1.920 vektör-çıkış karşılaştırması ve register kenar/reset kontrolleri. | npm run test:verilog | Desteklenen küme dışında tüm dil davranışı veya öğrenme artışı. |
+| Öğretim örneğindeki paylaşılan girişli iki bağımsız kol ve bunlara bağlı çıkış, sekiz iki-durumlu giriş için Verilog simülatöründe beklenen sonucu verir. | research/examples/01_parallel_paths.v; tests/parallel-paths-oracle.mjs, Icarus ile bütün A/B/C birleşimleri. | npm run test:verilog | Her HDL davranışı, FPGA zamanlaması veya öğrencinin paralelliği kavradığı. |
 | Çok dosyalı blueprint hiyerarşisi doğrulanır ve kaynak sınırları uygulanır. | tests/project.test.mjs, tests/project-verilog-oracle.mjs; modül grafiği, flatten sınırı ve proje Verilog oracle'ı. | npm test && npm run test:verilog | Sınırsız büyüklükte tasarım ya da endüstriyel sentez aracı olmayı. |
 | Tarayıcı iş akışları test edilmiş senaryolarda çalışır. | tests/e2e/; atölye, dokümantasyon, quiz, ana sayfa ve görsel kontroller. | npm run test:e2e | Her cihaz/tarayıcıda kusursuzluk veya öğrenme kazanımı. |
 | Jüri ve ekip test kapılarının kapsamını görebilir. | research/quality/benchmark-gates.md; sabit tohum, fixture ölçeği, CI ve sınırlar. | npm test; npm run test:verilog; npm run build:css; bundle exec jekyll build; npm run test:e2e | Test kapsamı dışındaki davranışları veya testlerin pedagojik etkisini. |
 
 ## Jüride açılabilecek örnekler
 
-- [İki paralel mantık yolu](../examples/01_parallel_paths.v): iki girdi, XOR ve AND çıkışlarını birlikte örnekler.
+- [İki paralel mantık yolu](../examples/01_parallel_paths.v): ortak B girişli AND ve OR kollarını, ardından ikisinin çıkışına bağlı XOR hesabını örnekler. Sekiz giriş birleşimi Icarus oracle'ıyla kontrol edilir.
 - [Bir bitlik yazmaç](../examples/02_register.v): clock kenarı ve state değişimini gösterir.
 - [Ondalık sayaç](../examples/03_decimal_counter.v): sıralı devre örneğidir; Verilog sözdizimi/örneği olarak anlatın, ürünün her davranışı için oracle fixture'ı olduğunu varsaymayın.
 - [Test kapsamı ve sınırlar](../quality/benchmark-gates.md): hangi komutun hangi davranışı kontrol ettiğinin ayrıntılı kaydı.

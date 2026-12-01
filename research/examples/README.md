@@ -12,4 +12,6 @@ Bu örnekler 2026-11-23 tarihinde proje için yazılmıştır (**PROJECT EXAMPLE
 
 Onluk gösterim yeni başlayan kullanıcıyı gereksiz bit yazımından koruyabilir; Verilog'un bit vektörleriyle çalışan dijital donanım modeli korunmalıdır. Örneğin 4 bitlik sinyal `0`–`15` aralığını tutar; onluk sayaç örneği bilinçli olarak `0`–`9` aralığına sarar. İlk iki kolun animasyonu fiziksel akım veya gerçek kapı gecikmesi anlamına gelmez; mantıksal değerlerin ilişkisini gösterir.
 
-Bu dosyalarda testbench ve ölçüm eşikleri yok; bunlar test/benchmark şartnamesi yazılırken ayrıca eklenmeli. Araca eklenmeden önce örneklerin simülatörle derlenip beklenen giriş/clock izleriyle doğrulanması gerekir.
+`01_parallel_paths.v`, kaynak dosyasını doğrudan derleyen deterministik Icarus testbench'ine sahiptir: `npm run test:verilog` sekiz A/B/C birleşimini, ortak B girişli AND/OR kollarını ve bu iki sonuca bağlı XOR çıkışını doğrular. Seeded, çok-bitli ve yazmaç oracle'ları farklı kapsamlar için ayrıca çalışır.
+
+Bu oracle yalnızca örneğin sekiz ikili giriş birleşimini ve beklenen çıkışlarını kontrol eder. Gerçek FPGA zamanlaması, bütün Verilog davranışları veya öğrenme etkisi hakkında kanıt değildir.
