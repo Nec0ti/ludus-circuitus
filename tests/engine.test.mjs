@@ -23,6 +23,37 @@ test("half adder matches all input vectors", () => {
   }
 });
 
+test("one-bit half-adder results do not depend on node order or canvas positions", () => {
+  const original = halfAdderBlueprint();
+  original.nodes.push(
+    { id: "reg", type: "register", name: "", x: 720, y: 80 },
+    { id: "out_q", type: "output", name: "q", x: 920, y: 80 }
+  );
+  original.wires.push(
+    { from: { node: "sum", port: "out" }, to: { node: "reg", port: "d" } },
+    { from: { node: "reg", port: "out" }, to: { node: "out_q", port: "in" } }
+  );
+  const reordered = {
+    ...original,
+    nodes: [...original.nodes].reverse().map((node) => ({ ...node, x: 1000 - node.x, y: 800 - node.y })),
+    wires: [...original.wires].reverse()
+  };
+
+  for (const [a, b, sum, carry] of [[0, 0, 0, 0], [0, 1, 1, 0], [1, 0, 1, 0], [1, 1, 0, 1]]) {
+    const inputs = { a, b };
+    const before = evaluate(original, inputs);
+    const reorderedBefore = evaluate(reordered, inputs);
+    assert.deepEqual(before.outputs, reorderedBefore.outputs);
+    assert.deepEqual(before.outputs, { toplam: sum, tasima: carry, q: X });
+
+    const next = tick(original, inputs, createState(original));
+    const reorderedNext = tick(reordered, inputs, createState(reordered));
+    assert.deepEqual(next, reorderedNext);
+    assert.deepEqual(evaluate(original, inputs, next).outputs, { toplam: sum, tasima: carry, q: sum });
+    assert.deepEqual(evaluate(reordered, inputs, reorderedNext).outputs, { toplam: sum, tasima: carry, q: sum });
+  }
+});
+
 test("logic gates follow Verilog four-state truth tables", () => {
   const vectors = [0, 1, X];
   for (const a of vectors) for (const b of vectors) {

@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Tek bitli node sırası metamorfik oracle'ı
+
+- Başlangıç tabanı `1635976103c9d07472602c92ee47451101657f75` idi. `tests/engine.test.mjs` içine yarım toplayıcıyı ters node sırası, değiştirilmiş canvas koordinatları ve ters wire sırasıyla karşılaştıran test eklendi. Dört 1-bit A/B vektöründe tüm çıkışları karşılaştırır; her vektörde tek `tick` ile XOR toplamını yazmaçta yakalayıp Q çıkışını denetler. Üretim motoru ve UI değiştirilmedi.
+- Kötü mutant kontrolü: `evaluate` içindeki topolojik sırayı tek geçişli `bp.nodes` sırasıyla değiştiren geçici mutasyon yeni testi beklenen şekilde düşürdü (`toplam/tasima` undefined). Mutasyon dosyası geri yüklendi; commit'e dahil değil.
+- Doğrulama: `npm test` 31/31; Icarus `npm run test:verilog` tüm oracle grupları; Playwright playback ve manuel clock semantiği E2E'leri 2/2; Jekyll build; `git diff --check`. Mevcut E2E Play/Pause/Stop'un ilk giriş bitini ve tick sayacını koruduğunu, clocked E2E ise yazmaçların yalnız manuel tick ile güncellendiğini doğrular.
+- Kalan: branch/PR ve hosted CI bekleniyor. Bu test yalnız 1-bit yarım toplayıcı, kayıtlı toplam ve dört binary input vektörünü kapsar; genel Verilog paralellik veya donanım zamanlaması iddiası değildir.
+
 ## 2026-12-02 — Ölçüm peer review raporunun yayını
 
 - Rapor [PR #79](https://github.com/Nec0ti/ludus-circuitus/pull/79) ile `9f34a9a50045f136823dcee55beddcc8c6635d9a` merge SHA'sında main'e alındı. PR CI [run `46760109312`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46760109312) build başarılı; Pages deploy PR bağlamında atlandı. Main'in yetkili build/deploy [run `46760522509`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46760522509) build ve deploy adımları başarılı tamamlandı.
