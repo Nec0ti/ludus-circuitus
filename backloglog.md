@@ -6,7 +6,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 
 - `tests/register-fixture-oracle.mjs` tam `assets/examples/one-bit-register.bp` dosyasını okur, `generateVerilog` çıktısını geçici dizinde Icarus ile derleyip çalıştırır; beklenen altı Q değeri `createState/evaluate/reset/tick` üzerinden türetilir. Başlangıç X, reset 0, D=1 iken kenar öncesi tutma, ilk tikte 1, D=0 iken tutma ve sonraki tikte 0 denetlenir. `iverilog`/`vvp` yoksa oracle anlaşılır hata ile durur.
 - `npm run test:verilog` içine fixture oracle'ı eklendi; `research/quality/benchmark-gates.md` ve bu iş panosu tam öğretim artefaktının kontrol edildiğini ve kanıt sınırını kaydeder. Genel çok-bit register oracle'ı tekrarlanmadı; uygulama arayüzü veya fixture değiştirilmedi.
-- Başlangıç `4c4e69a`; değişiklikler iki küçük commit'e ayrıldı. Geçici Nix Icarus ile odaklı oracle, npm test, tüm Icarus kapısı, CSS/Jekyll build ve benzersiz 4317 portunda full Playwright E2E 49/49 geçti; `git diff --check` ve son origin/main rebase sonrası tekrar edilecek.
+- İstenen bağımsız worktree başlangıç `4c4e69a` üzerinden açıldı; upstream görev sırasında `026d802`'ye ilerledi ve üç commit bu son `origin/main` üzerine rebase edildi. Rebase sonrası `npm test` 30/30; odaklı fixture oracle'ı ve `npm run test:verilog` (paralel, fixture, scalar/seeded, project, vector) başarılı; `npm run build:css`, Jekyll build ve port 4319'da Nix Chromium Playwright 50/50 geçti. `git diff --check` başarılı; CSS build izlenen CSS dosyasını değiştirmedi.
 - Öğrenci/katılımcı verisi yoktur. Oracle örnek fixture'ın motor/üretilen-Verilog tutarlılığını kapsar; genel Verilog/FPGA zamanlaması veya öğrenme etkisi iddiası oluşturmaz.
 
 ## 2026-12-01 — Paralel yollar Verilog örnek oracle'ı
