@@ -13,6 +13,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - #74 canlı yayın kaydının PR #75 ile `1e2d076` olarak main'e girmesinden sonra oracle dalı bu tam commit üzerine rebase edildi; #75'in backlog ve backloglog değişiklikleri korundu.
 - Taban `1e2d076` üzerinde tam kapılar yeniden geçti: `npm test` 30/30; Icarus `npm run test:verilog` içindeki tüm beş oracle grubu (fixture oracle'ı dahil); CSS build; Jekyll build; Chromium E2E 55/55; `git diff --check`. CSS build izlenen dosyada fark üretmedi.
 - PR #75 sonrası bu teyit, daha önceki PR #74 tabanındaki doğrulamayı günceller. Uygulama davranışı değişmedi; ayrı oracle PR'ı açıldıktan sonra yeşil `build` CI bekleniyor; merge edilmeyecek.
+- PR #76: head `359ec3a748bb77814c385fa78512fa066a079f32`; GitHub Actions run `46755529540`, `build` job `143029905069` başarılı (1m10s), PR `deploy` job `143030661627` atlandı. Night-release/Pages doğrulaması bu PR merge olduktan sonra oluşur; merge edilmedi.
 
 ## 2026-12-02 — Saat/yazmaç ders fixture'ı Icarus oracle'ı
 
