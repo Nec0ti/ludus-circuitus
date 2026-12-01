@@ -881,3 +881,8 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Önceki quiz E2E'sinin network spy'ı Atölye akışını kapsamıyordu. `tests/e2e/privacy-flow.spec.mjs` quiz tamamlama/reload ve yeni BP oluşturma boyunca bütün istekleri kaydedip external origin, GET dışı, query ve body'yi abort ediyor; aynı zamanda cookie, IndexedDB ve storage durumlarını kontrol ediyor.
 - Doğrulama: `npm ci` başarılı (0 npm açığı); CSS build; Jekyll build; Nix Chromium ile port 4293'te yeni E2E 1/1 geçti; `git diff --check` başarılı. Gözlenen istekler aynı origin statik GET'lerdi; quiz sonrası storage boş ve reload'da yanıt/puan yoktu; Atölye yalnız iki beklenen yerel blueprint anahtarını yazdı.
 - Katılımcı/öğrenci testi veya verisi kullanılmadı. Bu kaynak/browser denetimi GitHub Pages/CDN access loglarını, eklentileri, işletim sistemi ağ davranışını ya da kullanıcının serbest blueprint alanlarına yazabileceği kişisel bilgileri kapsamaz; hukuki uygunluk sonucu değildir.
+
+## 2026-12-02 — Browser casusu inceleme düzeltmeleri
+
+- Bağımsız incelemede bulunan dört açıklık kapatıldı: istek casusu artık yalnız açıkça listelenen statik sayfa/asset yollarına izin veriyor; Atölye akışından sonra da IndexedDB boşluğu doğrulanıyor; beklenen localStorage anahtarlarının JSON değerleri, blueprint ad/şema/etkin kimlik ilişkisi ve quiz/katılımcı belirteçleri açısından denetleniyor; rapordaki doğrulama durumu gerçek komut sonucuyla tutarlı hale getirildi.
+- Güncel taban `bde694a` üzerine rebase edildi; #82 kayıtları korundu. Nix Chromium'da `PLAYWRIGHT_PORT=4294 npx playwright test tests/e2e/privacy-flow.spec.mjs`: 1/1 geçti. `git diff --check` geçti. Full PR CI bu kayıt hazırlanırken beklemede; katılımcı verisi kullanılmadı.

@@ -13,9 +13,9 @@ Denetim `1635976` tabanında quiz ve Devre Atölyesi kaynaklarını; `const.md`,
 
 ## Tarayıcı casusu
 
-Yeni `tests/e2e/privacy-flow.spec.mjs`, Jekyll çıktısını yerel statik sunucuda Chromium ile çalıştırıyor. Route casusu her isteği kaydedip dış origin, GET dışı yöntem, query veya gövde taşıyan isteği abort ediyor ve testi başarısız kılıyor. Test; A formundaki doğru yanıtları tamamlıyor, sonucu görüyor, sayfayı yeniliyor ve ardından Atölye'de yeni blueprint oluşturuyor.
+Yeni `tests/e2e/privacy-flow.spec.mjs`, Jekyll çıktısını yerel statik sunucuda Chromium ile çalıştırıyor. Route casusu yalnız quiz/Atölye sayfaları ve testte kullanılan CSS, favicon ve modül dosyalarının açıkça izinli yollarına GET'e izin veriyor; diğer yolları, dış origin'i, query'yi ve gövdeyi abort edip testi başarısız kılıyor. Test; A formundaki doğru yanıtları tamamlıyor, sonucu görüyor, sayfayı yeniliyor ve ardından Atölye'de yeni blueprint oluşturuyor.
 
-Gözlenen akışta quiz ve Atölye yalnızca aynı origin'e statik GET istekleri yaptı; dış origin, query, istek gövdesi veya `fetch`/XHR isteği oluşmadı. Quiz sonrası local/session storage, cookie ve IndexedDB boş kaldı; reload sonrası seçimler/sonuç kayboldu. Atölye kullanımı yalnızca iki beklenen yerel blueprint anahtarını yazdı; cookie/session storage ve IndexedDB oluşmadı.
+Gözlenen akışta quiz ve Atölye yalnızca izin verilen statik GET yollarını kullandı; dış origin, izin verilmeyen yol, query, istek gövdesi veya `fetch`/XHR isteği oluşmadı. Quiz sonrası local/session storage, cookie ve IndexedDB boş kaldı; reload sonrası seçimler/sonuç kayboldu. Atölye kullanımı yalnızca iki beklenen yerel blueprint anahtarını yazdı. Test, saklanan JSON değerlerini de okur: iki beklenen blueprint adını, kayıt şemasını ve etkin belgenin kimlikle eşleşmesini doğrular; quiz sonucu/puanı ve katılımcı/veri alanlarına ilişkin belirteçlerin değerlerde bulunmadığını denetler. Atölye sonrasında da session storage, cookie ve IndexedDB boş kalır.
 
 ## Önceki denetime göre test boşluğu
 
@@ -25,8 +25,8 @@ Gözlenen akışta quiz ve Atölye yalnızca aynı origin'e statik GET istekleri
 
 - `npm ci` başarılı; 0 npm açığı raporlandı.
 - `npm run build:css` ve `nix shell nixpkgs#jekyll -c jekyll build --destination _site` başarılı.
-- `PLAYWRIGHT_PORT=4293` ve Nix Chromium ile `tests/e2e/privacy-flow.spec.mjs`: **1/1 geçti**.
-- `git diff --check` ayrıca çalıştırılacak. Tam E2E paketi bu görevde çalıştırılmadı; PR CI'nin sonucu ayrıca beklenmeli.
+- Nix Chromium ve `PLAYWRIGHT_PORT=4294` ile güncellenen `tests/e2e/privacy-flow.spec.mjs`: **1/1 geçti**; gözlenen bütün istek yolları açık statik izin listesindeydi.
+- `git diff --check` bu güncellemede başarılı. Tam E2E paketi çalıştırılmadı; PR CI sonucu, güncellenen başlık için ayrıca bekleniyor.
 - Tarayıcı casusu bu test sunucusundan sayfa kodunun çıkarmaya çalıştığı istekleri görür; GitHub Pages/CDN erişim günlüklerini, tarayıcı eklentilerini, işletim sistemi ağ davranışını veya paylaşılan cihazdaki yerel dosya saklamasını denetlemez. Kullanıcı, Atölye'deki serbest dosya/blok adlarına kişisel bilgi yazabilir; bu içerik cihazda kalır.
 
 **Sonuç:** Bu incelemede quiz puanı/cevabı, ad/yaş veya oturum süresi için istemciden gönderim ya da kalıcı kayıt görülmedi. Atölye'nin beklenen blueprint saklaması cihaz içindedir. Bu, öğrenci denemesi izni veya KVKK uygunluk onayı değildir.
