@@ -176,7 +176,7 @@ test("core lessons provide keyboard-friendly local self-checks with immediate fe
     ["/docs/dijital-sinyaller/", "signal-check", "released", "pressed"],
     ["/docs/mantik-kapilari/", "gate-check", "one", "zero"],
     ["/docs/yarim-toplayici/", "adder-check", "sum-one-carry-zero", "sum-zero-carry-one"],
-    ["/docs/paralel-yollar/", "parallel-check", "in-order", "together"],
+    ["/docs/paralel-yollar/", "parallel-check", "serial", "together"],
     ["/docs/saat-yazmac/", "register-check", "updates-now", "holds-zero"],
     ["/docs/bloktan-verilog/", "assign-check", "and-sum", "xor-sum"],
   ];
@@ -190,6 +190,12 @@ test("core lessons provide keyboard-friendly local self-checks with immediate fe
     const wrongOption = form.locator(`input[name="${name}"][value="${wrong}"]`);
     const checkButton = form.getByRole("button", { name: "Yanıtı denetle" });
     await expect(form).toBeVisible();
+    if (name === "parallel-check") {
+      await expect(form.locator("legend")).toContainText("A=1 ve B=1");
+      await expect(form).toContainText("Taşıma 1, Toplam 0");
+      await expect(form).toContainText("önce XOR, sonra AND");
+      await expect(page.getByRole("link", { name: "Devre Atölyesi'ni aç" })).toHaveAttribute("href", /\/ludus-circuitus\/playground\//);
+    }
     await expect(form).toHaveAttribute("data-answer", right);
     await expect(form.locator("fieldset")).toHaveCount(1);
     await wrongOption.focus();
