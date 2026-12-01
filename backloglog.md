@@ -860,3 +860,10 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Peer review ve kaynak düzeltmesi `origin/main` `f34e17d` üzerine rebase edildi; backlog çakışmaları çözülürken PR #75/#76/#77/#78 yayın/doğrulama kayıtları korundu. Araştırma raporunun bulgu içeriği değişmedi.
 - Review sonucu aynı: mevcut 4 paralel maddeden yalnız p2 doğrudan yol bağımsızlığını soruyor; A/B denkliği ve öğrenme etkisi kanıtlanmış değil. Ayrıntı `raports/measurement-peer-review-2026-12-02.md` içinde.
 - Bu işlemde katılımcı/öğrenci verisi kullanılmadı; test çalıştırılmadı. `git diff --check` rebase sonrası yapılacak.
+
+## 2026-12-02 — Etkin BP sekmesini yerel olarak koru
+
+- Atölye, seçili BP belge kimliğini `ludus-circuitus-active-document-v1` anahtarında saklıyor; kayıtlı belge dizisinin mevcut JSON biçimi korunuyor. Sekme değişimi ortak `persist()` yolu üzerinden yazılıyor, bu nedenle yerel yazma hatası mevcut kayıt hata durumunu gösteriyor ve belge düzenleme geçmişine sekme geçişi eklemiyor.
+- Açılışta saklı kimlik kayıtlı belgelerle eşleşirse seçiliyor; anahtar eksik, eski ya da okunamazsa ilk belge güvenli varsayılan oluyor. E2E; ikinci geçerli BP'nin reload sonrasında etkin kalmasını, eski/okunamayan kimlik geri dönüşünü ve localStorage yazma hatasında sekme geçişi ile hata durumunun korunmasını doğruluyor.
+- Kod ve E2E commitleri `10ad487` / `ef9344c`, origin/main `8e48f2d` (PR #80 ölçüm inceleme kaydı) üzerine alındı. Kontrol: `npm test` 30/30; `npm run test:verilog` (paralel, one-bit register fixture, scalar, project ve vector oracle); CSS build; Jekyll build; Playwright E2E 57/57; `git diff --check`.
+- İzole çalışma ağacındaki bu takip kaydı ayrı commit olarak hazırlanıyor; PR/CI/Pages yayını bu kayıt yazılırken beklemede.
