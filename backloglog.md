@@ -2,6 +2,33 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Yazmaç fixture oracle release adayı
+
+- `codex/register-fixture-oracle`, PR #74'ün `46d9d63` commit'ini içeren `origin/main` üzerine rebase edildi; çalışma ağacı temiz kaldı. Oracle, aynı `generateVerilog` üreticisi ve tam `assets/examples/one-bit-register.bp` fixture'ı ile Icarus'ta başlangıç X, reset 0, kenar öncesi tutma, tikte 1, D=0 iken tutma ve sonraki tikte 0'ı doğruluyor.
+- Güncel tabanda kontroller: `npm test` 30/30; `nix shell nixpkgs#iverilog -c npm run test:verilog` (paralel, fixture, scalar/seeded, project ve vector oracle'ları); `npm run build:css`; `nix shell nixpkgs#jekyll -c jekyll build`; `nix shell nixpkgs#chromium -c sh -c 'PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v chromium)" PLAYWRIGHT_PORT=4319 npm run test:e2e'` 55/55; `git diff --check` başarılı. CSS derlemesi izlenen dosya farkı üretmedi.
+- Aday değişikliği yalnızca yeni fixture oracle testi, `test:verilog` komut bağlantısı ve kalite/backlog kayıtlarından oluşuyor; uygulama davranışına dokunulmadı. PR açıldı; CI `build` ve night_release canlı Pages doğrulaması bekleniyor. Merge edilmedi. CI başarısız olursa teşhis edilip PR güncellenecek.
+
+## 2026-12-02 — PR #75 tabanında tekrar doğrulama
+
+- #74 canlı yayın kaydının PR #75 ile `1e2d076` olarak main'e girmesinden sonra oracle dalı bu tam commit üzerine rebase edildi; #75'in backlog ve backloglog değişiklikleri korundu.
+- Taban `1e2d076` üzerinde tam kapılar yeniden geçti: `npm test` 30/30; Icarus `npm run test:verilog` içindeki tüm beş oracle grubu (fixture oracle'ı dahil); CSS build; Jekyll build; Chromium E2E 55/55; `git diff --check`. CSS build izlenen dosyada fark üretmedi.
+- PR #75 sonrası bu teyit, daha önceki PR #74 tabanındaki doğrulamayı günceller. Uygulama davranışı değişmedi; ayrı oracle PR'ı açıldıktan sonra yeşil `build` CI bekleniyor; merge edilmeyecek.
+- PR #76: head `359ec3a748bb77814c385fa78512fa066a079f32`; GitHub Actions run `46755529540`, `build` job `143029905069` başarılı (1m10s), PR `deploy` job `143030661627` atlandı. Night-release/Pages doğrulaması bu PR merge olduktan sonra oluşur; merge edilmedi.
+
+## 2026-12-02 — Fixture oracle'ında bağımsız beklenen iz
+
+- İncelemede önceki oracle'ın beklenen değerleri aynı engine'den hesapladığı ve clock yüksek fazındaki tutmayı sınamadığı saptandı. `tests/register-fixture-oracle.mjs` artık bağımsız sabit `I=x, Z=0, H=0, T=1, L=1, K=1, N=0` izini denetler; `L`, D=0 iken clock yüksekken tutmayı, `K` clock düşükken tutmayı gösterir. Verilog tam `.bp` fixture'ıyla `generateVerilog` üzerinden üretiliyor.
+- `research/quality/benchmark-gates.md`, backlog ve bu kayıt iddiayı yalnız bu fixture/izle sınırlar. Önceki CI run'ları `46755877425`, `46756498303` ve eski head'ler için tarihsel kayıttır.
+- Son değişiklikte tam yerel kapılar geçti: `npm test` 30/30; Icarus `npm run test:verilog` bütün grupları (fixture izi `I=x Z=0 H=0 T=1 L=1 K=1 N=0`); CSS build; Jekyll build; Chromium E2E 55/55; `git diff --check`. CSS çıktısı değişmedi. Yeni head CI'si push sonrası beklenecek; PR merge edilmeyecek.
+- `784deba` için GitHub Actions run `46757202932`, build job `143036048938` geçti (1m7s); CI Icarus, Jekyll ve 55 E2E dahil tüm adımları tamamladı. PR deploy job `143036790785` PR etkinliğinde atlandı. PR #76 açık ve merge edilmedi.
+
+## 2026-12-02 — Saat/yazmaç ders fixture'ı Icarus oracle'ı
+
+- `tests/register-fixture-oracle.mjs` tam `assets/examples/one-bit-register.bp` dosyasını okur, `generateVerilog` çıktısını geçici dizinde Icarus ile derleyip çalıştırır; beklenen altı Q değeri `createState/evaluate/reset/tick` üzerinden türetilir. Başlangıç X, reset 0, D=1 iken kenar öncesi tutma, ilk tikte 1, D=0 iken tutma ve sonraki tikte 0 denetlenir. `iverilog`/`vvp` yoksa oracle anlaşılır hata ile durur.
+- `npm run test:verilog` içine fixture oracle'ı eklendi; `research/quality/benchmark-gates.md` ve bu iş panosu tam öğretim artefaktının kontrol edildiğini ve kanıt sınırını kaydeder. Genel çok-bit register oracle'ı tekrarlanmadı; uygulama arayüzü veya fixture değiştirilmedi.
+- İstenen bağımsız worktree başlangıç `4c4e69a` üzerinden açıldı; upstream görev sırasında `026d802`'ye ilerledi ve üç commit bu son `origin/main` üzerine rebase edildi. Rebase sonrası `npm test` 30/30; odaklı fixture oracle'ı ve `npm run test:verilog` (paralel, fixture, scalar/seeded, project, vector) başarılı; `npm run build:css`, Jekyll build ve port 4319'da Nix Chromium Playwright 50/50 geçti. `git diff --check` başarılı; CSS build izlenen CSS dosyasını değiştirmedi.
+- Öğrenci/katılımcı verisi yoktur. Oracle örnek fixture'ın motor/üretilen-Verilog tutarlılığını kapsar; genel Verilog/FPGA zamanlaması veya öğrenme etkisi iddiası oluşturmaz.
+
 ## 2026-12-01 — Paralel yollar Verilog örnek oracle'ı
 
 - Başlangıç dalı night/parallel-dependency-oracle, base 2a64ffb. Kaynak örneğin testlerde derlenmediği fark edildi; shared-input/sonraki bağımlılık iddiası doğrudan fixture ile doğrulanmıyordu.
