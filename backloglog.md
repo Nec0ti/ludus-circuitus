@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Yazmaç fixture oracle yayını
+
+- Fixture'a özel Icarus oracle PR #76, `aa72967a950a6a8e3a7f709b64702862050f2647` commit'iyle main'e merge edildi. Bağımsız sabit iz: `I=x, Z=0, H=0, T=1, L=1, K=1, N=0`; L, D=0 clock yüksekken, K düşükken yapılan değişimde tutmayı; T ve N yükselen kenar geçişlerini denetler.
+- PR başının son yeşil doğrulaması: GitHub Actions run `46757538652`, build job `143037100572` başarılı; PR deploy adımı atlandı. Main commit'inin yetkili doğrulaması: run `46757834448`, build job `143038149243` ve deploy job `143038832430` başarılı.
+- Deploy tamamlandıktan sonra `https://nec0ti.github.io/ludus-circuitus/playground/` canlı rotası HTTP 200 döndürdü; sayfa başlığı `Devre Atölyesi | Ludus Circuitus` olarak görüldü. Bu görevde kullanıcı arayüzü veya uygulama davranışı değişmedi; doğrulama yalnız indirilebilir fixture'ın belirtilen yedi adımlı iziyle sınırlıdır, genel Verilog/FPGA zamanlaması veya öğrenme etkisi iddiası taşımaz.
+- Değişen dosyalar: `backlog.md`, `backloglog.md`. Bu release kaydı ayrı `docs/register-fixture-oracle-release` worktree/branch'inde hazırlanıyor; docs-only PR CI'si beklenecek, merge edilmeyecek.
+
 ## 2026-12-02 — Yazmaç fixture oracle release adayı
 
 - `codex/register-fixture-oracle`, PR #74'ün `46d9d63` commit'ini içeren `origin/main` üzerine rebase edildi; çalışma ağacı temiz kaldı. Oracle, aynı `generateVerilog` üreticisi ve tam `assets/examples/one-bit-register.bp` fixture'ı ile Icarus'ta başlangıç X, reset 0, kenar öncesi tutma, tikte 1, D=0 iken tutma ve sonraki tikte 0'ı doğruluyor.
