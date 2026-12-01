@@ -777,3 +777,12 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Kanıt sınırı: gerçek ekran okuyucu (NVDA/JAWS/VoiceOver) ile sesli kullanım testi yapılamadı; semantik ad/state, DOM focus ve Playwright durum alanı kontrolleri kullanıldı. Atölyede blok kopyalama özelliği bulunmadığından kopyalama akışı kapsam dışıydı.
 - Doğrulama güncel `origin/main` `33ab652` tabanında: `npm test` 30/30; `npm run build:css`; Icarus ile `nix shell nixpkgs#iverilog -c npm run test:verilog`; Jekyll ile `nix shell nixpkgs#jekyll -c jekyll build`; ayrılmış `PLAYWRIGHT_PORT=4190` ve Nix Chromium ile tam Playwright E2E 50/50; `git diff --check`. Playwright varsayılan Chromium ikilisi eksik `libglib` nedeniyle açılamadı; ortamın Nix Chromium ikilisiyle yeniden çalıştırılan tam suite geçti.
 - Uygulama/test değişikliği yerel commit `a3742b5` (`Keep keyboard focus through circuit actions`) içinde. Bu audit dalında push, PR veya merge yapılmadı.
+
+## 2026-12-02 — BP sekmeleri klavye gezinmesi
+
+- Sekme listesinde yalnızca seçili BP `tabIndex=0`, diğer sekmeler `-1`; Sol/Sağ oklar açık dosyalar arasında sarımlı seçim yapıyor. Sekmeye tıklama ve ok tuşuyla değişimden sonra focus etkin sekmede tutuluyor.
+- Önceki DOM'da dosya kapatma düğmeleri `role=tablist` içinde sekme düğmelerinin yanında ayrı odak duraklarıydı. Tablist içine yalnız `tab` rolleri alındı; kapatma işlemleri erişilebilir ad taşıyan ayrı düğmeler olarak sekme listesinin dışına taşındı. Kapatma eylemi korundu; yapısal ayrım E2E ile doğrulanıyor.
+- E2E iki açık BP oluşturup tıklama odağını, seçili sekme/tabindex durumunu, sağ okla geçişi, sağ/sol ok sarımını ve kapatma düğmelerinin tablist dışı olduğunu kontrol ediyor.
+- Değişiklik kapsamı `renderTabs`, Atölye sekme kabuğu/CSS ve ilgili E2E'dir. `switchDocument` mantığının içi ve önceki port/giriş odak düzeltmeleri değiştirilmedi.
+- Doğrulama güncel `origin/main` `4c4e69a` tabanına rebase sonrasında: `npm test`; `npm run build:css`; Icarus ile `nix shell nixpkgs#iverilog -c npm run test:verilog`; Jekyll ile `nix shell nixpkgs#jekyll -c jekyll build`; ayrılmış Playwright portu ve Nix Chromium ile tam E2E; `git diff --check`. Sonuç ve sayılar bu maddenin tamamlanmasında güncellenecek.
+- Önceki odak düzeltmesi commitleri aynı izole audit dalında tutuluyor; push/PR/merge yok.

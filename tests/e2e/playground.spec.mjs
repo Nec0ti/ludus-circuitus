@@ -167,6 +167,33 @@ test("undoing Yeni BP restores the previously active tab without recording tab s
   await expect(page.locator(".cad-document-tab.is-active")).toHaveText("devre2.bp");
 });
 
+test("BP tabs keep focus on click and support wrapping arrow-key navigation", async ({ page }) => {
+  await page.goto("/playground/");
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+
+  const topTab = page.getByRole("tab", { name: "top.bp" });
+  const secondTab = page.getByRole("tab", { name: "devre2.bp" });
+  const tabList = page.getByRole("tablist", { name: "Açık blueprint dosyaları" });
+  await expect(tabList.getByRole("tab")).toHaveCount(2);
+  await expect(tabList.getByRole("button", { name: /dosyasını kapat/ })).toHaveCount(0);
+  await topTab.click();
+  await expect(topTab).toBeFocused();
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await expect(topTab).toHaveJSProperty("tabIndex", 0);
+  await expect(secondTab).toHaveJSProperty("tabIndex", -1);
+
+  await topTab.press("ArrowRight");
+  await expect(secondTab).toBeFocused();
+  await expect(secondTab).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#file-name")).toHaveText("devre2.bp");
+
+  await secondTab.press("ArrowRight");
+  await expect(topTab).toBeFocused();
+  await expect(topTab).toHaveAttribute("aria-selected", "true");
+  await topTab.press("ArrowLeft");
+  await expect(secondTab).toBeFocused();
+  await expect(page.locator("#file-name")).toHaveText("devre2.bp");
+});
 test("undo and redo restore cable edits and keep the result after reload", async ({ page }) => {
   await page.goto("/playground/");
   await page.getByRole("button", { name: "Yeni BP" }).click();
@@ -443,7 +470,7 @@ test("renaming a blueprint updates module references and deleting it removes dep
   await expect(page.locator("#verilog-code")).toContainText("module devre3");
   page.removeAllListeners("dialog");
   page.on("dialog", (dialog) => dialog.accept());
-  await page.locator("#document-tabs .cad-tab-wrap").filter({ hasText: "yardimci.bp" }).getByRole("button", { name: "yardimci.bp dosyasını kapat" }).click();
+  await page.getByRole("button", { name: "yardimci.bp dosyasını kapat" }).click();
   await expect(page.locator(".node-module")).toHaveCount(0);
   await expect(page.locator("#document-tabs .cad-tab-wrap")).toHaveCount(2);
 });

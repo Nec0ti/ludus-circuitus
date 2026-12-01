@@ -176,23 +176,43 @@ function redo() {
 
 function renderTabs() {
   const tabs = $("#document-tabs");
+  const tabList = el("div", "cad-document-tab-list");
+  tabList.setAttribute("role", "tablist");
+  tabList.setAttribute("aria-label", "Açık blueprint dosyaları");
+  const selectTab = (id) => {
+    switchDocument(id);
+    tabs.querySelector('[role="tab"][aria-selected="true"]')?.focus({ preventScroll: true });
+  };
   tabs.replaceChildren();
   for (const doc of documents) {
     const wrap = el("div", `cad-tab-wrap${doc.id === activeId ? " is-active" : ""}`);
+    wrap.setAttribute("role", "presentation");
     const button = el("button", `cad-document-tab${doc.id === activeId ? " is-active" : ""}`, doc.name);
     button.type = "button";
     button.role = "tab";
+    button.dataset.documentId = doc.id;
+    button.tabIndex = doc.id === activeId ? 0 : -1;
     button.setAttribute("aria-selected", String(doc.id === activeId));
-    button.addEventListener("click", () => switchDocument(doc.id));
+    button.addEventListener("click", () => selectTab(doc.id));
+    button.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const index = documents.findIndex((item) => item.id === doc.id);
+      const offset = event.key === "ArrowRight" ? 1 : -1;
+      const next = documents[(index + offset + documents.length) % documents.length];
+      selectTab(next.id);
+    });
     button.addEventListener("dblclick", () => renameDocument(doc));
     const close = el("button", "cad-tab-close", "×");
     close.type = "button";
     close.setAttribute("aria-label", `${doc.name} dosyasını kapat`);
     close.disabled = documents.length === 1;
     close.addEventListener("click", () => deleteDocument(doc));
-    wrap.append(button, close);
-    tabs.append(wrap);
+    wrap.append(button);
+    tabList.append(wrap);
+    tabs.append(close);
   }
+  tabs.prepend(tabList);
   const add = el("button", "cad-add-tab", "+");
   add.type = "button";
   add.setAttribute("aria-label", "Yeni blueprint aç");
