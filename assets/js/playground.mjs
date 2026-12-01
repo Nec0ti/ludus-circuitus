@@ -567,7 +567,11 @@ function renderVariables(bp, result) {
           if (next === null) return announce(`0 ile ${(1n << BigInt(width)) - 1n} arasında bir tam sayı gir.`);
           state.inputs[node.name] = next;
         }
+        const result = safeEvaluate(activeDocument());
+        const outputs = activeDocument().bp.nodes.filter((item) => item.type === "output").map((item) => `${item.name}: ${displayValue(result.outputs[item.name] ?? X, nodeWidth(item))}`).join(", ");
         render();
+        [...list.querySelectorAll(".cad-variable.is-input")].find((item) => item.dataset.node === node.id)?.focus({ preventScroll: true });
+        announce(`Giriş ${node.name}: ${displayValue(state.inputs[node.name], width)}.${outputs ? ` Çıkışlar: ${outputs}.` : ""}`);
       });
     }
     item.append(el("span", "cad-variable-name", node.name || (node.type === "register" ? "Q" : "Sinyal")));
@@ -690,7 +694,8 @@ function connectPort(nodeId, port, direction) {
     return;
   }
   if (!pendingSource) return;
-  connectWire(pendingSource, { node: nodeId, port });
+  if (!connectWire(pendingSource, { node: nodeId, port })) return;
+  [...(renderedNodes.get(nodeId)?.querySelectorAll(".cad-port") || [])].find((button) => button.dataset.port === port && button.dataset.direction === "input")?.focus({ preventScroll: true });
 }
 
 function beginWireDrag(event, from) {

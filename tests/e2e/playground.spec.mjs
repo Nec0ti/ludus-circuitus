@@ -268,7 +268,18 @@ test("dragging to blank space cancels the cable and keyboard users can connect p
   await target.focus();
   await target.press("Enter");
   await expect(page.locator("#wire-layer .cad-wire:not(.wire-pending)")).toHaveCount(1);
+  await expect(target).toBeFocused();
   await expect(page.locator("#verilog-code")).toContainText("assign cikis = giris;");
+});
+
+test("keyboard input changes keep focus and announce the updated outputs", async ({ page }) => {
+  await page.goto("/playground/");
+  const input = page.locator("#variable-list .cad-variable.is-input").first();
+  await input.focus();
+  await input.press("Enter");
+  await expect(input).toBeFocused();
+  await expect(input).toContainText("1");
+  await expect(page.locator("#sim-status")).toHaveText("Giriş a: 1. Çıkışlar: toplam: 1, tasima: 0.");
 });
 
 test("keeps the console out of the way while drafting and reports incomplete circuits when simulation is requested", async ({ page }) => {
