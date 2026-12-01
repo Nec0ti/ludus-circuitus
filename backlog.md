@@ -13,7 +13,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ### Görsel kalite kapısı
 
-- [x] Ana sayfa, docs ana sayfası ve paralel yollar dersinin 1440×900, 768×1024 ve 390×844 ekranları incelendi. Mobil docs menüsü daraltılabilir hale getirildi; 9 ekranın hiçbirinde yatay taşma yok. Kanıt: `/tmp/ludus-visual-evidence/`.
+- [x] 2026-12-02 landing, hata kataloğu/detayı, quiz ve tam ekran Playground 1440×900 ile 390×844 ekranlarında incelendi; yalnız hata detayındaki içerik bağlantısı okunabilirliği düzeltildi. Playwright 59/59; yatay taşma yok. Ekran görüntüleri `/tmp/ludus-audit-*.png`; ayrıntı backloglog kaydında.
 
 ### Devre Atölyesi güvenli düzenleme
 

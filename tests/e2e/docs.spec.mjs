@@ -224,6 +224,34 @@ test("error catalog lists categories and every diagnostic has its own deep-linke
   }
 });
 
+test("error detail makes its inline help link visible and separates it from the callout", async ({ page }, testInfo) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.goto("/docs/errors/vl1001/");
+    const link = page.locator(".docs-error-article > p:not(.docs-error-back) a");
+    const style = await link.evaluate((element) => ({
+      color: getComputedStyle(element).color,
+      parentColor: getComputedStyle(element.parentElement).color,
+      decoration: getComputedStyle(element).textDecorationLine,
+    }));
+    expect(style.color).not.toBe(style.parentColor);
+    expect(style.decoration).toContain("underline");
+    const callout = await page.locator(".docs-callout").boundingBox();
+    const paragraph = await link.locator("xpath=..").boundingBox();
+    expect(paragraph.y).toBeGreaterThanOrEqual(callout.y + callout.height + 12);
+    if (width === 390) await testInfo.attach("error-detail-inline-link-mobile.png", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
+  }
+  await page.goto("/docs/kullanim/");
+  const lessonLink = page.locator(".docs-article > p a").first();
+  const lessonStyle = await lessonLink.evaluate((element) => ({
+    color: getComputedStyle(element).color,
+    parentColor: getComputedStyle(element.parentElement).color,
+    decoration: getComputedStyle(element).textDecorationLine,
+  }));
+  expect(lessonStyle.color).toBe(lessonStyle.parentColor);
+  expect(lessonStyle.decoration).toBe("none");
+});
+
 test("core lessons provide keyboard-friendly local self-checks with immediate feedback", async ({ page }) => {
   const checks = [
     ["/docs/dijital-sinyaller/", "signal-check", "released", "pressed"],
