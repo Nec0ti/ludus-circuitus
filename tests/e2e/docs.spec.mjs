@@ -82,6 +82,20 @@ test("short lessons show their estimated reading times and active navigation lin
   await expect(page.locator(".docs-reading-time")).toContainText("yaklaşık 50 dakika");
 });
 
+test("clock lesson gives a safe downloadable register example with concrete tick steps", async ({ page }) => {
+  await page.goto("/docs/saat-yazmac/");
+  const download = page.getByRole("link", { name: "Bir bitlik yazmaç örneğini indir" });
+  await expect(download).toHaveAttribute("href", /\/assets\/examples\/one-bit-register\.bp$/);
+  await expect(download).toHaveAttribute("download", "");
+  await expect(page.locator(".docs-callout")).toContainText("Yeni BP");
+  await expect(page.locator(".docs-callout")).toContainText("İçe aktar");
+  await expect(page.locator(".docs-callout")).toContainText("Q=X");
+  await expect(page.locator(".docs-callout")).toContainText("Tek tik");
+  const workshop = page.getByRole("link", { name: "Devre Atölyesi'ni yeni sekmede aç" });
+  await expect(workshop).toHaveAttribute("href", /\/playground\/$/);
+  await expect(workshop).toHaveAttribute("target", "_blank");
+});
+
 test("local setup guide lists test tools and builds the static site before E2E", async ({ page }) => {
   await page.goto("/docs/yerel-kurulum/");
   const article = page.locator(".docs-article");
