@@ -138,6 +138,42 @@ test("builds a connection, saves locally, reloads and exports a .bp file", async
   expect((await download).suggestedFilename()).toBe("devre2.bp");
 });
 
+test("undo and redo restore cable edits and keep the result after reload", async ({ page }) => {
+  await page.goto("/playground/");
+  await page.getByRole("button", { name: "Yeni BP" }).click();
+  await dragConnect(page, "giris out çıkışı", "cikis in girişi");
+  await expect(page.locator("#wire-layer .cad-wire:not(.wire-pending)")).toHaveCount(1);
+
+  await page.keyboard.press("Control+z");
+  await expect(page.locator("#wire-layer .cad-wire:not(.wire-pending)")).toHaveCount(0);
+  await expect(page.locator("#verilog-code")).not.toContainText("assign cikis = giris;");
+  await expect(page.getByRole("button", { name: "Geri alınan değişikliği yinele" })).toBeEnabled();
+
+  await page.getByRole("button", { name: "Geri alınan değişikliği yinele" }).click();
+  await expect(page.locator("#wire-layer .cad-wire:not(.wire-pending)")).toHaveCount(1);
+  await expect(page.locator("#verilog-code")).toContainText("assign cikis = giris;");
+
+  const inputNode = page.locator(".node-input");
+  const originalX = await inputNode.evaluate((node) => Number.parseInt(node.style.left, 10));
+  await inputNode.focus();
+  await inputNode.press("Enter");
+  await page.keyboard.press("ArrowRight");
+  await expect(inputNode).toHaveCSS("left", `${originalX + 20}px`);
+  await page.keyboard.press("Control+z");
+  await expect(page.locator(".node-input")).toHaveCSS("left", `${originalX}px`);
+  await page.keyboard.press("Control+Shift+z");
+  await expect(page.locator(".node-input")).toHaveCSS("left", `${originalX + 20}px`);
+
+  page.once("dialog", (dialog) => dialog.accept("devre2_duzenli"));
+  await page.getByRole("tab", { name: "devre2.bp" }).dblclick();
+  await expect(page.getByRole("button", { name: "Geri alınan değişikliği yinele" })).toBeDisabled();
+  await page.getByRole("button", { name: "Kaydet" }).click();
+  await page.reload();
+  await page.getByRole("tab", { name: "devre2_duzenli.bp" }).click();
+  await expect(page.locator("#wire-layer .cad-wire:not(.wire-pending)")).toHaveCount(1);
+  await expect(page.locator("#file-name")).toHaveText("devre2_duzenli.bp");
+});
+
 test("drag-to-connect rejects a vector width mismatch without mutating the blueprint and opens the matching help page", async ({ page }) => {
   await page.goto("/playground/");
   await page.getByRole("button", { name: "Yeni BP" }).click();

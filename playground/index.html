@@ -11,6 +11,8 @@ permalink: /playground/
     <div class="cad-divider"></div>
     <button class="cad-menu-item" id="new-bp" type="button">Yeni BP</button>
     <button class="cad-menu-item" id="save-bp" type="button">Kaydet</button>
+    <button class="cad-menu-item cad-history-action" id="undo-bp" type="button" aria-label="Son değişikliği geri al" title="Geri al (Ctrl+Z)" disabled><span aria-hidden="true">↶</span><span class="cad-history-label"> Geri al</span></button>
+    <button class="cad-menu-item cad-history-action" id="redo-bp" type="button" aria-label="Geri alınan değişikliği yinele" title="Yinele (Ctrl+Shift+Z)" disabled><span aria-hidden="true">↷</span><span class="cad-history-label"> Yinele</span></button>
     <button class="cad-menu-item" id="export-bp" type="button">Dışa aktar</button>
     <button class="cad-menu-item" id="import-bp" type="button">İçe aktar</button>
     <input id="import-file" type="file" accept=".bp,application/json" hidden>
