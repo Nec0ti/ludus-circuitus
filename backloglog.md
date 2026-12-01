@@ -8,6 +8,12 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Güncel tabanda kontroller: `npm test` 30/30; `nix shell nixpkgs#iverilog -c npm run test:verilog` (paralel, fixture, scalar/seeded, project ve vector oracle'ları); `npm run build:css`; `nix shell nixpkgs#jekyll -c jekyll build`; `nix shell nixpkgs#chromium -c sh -c 'PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v chromium)" PLAYWRIGHT_PORT=4319 npm run test:e2e'` 55/55; `git diff --check` başarılı. CSS derlemesi izlenen dosya farkı üretmedi.
 - Aday değişikliği yalnızca yeni fixture oracle testi, `test:verilog` komut bağlantısı ve kalite/backlog kayıtlarından oluşuyor; uygulama davranışına dokunulmadı. PR açıldı; CI `build` ve night_release canlı Pages doğrulaması bekleniyor. Merge edilmedi. CI başarısız olursa teşhis edilip PR güncellenecek.
 
+## 2026-12-02 — PR #75 tabanında tekrar doğrulama
+
+- #74 canlı yayın kaydının PR #75 ile `1e2d076` olarak main'e girmesinden sonra oracle dalı bu tam commit üzerine rebase edildi; #75'in backlog ve backloglog değişiklikleri korundu.
+- Taban `1e2d076` üzerinde tam kapılar yeniden geçti: `npm test` 30/30; Icarus `npm run test:verilog` içindeki tüm beş oracle grubu (fixture oracle'ı dahil); CSS build; Jekyll build; Chromium E2E 55/55; `git diff --check`. CSS build izlenen dosyada fark üretmedi.
+- PR #75 sonrası bu teyit, daha önceki PR #74 tabanındaki doğrulamayı günceller. Uygulama davranışı değişmedi; ayrı oracle PR'ı açıldıktan sonra yeşil `build` CI bekleniyor; merge edilmeyecek.
+
 ## 2026-12-02 — Saat/yazmaç ders fixture'ı Icarus oracle'ı
 
 - `tests/register-fixture-oracle.mjs` tam `assets/examples/one-bit-register.bp` dosyasını okur, `generateVerilog` çıktısını geçici dizinde Icarus ile derleyip çalıştırır; beklenen altı Q değeri `createState/evaluate/reset/tick` üzerinden türetilir. Başlangıç X, reset 0, D=1 iken kenar öncesi tutma, ilk tikte 1, D=0 iken tutma ve sonraki tikte 0 denetlenir. `iverilog`/`vvp` yoksa oracle anlaşılır hata ile durur.
