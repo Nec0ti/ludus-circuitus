@@ -835,9 +835,16 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - E2E; iki BP ile iptal ve Enter'la etkin sekme kapatmayı, ardından etkin olmayan sekmeyi kapatınca mevcut seçimi korumayı doğruluyor. Aynı akış 390×844 ölçüsünde üç BP ile yineleniyor: uzun sekme adı yatay taşma oluşturuyor, şerit son sekmeye kaydırılıyor, kapatma düğmesi kendi sekmesiyle yatay ve dikey eksende en fazla 2 px sapmayla hizalanıyor; Enter sonrası seçili kalan sekme odaklanıyor ve görünür oluyor.
 - Güncel `origin/main` `baeb8b9` (#73 Undo/Redo güvenilirlik yayını; bu tabanda #70, #72 ve #73 yayın kayıtları korundu) üzerine rebase edildi. Doğrulama: `npm test` 30/30; CSS build; Icarus paralel/scalar/project/vector oracle'ları başarılı; Jekyll build; `PLAYWRIGHT_PORT=4195` ve Nix Chromium ile tam Playwright E2E 55/55; `git diff --check`.
 - Bu tarayıcı testi gerçek ekran okuyucu donanım/yazılımı (NVDA/JAWS/VoiceOver) ile sesli doğrulama değildir. Öğrenci/katılımcı verisi kullanılmadı. Push/PR/merge yapılmadı.
-
 ## 2026-12-02 — Atölye BP sekme odağı yayını
 
 - PR #74 (`46d9d63`) tablist için klavye gezinmesini, sekme kapatma düğmelerinin ayrı semantik kontroller olarak hizalanmasını ve iptal/aktif/etkin olmayan sekme kapatma sonrası mantıklı odak hedefini ekledi. PR CI `46753443678` yeşil olduktan sonra squash merge edildi.
 - Main Pages build/deploy `46753762609` başarılı. Canlı `/playground/` HTTP 200 verdi. Playwright Chromium'da iptal edilen silme odağı aynı kapatma düğmesinde bıraktı; etkin veya etkin olmayan sekmeyi kapatma seçili sekmeye odak döndürdü. 390×844 görünümde uzun sekme adıyla şerit yatay kaydırıldı; kapatma denetimi yanındaki sekmeyle hizalı kaldı ve kapatma sonrası seçili sekme görünür/odaklı oldu.
 - PR öncesi güncel taban kontrolleri: npm 30/30; Icarus paralel/scalar/project/vector oracle'ları; CSS/Jekyll; Playwright 55/55; `git diff --check`. Gerçek ekran okuyucu ses testi yapılmadı; bu çalışma öğrenme etkisi veya öğrenci sonucu kanıtı değildir.
+
+## 2026-12-02 — Mantık Kontrolü ölçüm taslağı peer review
+
+- Bağımsız inceleme raporu `raports/measurement-peer-review-2026-12-02.md` eklendi. Her maddenin ölçtüğü görünen beceri, savunulabilir iddia sınırları, 0–8 ve 100 puan kullanımının anlamı, A/B form/alıştırma riski, yaklaşık 20 kişilik örneklem ve izin karar noktaları kaydedildi.
+- Önceki `ce89a00` quiz denetiminin p2/anahtar bulguları önceki kanıt olarak etiketlendi; yeni bulgu gibi yinelenmedi. Quiz, uygulama veya katılımcı verisi değiştirilmedi/kullanılmadı.
+- 2026–2027 TÜBİTAK çağrı sayfası ve 2027 rehberi ile TTKB 2025 izin kılavuzu, resmi güncel kaynak olarak kontrol edildi. Rapor hukuki sonuç çıkarmıyor; somut izin sınıflandırmasını danışman ve izin makamına bırakıyor.
+- Kontrol: `git diff --check`; madde/anahtar içeriği kaynak dosyadan elle karşılaştırıldı. Test çalıştırılmadı; uygulama değişikliği yok.
+- Kalan: danışman/alan öğretmeni madde hedefi ve materyali gözden geçirmeli; izin ve onam akışı, uygun örneklem/tasarım, form anlaşılabilirliği ve A/B denkliği kanıtı hâlâ gerekli.

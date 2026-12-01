@@ -29,6 +29,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 - [ ] Araştırma düzenini ve gönüllü davet biçimini danışman/okul ile seç: eşit süreli Ludus/metin-şema karşılaştırması veya uygun görülürse nedensellik iddiasız tek grup pilotu.
 - [~] Quiz maddeleri, A/B anahtarı, puanlama örnekleri ve ipucusuz oturum yönergesi danışman/alan öğretmeni incelemesi için taslaklandı: [`scoring-and-session-protocol-draft.md`](research/measurement/scoring-and-session-protocol-draft.md). Danışman/izin onayı, A/B anlaşılabilirlik ve eşdeğerlik değerlendirmesi bekliyor. Mevcut `/quiz/` geri bildirimli ürün alıştırmasıdır; doğrudan araştırma ön/son testi olarak kullanılmamalıdır.
 - [~] 2026-12-02 resmî sayfa kontrolünde ölçüt formları hâlâ `2025` adlı PDF'lere, TYBS kılavuzu ise `tybs_basvuru_kilavuzu_2026-2027.pdf` dosyasına gidiyor; ağırlıklar erişilebilir son formlardan koşullu kaydedildi. Aynı dönem benzer yarışma başvurusu ve başvuru belgelerinde marka öne çıkarma kuralları not edildi. Başvurudan önce form bağlantılarını ve canlı TYBS ÜYZ beyan alanlarını tekrar doğrula.
+- [x] Bağımsız ölçüm peer review raporu eklendi: [`measurement-peer-review-2026-12-02.md`](raports/measurement-peer-review-2026-12-02.md). Ana bulgu: p1/p3/p4 çoğunlukla kapı değeri hesabı; dört maddelik “paralel yollar” bileşiği ve 100'lük genel puan birincil kazanımı tek başına temsil etmiyor. Araç geçerliği, A/B denkliği, güç ve izin onayı hâlâ açık.
 
 ### İzin ve veri koruma
 
