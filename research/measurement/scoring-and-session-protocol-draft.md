@@ -65,4 +65,4 @@ Danışman protokolü onaylarsa aşağıdaki standart akış kullanılabilir. S�
 - Ön-son yanıtların eşleştirilmesi için izinli, takma adlı bir kod gerekli mi; kod kimde ve ne kadar süre tutulacak?
 - Başlangıç düzeyi lise öğrencileriyle yapılacak bilişsel görüşme/form anlaşılabilirliği incelemesi için ayrıca izin gerekiyor mu ve formu kim gözden geçirecek?
 
-Kararlar danışman ve izin merciince verilmeden bu taslak bir araştırma aracı olarak uygulanmamalı. Ham cevap anahtarı veya oturum yönergesini sonuç varmış gibi kullanmayın; çalışma onayı ve uygulama için yayın ajansına danışın.
+Kararlar danışman ve ilgili izin mercilerince verilmeden bu taslak bir araştırma aracı olarak uygulanmamalı. Ham cevap anahtarı veya oturum yönergesini sonuç varmış gibi kullanmayın; danışman, okul ve izin merciinin değerlendirmesini alın.
