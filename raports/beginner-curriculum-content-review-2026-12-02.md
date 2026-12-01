@@ -17,8 +17,8 @@ Bu sıra, temel kavramlardan kapılara ve küçük bir devreye; bağımsız ve b
 
 ## Süre ve öz kontrol kanıtı
 
-- `docs/index.html:17–26` temel bölümünü `2 + 4 + 4 + 4 + 3 + 4 + 3 = 24` dakika olarak listeliyor (kurs haritası ve altı ders).
-- `docs/index.html:29–37` atölye kullanım rehberi ve blok kataloğu için `9 + 11 = 20` dakika, ayrı yerel kurulum bölümü için 6 dakika veriyor. Böylece temel ve atölye toplamı `24 + 20 + 6 = 50` dakika ediyor. Hata açıklamalarının 3 dakikası ayrıca listelenmiş ve gerektiğinde okunacağı belirtilmiş (`docs/index.html:40–43`). Süreler tahmindir; ölçülmüş okuma süresi değildir.
+- `docs/index.html:17–26` temel bölümünü `2 + 4 + 4 + 4 + 3 + 4 + 3 = 24` dakika olarak listeliyor (kurs haritası ve altı ders). Atölye rehberi ile blok kataloğu `9 + 11 = 20` dakika; bu iki bölümün toplamı 44 dakikadır (`docs/index.html:29–33`).
+- Ayrı “Projeyi bilgisayarında çalıştır” yerel kurulum bölümü 6 dakika daha veriyor (`docs/index.html:36–37`). Dolayısıyla yaklaşık 50 dakika hesabı temel + atölye + yerel kurulum toplamıdır (`24 + 20 + 6`); hata açıklamalarının ayrıca belirtilen 3 dakikası bu toplama dahil değildir (`docs/index.html:40–43`). Süreler tahmindir; ölçülmüş okuma süresi değildir.
 - Öz kontrollerde yerel form, `fieldset`/`legend`, etiketlenmiş radyo seçenekleri ve `aria-live="polite"` geri bildirim bulunuyor; örnek: `docs/paralel-yollar.md:22–34`.
 - `tests/e2e/docs.spec.mjs:255–304` mevcut E2E kaynağında altı ders için Space ile seçme, Tab/Enter ile denetleme, yanlış/doğru geri bildirim, dar ekran taşmaması ve ağ yazma isteği olmaması kontrollerini içeriyor. Bu inceleme testi çalıştırmadı; bu kod ekran okuyucuyla gerçek kullanıcı testinin kanıtı değildir.
 
