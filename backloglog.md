@@ -2,6 +2,12 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Yazmaç fixture oracle release adayı
+
+- `codex/register-fixture-oracle`, PR #74'ün `46d9d63` commit'ini içeren `origin/main` üzerine rebase edildi; çalışma ağacı temiz kaldı. Oracle, aynı `generateVerilog` üreticisi ve tam `assets/examples/one-bit-register.bp` fixture'ı ile Icarus'ta başlangıç X, reset 0, kenar öncesi tutma, tikte 1, D=0 iken tutma ve sonraki tikte 0'ı doğruluyor.
+- Güncel tabanda kontroller: `npm test` 30/30; `nix shell nixpkgs#iverilog -c npm run test:verilog` (paralel, fixture, scalar/seeded, project ve vector oracle'ları); `npm run build:css`; `nix shell nixpkgs#jekyll -c jekyll build`; `nix shell nixpkgs#chromium -c sh -c 'PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v chromium)" PLAYWRIGHT_PORT=4319 npm run test:e2e'` 55/55; `git diff --check` başarılı. CSS derlemesi izlenen dosya farkı üretmedi.
+- Aday değişikliği yalnızca yeni fixture oracle testi, `test:verilog` komut bağlantısı ve kalite/backlog kayıtlarından oluşuyor; uygulama davranışına dokunulmadı. PR açıldı; CI `build` ve night_release canlı Pages doğrulaması bekleniyor. Merge edilmedi. CI başarısız olursa teşhis edilip PR güncellenecek.
+
 ## 2026-12-02 — Saat/yazmaç ders fixture'ı Icarus oracle'ı
 
 - `tests/register-fixture-oracle.mjs` tam `assets/examples/one-bit-register.bp` dosyasını okur, `generateVerilog` çıktısını geçici dizinde Icarus ile derleyip çalıştırır; beklenen altı Q değeri `createState/evaluate/reset/tick` üzerinden türetilir. Başlangıç X, reset 0, D=1 iken kenar öncesi tutma, ilk tikte 1, D=0 iken tutma ve sonraki tikte 0 denetlenir. `iverilog`/`vvp` yoksa oracle anlaşılır hata ile durur.
