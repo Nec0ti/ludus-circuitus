@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — 2204-A çağrı ve ölçüt kaynaklarının tazelik kontrolü
+
+- Ayrı `docs/2204-2027-freshness-audit` worktree/branch'inde kaynak düzeltmesi `9ef6826` güncel `origin/main` `b7dd795` üzerine rebase edildi; yeni kaynak commit'i `a9a8b4b` oldu. Yalnızca `research/tubitak/2027-2204-a.md` ve `research/tubitak/evaluation-alignment-2027.md` değişti.
+- Resmî çağrının bağlı TYBS kılavuzu 2026–2027 sürümüne güncellendi; aynı başvuru dönemi içinde aynı/benzer projeyi başka yarışmaya sunma yasağı ve başvuru belgelerinde marka öne çıkarmama kapsamı eklendi. Ağırlıklar, sayfada hâlen bağlı 2025 adlı PDF'lere koşullu atfedildi; etik izin sınıflandırması ve canlı TYBS ÜYZ beyan alanlarının tam metni açık kaldı.
+- Taban/rebase doğrulaması: iki kaynak dokümanı temiz biçimde taşındı, `git diff --check` geçti. Bu doküman işi için uygulama/test paketi çalıştırılmadı. Backlog maddesi kısmi tamamlandı olarak güncellendi; form ve canlı beyan tekrar kontrolü başvuru öncesi açık.
+- Tracking kayıtları ayrı commit olarak hazırlanıyor; docs-only PR açılıp yeşil CI beklenmeden merge edilmeyecek.
+
 ## 2026-12-02 — Yazmaç fixture oracle yayını
 
 - Fixture'a özel Icarus oracle PR #76, `aa72967a950a6a8e3a7f709b64702862050f2647` commit'iyle main'e merge edildi. Bağımsız sabit iz: `I=x, Z=0, H=0, T=1, L=1, K=1, N=0`; L, D=0 clock yüksekken, K düşükken yapılan değişimde tutmayı; T ve N yükselen kenar geçişlerini denetler.
