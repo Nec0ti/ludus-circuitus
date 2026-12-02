@@ -63,6 +63,8 @@ Düzeltme sonrası 250 ve 500 kontrol ölçümleri yakın çıktı; 250 ölçüm
 
 Runner yalnızca güncel checkout'u ölçer; tarihsel düzeltme-öncesi/sonrası A/B değerlerini veya kaydedilmemiş eski trace'i yeniden oluşturmaz. Önceki ham değerler bu rapordaki tarihli ölçüm kaydı olarak kalır; başka makinede yeni çalıştırmalar farklı çıkabilir.
 
+Kod incelemesinde no-op giriş tıklamasının `output === input` kontrolünden geçebileceği görüldü. Runner şimdi timer başlamadan önceki giriş değerini kaydeder ve her örnekte girişin 0↔1 değiştiğini, ardından çıkışın yeni girişe eşit olduğunu assert eder. Main `0342abb` üzerine alınmış runner head `75c755ca29bfa4eb1d89028b976f0f75a1c0a484` üzerinde iki koşu 30'ar örneğin tamamında geçti. Koşu 1/2 medyanları 50 blokta 44.00/40.10 ms, 250 blokta 143.35/138.55 ms, 500 blokta 281.10/281.60 ms; 500 blok gözlenen en büyük değerleri 332.70/319.00 ms oldu. Bu iki ek koşu aynı NixOS x86_64 / i5-10210U / Chromium 156.0.8078.47 headless host'una aittir ve makine performansı iddiası değildir.
+
 Önkoşul ve komut:
 
 ```sh
