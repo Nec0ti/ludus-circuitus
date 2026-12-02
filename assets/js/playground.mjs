@@ -952,7 +952,6 @@ document.querySelectorAll("[data-add]").forEach((button) => {
     if (event.pointerType !== "touch" || !event.target.closest(".cad-tool-symbol")) return;
     const pointerId = event.pointerId, startX = event.clientX, startY = event.clientY;
     let dragging = false, preview = null;
-    button.setPointerCapture(pointerId);
     const move = (next) => {
       if (next.pointerId !== pointerId) return;
       if (!dragging && Math.hypot(next.clientX - startX, next.clientY - startY) > 8) {
@@ -968,25 +967,34 @@ document.querySelectorAll("[data-add]").forEach((button) => {
       }
     };
     const cleanup = () => {
-      button.removeEventListener("pointermove", move);
-      button.removeEventListener("pointerup", up);
-      button.removeEventListener("pointercancel", cancel);
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", up);
+      document.removeEventListener("pointercancel", cancel);
       preview?.remove();
+    };
+    const suppressHandledTouchClick = (click) => {
+      click.preventDefault();
+      click.stopImmediatePropagation();
     };
     const up = (next) => {
       if (next.pointerId !== pointerId) return;
       cleanup();
-      if (!dragging) return;
-      next.preventDefault();
+      // Some touch UAs omit the compatibility click after a drag; handle taps here too.
+      button.addEventListener("click", suppressHandledTouchClick, { capture: true, once: true });
+      window.setTimeout(() => button.removeEventListener("click", suppressHandledTouchClick, true), 0);
+      if (!dragging) {
+        addNode(button.dataset.add);
+        return;
+      }
       const bounds = canvas.getBoundingClientRect();
       if (next.clientX >= bounds.left && next.clientX <= bounds.right && next.clientY >= bounds.top && next.clientY <= bounds.bottom) {
         addNode(button.dataset.add, screenToWorld(next.clientX, next.clientY));
       } else announce("Blok tuvalin dışına bırakıldı; eklenmedi.");
     };
     const cancel = (next) => { if (next.pointerId === pointerId) cleanup(); };
-    button.addEventListener("pointermove", move);
-    button.addEventListener("pointerup", up);
-    button.addEventListener("pointercancel", cancel);
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", up);
+    document.addEventListener("pointercancel", cancel);
   });
 });
 document.querySelectorAll(".cad-help-icon").forEach((link) => {
