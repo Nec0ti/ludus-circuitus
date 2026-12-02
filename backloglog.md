@@ -1056,3 +1056,8 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Kod düzeltmesi `0cdb044d86692f78424fc8b962790671fddbb80b` PR #112 ile main’e alındı. PR exact-head CI `46846666726` başarılı (build/test geçti, PR deploy atlandı); merge SHA `1e2718b9aba18aa6939c64bf59091d6a67657c92`; main Pages build/deploy `46847699739` başarılı.
 - Deploy sonrası canlı `https://nec0ti.github.io/ludus-circuitus/playground/` üzerinde 390×844 `isMobile`/`hasTouch` tekrarlandı: `Yeni BP` iki başlangıç bloğu/no wire açtı; AND palette drag exactly 1 node, hemen XOR touch tap 1, AND touch tap 2 toplam, NAND touch tap 1 ekledi. Drag AND konumu `(500,-200)`, tap ile eklenen AND `(320,260)`; koordinatlar 20 px katında. Register araç etiketi üstünden touch swipe sayfa `scrollY` değerini 0→111 px taşıdı; register eklenmedi (`.cad-tools.scrollTop` bu dar görünümde 0 kaldı). Yedi ağ isteğinin hepsi GET; console error, pageerror, failed request veya HTTP ≥400 yoktu.
 - Yerel doğrulama: `npm test` 32/32; Icarus oracle başarılı; CSS/Jekyll build; tam Playwright E2E 61/61; targeted mobile/desktop drag tests 1/1 each; `git diff --check` temiz. Öğrenci/katılımcı verisi kullanılmadı. Browser smoke Chromium 156 emulation’ıdır; fiziksel telefon/tablet denenmedi.
+
+## 2026-12-02 — Öğrenme iddiası denetimi PR rebase takibi
+
+- PR #112–#113 sonrası ana dal `868a441fb22e08b3ae3db342baec6dee3eff88b6` üzerine PR #111 rebase ediliyor; conflict çözümünde #110, #112 ve #113 backlog/log kayıtları korunuyor.
+- Öğrenme iddiası denetimi raporu ve içerik değişmez. Bu rebase sonrası `git diff --check`, PR body'de doğru base/head ve exact-head CI yeniden doğrulanacak. PR açık ve merge edilmeden incelemeye bırakılacak.
