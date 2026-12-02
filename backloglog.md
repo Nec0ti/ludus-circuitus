@@ -11,6 +11,12 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Araştırma notları ve ölçüt eşlemesi güncellendi; [tazelik raporu](raports/2204-official-materials-freshness-2026-12-02.md) eklendi. Başvuru/ekip uygunluğu, MEB ve etik izin sınıfı, okul onayı, örneklem, onam ve öğrenme ölçümü kararları açık kaldı; hiçbir katılımcı veya veri toplama kararı değiştirilmedi.
 - Docs-only kontrol: `git diff --check` ve `nix shell nixpkgs#jekyll -c jekyll build` başarılı. Ürün testi çalıştırılmadı. Başvuru öncesi canlı TYBS beyanı ve kriter bağlantıları yeniden kontrol edilmeli; danışman/okul/izin merci soruları çözülmedi.
 
+## 2026-12-02 — 2204-A kaynak tazelik raporunun yayın kaydı
+
+- Resmî kaynak tazelik güncellemesi PR #91 ile merge SHA `f7c9dc52da7d4c81637d2ab5d76966d0cb5d1237` olarak yayımlandı. PR'ın son başlığı `2e7f41db2cf7699cf3c3c3363dc17d3ead2b356d`; CI run `46777439841` başarılı, deploy adımı atlandı. Ana dal Pages run `46777689996` aynı merge SHA üzerinde başarılı.
+- Kaynak sonucu sınırlı: kriter formları 2025 adlarını taşıdığından 2027 kategori ağırlıkları koşullu kalıyor; çağrı §5.2.5'teki %30 yalnız bölge aşaması için. Danışman/MEB uygunluk ve izin, etik kategori ve canlı TYBS beyan alanları karara bağlanmadı. Ayrıntı ve doğrudan resmî bağlantılar `raports/2204-official-materials-freshness-2026-12-02.md` içinde.
+- Bu takip kaydı dışında araştırma bulgusu veya ürün kodu değişmedi. Kontrol: `git diff --check`; Jekyll build.
+
 ## 2026-12-02 — `.bp` içe aktarma ve yerel kayıt güven sınırı incelemesi
 
 - İncelenen kaynak tabanı `1c484b407d8fb90cfe00b8b8790c738169589585`; PR #87 sonrasında güvenlik incelemesindeki uygulama/test dosyalarının değişmediği doğrulandı. Ayrıntı [`raports/bp-import-trust-boundary-2026-12-02.md`](raports/bp-import-trust-boundary-2026-12-02.md) içinde.
