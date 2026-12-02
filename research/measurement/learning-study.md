@@ -1,6 +1,6 @@
 # Öğrenme katkısı araştırması: taslak ölçüm planı
 
-**Durum:** Araştırma taslağı; onaylı protokol veya TÜBİTAK zorunlu yöntemi değildir. Kaynaklar **2026-11-23 ve 2026-11-24** tarihlerinde yeniden incelendi. Katılımcı verisi, MEB izin belgesi ve onaylı veri toplama aracı olmadan toplanmamalıdır.
+**Durum:** Araştırma taslağı; onaylı protokol veya TÜBİTAK zorunlu yöntemi değildir. İzin ve etik kaynakları **2026-12-02** tarihinde yeniden incelendi. Katılımcı verisi, MEB izin belgesi ve onaylı veri toplama aracı olmadan toplanmamalıdır.
 
 ## TÜBİTAK ölçütlerinden çıkan ihtiyaç
 
@@ -60,7 +60,11 @@ Bu öneri araştırma planlaması içindir; yeterli örneklem, ölçüm geçerli
 
 ## Başvuruda veri toplama dosyaları
 
-2025 TTKB kılavuzunun zorunlu eğitim öğrencileri/2204-A yolu için listelediği dosyalar: Araştırma/Proje Bilgileri; danışmanın imzaladığı MEB izin taahhütnamesi; Ayrıntılı Bilgilendirme ve Gönüllü Katılım Formu; gerçek veri toplama aracı (ön/son test ve protokol); öğrenci katılımcı varsa Veli Onam Formu. Yeniden kullanılan ölçeğin kullanım izni/kaynak durumu da açıklanmalıdır. Bu başvuru türünde etik kurul belgesi istenmediğini kılavuz açıkça belirtiyor.
+2025 TTKB kılavuzunun zorunlu eğitim öğrencileri/2204-A yolu için listelediği dosyalar: Araştırma/Proje Bilgileri; danışmanın imzaladığı MEB izin taahhütnamesi; Ayrıntılı Bilgilendirme ve Gönüllü Katılım Formu; gerçek veri toplama aracı (ön/son test ve protokol); öğrenci katılımcı varsa Veli Onam Formu. Yeniden kullanılan ölçeğin kullanım izni/kaynak durumu da açıklanmalıdır. Kılavuz, bu başvuru yolunda MEB başvurusu eki olarak etik kurul onay belgesi istenmediğini açıkça belirtiyor ([TTKB Kılavuzu, §2.2.1 ve SSS 7, s. 4 ve 22](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf)).
+
+Bu MEB başvuru eki istisnası, TÜBİTAK etik izni gerekliliğini kendiliğinden çözmez. 2027 Proje Rehberi §2.3, etik iznin gerekip gerekmediği sorumluluğunu proje sahiplerine bırakıyor ve rehberin tanımladığı insan davranışlarını ölçme deneyleri için destek alınan kurum etik kurulunun yazılı iznini istiyor (§2.3, basılı ss. 59–63). Ludus öğrenme çalışmasının bu deney tanımına girip girmediği mevcut kayıtlardan belirlenemiyor; danışman, okul ve ilgili izin merciyle teyit edilmeli ([2027 Proje Rehberi, §2.3](https://tubitak.gov.tr/sites/default/files/2026-10/2204A_proje_rehberi_2027.pdf)).
+
+2027 Çağrı §§4.2.7–4.2.8, MEB paydaşları hedeflenen araştırmalar için alınan MEB Araştırma Uygulama İzin Belgesinin TYBS'ye PDF yüklenmesini; veri toplama aracı uygulanacak kişilerden imzalı gönüllü katılım formu, hedef kitle 18 yaş altındaki öğrencilerse imzalı veli onamı alınmasını; izin/onamların raporda belirtilip talep hâlinde sunulmak üzere saklanmasını istiyor ([2027 Çağrı Duyurusu, §§4.2.7–4.2.8, basılı ss. 7–8](https://tubitak.gov.tr/sites/default/files/2026-10/2204_A_cagri_duyurusu_2026-2027.pdf)).
 
 Kılavuzun önemli uygulama kuralı: katılımcı/veli adı imzalı bilgilendirme ve veli onam formlarında olabilir; **quiz, anket ve diğer veri toplama araçlarında katılımcı adı-soyadı ve kişisel bilgiler istenmemelidir**. Verisi eşleştirilecekse rastgele bir çalışma kodu değerlendirilip bu kod MEB'e sunulan araçta görünmelidir. Kodla ilişkilendirilebilen sonuçlar anonim değil, en azından takma adlı kişisel veri sayılmalıdır. [TTKB kılavuzu §§2.2.1, 3 ve 6](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf).
 
