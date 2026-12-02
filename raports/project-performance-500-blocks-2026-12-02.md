@@ -59,12 +59,17 @@ Düzeltme sonrası 250 ve 500 kontrol ölçümleri yakın çıktı; 250 ölçüm
 
 ## Ölçüm komutları ve kayıt sınırı
 
-Benchmark harness'ları, trace ve 500 blok JSON fixture'ı bu denetim sırasında `/tmp` altında oluşturuldu. Kalıcı bir benchmark aracı veya CI süre eşiği eklenmedi. Rapor; sabit fixture tarifini, makine/araç sürümlerini, warm-up/iterasyon sayısını, ölçüm komutlarını ve ham sonuçları korur; geçici harness ve trace dosyaları PR'a dahil değildir. Aşağıdaki komutlar bu çalışma oturumunda kullanıldı, kalıcı kopyaları yoktur:
+İlk A/B ölçümünün harness'ları ve Chrome trace'i `/tmp` altında kaldı; o oturumdaki geçici scriptler ve trace arşivlenmedi. Sonradan eklenen `tests/playground-performance-benchmark.mjs`, mevcut 50/250/500 blok zincirlerini yeniden kurar; 3 warm-up sonrasında her boyutta 10 giriş değişimi örneği alır ve ham süreleriyle host/Node/Chromium/viewport bilgisini JSON olarak yazar. Ölçülen aralık, sayfa içindeki `click()` işleyicisi ve iki `requestAnimationFrame` tamamlanana kadardır. Süre eşiği yoktur.
+
+Runner yalnızca güncel checkout'u ölçer; tarihsel düzeltme-öncesi/sonrası A/B değerlerini veya kaydedilmemiş eski trace'i yeniden oluşturmaz. Önceki ham değerler bu rapordaki tarihli ölçüm kaydı olarak kalır; başka makinede yeni çalıştırmalar farklı çıkabilir.
+
+Önkoşul ve komut:
 
 ```sh
-node /tmp/ludus-project-perf.mjs
-node /tmp/ludus-interaction-perf.mjs
-node /tmp/ludus-cdp-profile.mjs
+npm ci
+npm run build:css
+bundle exec jekyll build
+npm run --silent benchmark:playground > /tmp/ludus-playground-benchmark.json
 ```
 
-Yerel benchmark süreleri makineden bağımsız kapı değildir. Sonraki bir ölçüm için rapordaki 1 giriş + 498 NOT + 1 çıkış tasarımı aynı araç sürümleri ve viewport ile yeniden kurulmalıdır.
+Playwright'ın Chromium indirmesi yoksa `PLAYWRIGHT_CHROMIUM_EXECUTABLE` ile yerel Chromium yolu verilebilir. JSON çıktısında her örnek, host CPU/RAM ve kullanılan Chromium sürümü yer alır. Bu komut yerel ölçüm içindir; CI'a dahil değildir ve makineden bağımsız performans kapısı oluşturmaz.
