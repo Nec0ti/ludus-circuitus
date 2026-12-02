@@ -32,6 +32,8 @@ Oracle, başarısızlıkta kesin sıra ve çıktıyı göstererek `generateVeril
 
 `tests/project.test.mjs` 498 modül örneğiyle her seviyede genişleyen, her `.bp` dosyası 500 blok sınırında kalan bir derinlikli modül ağacı kurar. Validator bu projeyi 500 birleşmiş blok sınırında, `expand()` büyük ara liste oluşturmadan reddetmelidir. Ayrı sınır testi 500 birleşmiş düğümün kabul edildiğini, dosya başına 501'in reddedildiğini doğrular. E2E, 1 MiB üstü içe aktarmanın reddedildiğini ve önceki belgenin korunduğunu kontrol eder.
 
+`tests/e2e/playground.spec.mjs` 500 blok/499 bağlantı sınırında Atölye'nin çizim ve giriş değişimi akışını da denetler. Aynı sınır için makineye özgü headless tarayıcı ölçümü ve kapsamı [`raports/project-performance-500-blocks-2026-12-02.md`](../../raports/project-performance-500-blocks-2026-12-02.md) içindedir; bu ölçüm CI süre eşiği değildir.
+
 ## PR ve yayın kapısı
 
 `.github/workflows/pages.yml` içindeki tek `build` check'i şu kapıların tümünü çalıştırır: bağımsız Node testleri, Icarus oracle'ları, Jekyll build'i ve Playwright E2E. Main Pages deploy'u yalnız `build` başarılı olduktan sonra başlar. Herhangi bir check başarısızsa PR merge edilmemelidir. GitHub'da `main-requires-green-build` ruleset'i (ID `27927079`) aktif: `main` güncel `build` check'i başarılı PR dışında güncellenemez. Başka bypass aktörü tanımlı değildir; onay sayısı sıfır olduğu için tek geliştiricinin PR'ı kendi başına onaylaması gerekmez. Ruleset gerçek GitHub API ile açıldı ve `GET /repos/Nec0ti/ludus-circuitus/rules/branches/main` ile doğrulandı ([GitHub rules API](https://docs.github.com/en/rest/repos/rules?apiVersion=2022-11-28)).

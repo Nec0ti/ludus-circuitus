@@ -561,11 +561,15 @@ function renderWires(bp, values) {
   pointCache = new Map();
   svg.replaceChildren();
   const nodes = new Map(bp.nodes.map((node) => [node.id, node]));
+  const paths = [];
   for (const wire of bp.wires) {
     const source = nodes.get(wire.from.node);
     const target = nodes.get(wire.to.node);
     if (!source || !target) continue;
-    const path = makePath(point(source, wire.from.port, "output"), point(target, wire.to.port, "input"), "cad-wire", values[`${source.id}:${wire.from.port}`] ?? values[source.id] ?? X);
+    paths.push({ wire, source, target, from: point(source, wire.from.port, "output"), to: point(target, wire.to.port, "input") });
+  }
+  for (const { wire, source, target, from, to } of paths) {
+    const path = makePath(from, to, "cad-wire", values[`${source.id}:${wire.from.port}`] ?? values[source.id] ?? X);
     path.dataset.fromNode = source.id;
     path.dataset.fromPort = wire.from.port;
     path.dataset.toNode = target.id;
