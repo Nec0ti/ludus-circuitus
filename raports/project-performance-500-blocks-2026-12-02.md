@@ -59,12 +59,27 @@ Düzeltme sonrası 250 ve 500 kontrol ölçümleri yakın çıktı; 250 ölçüm
 
 ## Ölçüm komutları ve kayıt sınırı
 
-Benchmark harness'ları, trace ve 500 blok JSON fixture'ı bu denetim sırasında `/tmp` altında oluşturuldu. Kalıcı bir benchmark aracı veya CI süre eşiği eklenmedi. Rapor; sabit fixture tarifini, makine/araç sürümlerini, warm-up/iterasyon sayısını, ölçüm komutlarını ve ham sonuçları korur; geçici harness ve trace dosyaları PR'a dahil değildir. Aşağıdaki komutlar bu çalışma oturumunda kullanıldı, kalıcı kopyaları yoktur:
+İlk A/B ölçümünün harness'ları ve Chrome trace'i `/tmp` altında kaldı; o oturumdaki geçici scriptler ve trace arşivlenmedi. Sonradan eklenen `tests/playground-performance-benchmark.mjs`, mevcut 50/250/500 blok zincirlerini yeniden kurar; 3 warm-up sonrasında her boyutta 10 giriş değişimi örneği alır ve ham süreleriyle host/Node/Chromium/viewport bilgisini JSON olarak yazar. Ölçülen aralık, sayfa içindeki `click()` işleyicisi ve iki `requestAnimationFrame` tamamlanana kadardır. Süre eşiği yoktur.
+
+Runner yalnızca güncel checkout'u ölçer; tarihsel düzeltme-öncesi/sonrası A/B değerlerini veya kaydedilmemiş eski trace'i yeniden oluşturmaz. Önceki ham değerler bu rapordaki tarihli ölçüm kaydı olarak kalır; başka makinede yeni çalıştırmalar farklı çıkabilir.
+
+Kod incelemesinde no-op giriş tıklamasının `output === input` kontrolünden geçebileceği görüldü. Runner timer başlamadan önceki giriş değerini kaydedip her örnekte 0↔1 geçişini, ardından çıkışın yeni girişe eşitliğini doğrular. Bu sürüm #106 sonrası main tabanında runner kodu SHA `56c1916402b6e0d61d3924de674b408d806dd7d9` iken iki kez çalıştırıldı; her koşuda 30/30 ölçüm (her ölçümde toggle ve çıkış eşitliği assertion'ı) geçti.
+
+| Blok | Koşu 1 ham örnek (ms) | Medyan / en büyük | Koşu 2 ham örnek (ms) | Medyan / en büyük |
+| ---: | --- | ---: | --- | ---: |
+| 50 | 39.7, 39.1, 39.5, 39.9, 38.2, 55.1, 42.5, 45.2, 51.9, 37.1 | 39.80 / 55.10 | 37.4, 37.5, 36.6, 39.0, 38.1, 38.3, 39.4, 39.5, 38.1, 36.5 | 38.10 / 39.50 |
+| 250 | 144.5, 142.7, 167.9, 145.9, 143.0, 139.1, 189.8, 148.8, 130.6, 133.3 | 143.75 / 189.80 | 140.6, 138.8, 136.2, 173.8, 141.5, 133.4, 169.1, 139.5, 129.7, 172.3 | 140.05 / 173.80 |
+| 500 | 286.4, 306.5, 270.9, 271.4, 311.0, 281.6, 259.4, 310.4, 258.4, 265.6 | 276.50 / 311.00 | 273.4, 315.2, 278.3, 271.1, 297.3, 266.2, 298.8, 259.8, 322.9, 279.2 | 278.75 / 322.90 |
+
+Her koşuda aynı NixOS x86_64 / Intel i5-10210U / Node v26.12.1 / Chromium 156.0.8078.47 headless, 1440×1000 ortamı kullanıldı. Ham JSON dosyaları `/tmp/ludus-bench-post106-1.json` ve `-2.json` olarak üretildi. Sonuçlar bu hosttaki örnek ölçümlerdir; gerçek mouse gecikmesi veya başka cihazlardaki performans iddiası değildir. #106 sonrası kaynak ve dokümantasyon için exact-head CI henüz bekliyor.
+
+Önkoşul ve komut:
 
 ```sh
-node /tmp/ludus-project-perf.mjs
-node /tmp/ludus-interaction-perf.mjs
-node /tmp/ludus-cdp-profile.mjs
+npm ci
+npm run build:css
+bundle exec jekyll build
+npm run --silent benchmark:playground > /tmp/ludus-playground-benchmark.json
 ```
 
-Yerel benchmark süreleri makineden bağımsız kapı değildir. Sonraki bir ölçüm için rapordaki 1 giriş + 498 NOT + 1 çıkış tasarımı aynı araç sürümleri ve viewport ile yeniden kurulmalıdır.
+Playwright'ın Chromium indirmesi yoksa `PLAYWRIGHT_CHROMIUM_EXECUTABLE` ile yerel Chromium yolu verilebilir. JSON çıktısında her örnek, host CPU/RAM ve kullanılan Chromium sürümü yer alır. Bu komut yerel ölçüm içindir; CI'a dahil değildir ve makineden bağımsız performans kapısı oluşturmaz.

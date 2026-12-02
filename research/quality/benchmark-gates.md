@@ -34,7 +34,7 @@ Oracle, başarısızlıkta kesin sıra ve çıktıyı göstererek `generateVeril
 
 `tests/project.test.mjs` 498 modül örneğiyle her seviyede genişleyen, her `.bp` dosyası 500 blok sınırında kalan bir derinlikli modül ağacı kurar. Validator bu projeyi 500 birleşmiş blok sınırında, `expand()` büyük ara liste oluşturmadan reddetmelidir. Ayrı sınır testi 500 birleşmiş düğümün kabul edildiğini, dosya başına 501'in reddedildiğini doğrular. E2E, 1 MiB üstü içe aktarmanın reddedildiğini ve önceki belgenin korunduğunu kontrol eder.
 
-`tests/e2e/playground.spec.mjs` 500 blok/499 bağlantı sınırında Atölye'nin çizim ve giriş değişimi akışını da denetler. Aynı sınır için makineye özgü headless tarayıcı ölçümü ve kapsamı [`raports/project-performance-500-blocks-2026-12-02.md`](../../raports/project-performance-500-blocks-2026-12-02.md) içindedir; bu ölçüm CI süre eşiği değildir.
+`tests/e2e/playground.spec.mjs` 500 blok/499 bağlantı sınırında Atölye'nin çizim ve giriş değişimi akışını da denetler. Makineye özgü güncel headless tarayıcı ölçümü, ham örnekler ve sınırlar için isteğe bağlı `npm run benchmark:playground` komutu vardır; ölçüm rehberi [`raports/project-performance-500-blocks-2026-12-02.md`](../../raports/project-performance-500-blocks-2026-12-02.md) içindedir. Bu komut CI'da çalışmaz ve süre eşiği değildir.
 
 ## PR ve yayın kapısı
 
