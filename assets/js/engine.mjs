@@ -140,8 +140,8 @@ export function evaluate(bp, inputs = {}, registers = createState(bp)) {
   validateBlueprint(bp);
   const inputWidths = new Map(bp.nodes.filter((node) => node.type === "input").map((node) => [node.name, nodeWidth(node)]));
   const registerWidths = new Map(bp.nodes.filter((node) => node.type === "register").map((node) => [node.id, nodeWidth(node)]));
-  for (const [name, value] of Object.entries(inputs)) if (!isValidValue(value, inputWidths.get(name) ?? 1)) throw ludusError("VL5001", "Giriş sinyali genişliğiyle uyumlu bir 0/1/X değeri olmalı.");
-  for (const [id, value] of Object.entries(registers)) if (!isValidValue(value, registerWidths.get(id) ?? 1)) throw ludusError("VL5001", "Yazmaç sinyali genişliğiyle uyumlu bir 0/1/X değeri olmalı.");
+  for (const [name, value] of Object.entries(inputs)) if (!inputWidths.has(name) || !isValidValue(value, inputWidths.get(name))) throw ludusError("VL5001", "Giriş sinyali genişliğiyle uyumlu bir 0/1/X değeri olmalı.");
+  for (const [id, value] of Object.entries(registers)) if (!registerWidths.has(id) || !isValidValue(value, registerWidths.get(id))) throw ludusError("VL5001", "Yazmaç sinyali genişliğiyle uyumlu bir 0/1/X değeri olmalı.");
   const values = new Map();
   const nodes = new Map(bp.nodes.map((node) => [node.id, node]));
   const incoming = new Map();
