@@ -55,6 +55,6 @@ reading_time: 3
     </ul>
 
     <h2 id="sentez">Sentez ve harici derleyici hataları</h2>
-    <p>Devre Atölyesi Verilog üretir; sentez veya harici Verilog derleyicisi çalıştırmaz. Bu yüzden sentez ve compiler hataları için burada uydurma kodlar yoktur. Üretilen kodu dışarıda kullandığında o aracın kendi hata mesajına bak.</p>
+    <p>Devre Atölyesi Verilog üretir; sentez veya harici Verilog derleyicisi çalıştırmaz. Bu nedenle bu işlemlere ait hata kodları burada yer almaz. Üretilen kodu dışarıda kullandığında ilgili aracın kendi hata mesajına bak.</p>
   </article>
 </div>

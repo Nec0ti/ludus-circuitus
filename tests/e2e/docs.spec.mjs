@@ -206,6 +206,7 @@ test("error catalog lists categories and every diagnostic has its own deep-linke
   await expect(page.getByRole("heading", { name: "Hata kodları" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sentez ve harici derleyici hataları" })).toBeVisible();
   await expect(page.locator("article")).toContainText("sentez veya harici Verilog derleyicisi çalıştırmaz");
+  await expect(page.locator("article")).not.toContainText(/\bcompiler\b/i);
   for (const code of ["VL0001", "VL1001", "VL1002", "VL1003", "VL1004", "VL2001", "VL2002", "VL3001", "VL3002", "VL3003", "VL3004", "VL4001", "VL4002", "VL4003", "VL4004", "VL5001", "VL6001", "VL6002", "VL9999"]) {
     await page.goto(`/docs/errors/${code.toLowerCase()}/`);
     await expect(page.locator("h1")).toContainText(code);
