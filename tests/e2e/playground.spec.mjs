@@ -15,6 +15,41 @@ async function dragBetween(page, source, target) {
   await page.mouse.up();
 }
 
+async function touchTap(target) {
+  await target.tap();
+}
+
+async function touchDrag(context, page, from, to, steps = 8) {
+  const session = await context.newCDPSession(page);
+  await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: from.x, y: from.y, radiusX: 3, radiusY: 3, force: 1, id: 1 }] });
+  for (let step = 1; step <= steps; step++) {
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [{
+        x: from.x + (to.x - from.x) * step / steps,
+        y: from.y + (to.y - from.y) * step / steps,
+        radiusX: 3,
+        radiusY: 3,
+        force: 1,
+        id: 1
+      }]
+    });
+    await page.waitForTimeout(20);
+  }
+  await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await session.detach();
+}
+
+async function touchCancelDrag(context, page, from) {
+  const session = await context.newCDPSession(page);
+  await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: from.x, y: from.y, radiusX: 3, radiusY: 3, force: 1, id: 1 }] });
+  await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: from.x + 12, y: from.y + 12, radiusX: 3, radiusY: 3, force: 1, id: 1 }] });
+  await page.waitForTimeout(30);
+  await session.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
+  await page.waitForTimeout(30);
+  await session.detach();
+}
+
 test.beforeEach(async ({ page }) => {
   await page.context().route("**/*", (route) => {
     const url = new URL(route.request().url());
@@ -131,6 +166,86 @@ test("mobile block shelf starts collapsed and exposes its accessible block contr
   await expect(nand).toHaveAttribute("draggable", "true");
   await nand.click();
   await expect(page.locator(".node-nand")).toHaveCount(1);
+});
+
+test("mobile touch can place toolbar blocks, keep tap-to-add, connect ports, and snap nodes", async ({ browser }) => {
+  const baseURL = test.info().project.use.baseURL;
+  const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  const pageErrors = [];
+  await page.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    url.pathname = url.pathname.replace(/^\/ludus-circuitus(?=\/|$)/, "") || "/";
+    route.continue({ url: url.toString() });
+  });
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  try {
+    await page.goto("/playground/");
+    await expect(page.locator(".cad-app")).toBeVisible();
+    expect(await page.evaluate(() => navigator.maxTouchPoints > 0)).toBe(true);
+    await touchTap(page.getByRole("button", { name: "Yeni BP" }));
+
+    await page.evaluate(() => window.scrollTo(0, Math.max(0, document.querySelector("#blueprint-canvas").getBoundingClientRect().top - 100)));
+    const source = page.locator(".node-input .cad-port[data-direction='output']").first();
+    const target = page.locator(".node-output .cad-port[data-direction='input']").first();
+    const sourceBounds = await source.boundingBox(), targetBounds = await target.boundingBox();
+    await touchDrag(context, page,
+      { x: sourceBounds.x + sourceBounds.width / 2, y: sourceBounds.y + sourceBounds.height / 2 },
+      { x: targetBounds.x + targetBounds.width / 2, y: targetBounds.y + targetBounds.height / 2 });
+    await expect(page.locator("#wire-layer .cad-wire")).toHaveCount(1);
+    await expect(page.locator("#graph-status")).toHaveText("Tüm girişler bağlı · Blueprint geçerli");
+    await expect(page.locator("#verilog-code")).toContainText("assign cikis = giris;");
+
+    const input = page.locator("#variable-list .cad-variable.is-input").first();
+    await input.scrollIntoViewIfNeeded();
+    await input.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#variable-list .cad-variable-value").last()).toHaveText("1");
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await touchTap(page.locator("#shelf-toggle"));
+    const andTool = page.locator('[data-add="and"]'), symbol = andTool.locator(".cad-tool-symbol");
+    const toolBounds = await symbol.boundingBox(), canvasBounds = await page.locator("#blueprint-canvas").boundingBox();
+    const start = { x: toolBounds.x + toolBounds.width / 2, y: toolBounds.y + toolBounds.height / 2 };
+    const drop = { x: canvasBounds.x + canvasBounds.width * 0.55, y: Math.min(840, canvasBounds.y + 90) };
+    expect(drop.y).toBeGreaterThanOrEqual(canvasBounds.y);
+    expect(drop.y).toBeLessThan(844);
+    await touchCancelDrag(context, page, start);
+    await expect(page.locator(".cad-touch-drag-preview")).toHaveCount(0);
+    await expect(page.locator(".node-and")).toHaveCount(0);
+
+    await touchTap(page.locator('[data-add="xor"]'));
+    await expect(page.locator(".node-xor")).toHaveCount(1);
+    await expect(page.locator('[data-add="xor"]')).toHaveAttribute("aria-description", "Dokunarak ekle; mobilde simgesinden sürükleyerek tuvale yerleştir.");
+    await touchDrag(context, page, start, drop, 10);
+    await expect(page.locator(".node-and")).toHaveCount(1);
+    const placed = await page.locator(".node-and").evaluate((node) => ({ left: parseInt(node.style.left, 10), top: parseInt(node.style.top, 10) }));
+    expect(Math.abs(placed.left % 20)).toBe(0);
+    expect(Math.abs(placed.top % 20)).toBe(0);
+
+    await page.evaluate(() => window.scrollTo(0, Math.max(0, document.querySelector("#blueprint-canvas").getBoundingClientRect().top - 100)));
+    const gate = page.locator(".node-and"), gateBounds = await gate.boundingBox();
+    await touchDrag(context, page,
+      { x: gateBounds.x + gateBounds.width / 2, y: gateBounds.y + gateBounds.height / 2 },
+      { x: gateBounds.x + gateBounds.width / 2 + 31, y: gateBounds.y + gateBounds.height / 2 + 29 });
+    const moved = await gate.evaluate((node) => ({ left: parseInt(node.style.left, 10), top: parseInt(node.style.top, 10) }));
+    expect(Math.abs(moved.left % 20)).toBe(0);
+    expect(Math.abs(moved.top % 20)).toBe(0);
+    await expect(page.locator("#wire-layer .cad-wire")).toHaveCount(1);
+
+    const registerLabel = page.locator('[data-add="register"] span').first();
+    await registerLabel.scrollIntoViewIfNeeded();
+    const beforeScroll = await page.evaluate(() => ({ page: window.scrollY, tools: document.querySelector(".cad-tools").scrollTop }));
+    const labelBounds = await registerLabel.boundingBox();
+    await touchDrag(context, page,
+      { x: labelBounds.x + labelBounds.width / 2, y: labelBounds.y + labelBounds.height / 2 },
+      { x: labelBounds.x + labelBounds.width / 2, y: labelBounds.y + labelBounds.height / 2 - 70 });
+    const afterScroll = await page.evaluate(() => ({ page: window.scrollY, tools: document.querySelector(".cad-tools").scrollTop }));
+    expect(afterScroll.page > beforeScroll.page || afterScroll.tools > beforeScroll.tools).toBe(true);
+    expect(pageErrors).toEqual([]);
+  } finally {
+    await context.close();
+  }
 });
 
 test("ignores a malformed saved blueprint and keeps the starter circuit usable", async ({ page }) => {

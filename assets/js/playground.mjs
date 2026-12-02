@@ -944,8 +944,50 @@ $("#step-speed").addEventListener("change", () => { document.documentElement.sty
 document.documentElement.style.setProperty("--cad-signal-duration", `${Number($("#step-speed").value) / 1000}s`);
 document.querySelectorAll("[data-add]").forEach((button) => {
   button.draggable = true;
+  button.setAttribute("aria-description", "Dokunarak ekle; mobilde simgesinden sürükleyerek tuvale yerleştir.");
+  button.querySelector(".cad-tool-symbol")?.setAttribute("title", "Mobilde simgesinden tutup sürükle");
   button.addEventListener("click", () => addNode(button.dataset.add));
   button.addEventListener("dragstart", (event) => event.dataTransfer.setData("application/x-ludus-block", button.dataset.add));
+  button.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || !event.target.closest(".cad-tool-symbol")) return;
+    const pointerId = event.pointerId, startX = event.clientX, startY = event.clientY;
+    let dragging = false, preview = null;
+    button.setPointerCapture(pointerId);
+    const move = (next) => {
+      if (next.pointerId !== pointerId) return;
+      if (!dragging && Math.hypot(next.clientX - startX, next.clientY - startY) > 8) {
+        dragging = true;
+        preview = button.cloneNode(true);
+        preview.classList.add("cad-touch-drag-preview");
+        preview.setAttribute("aria-hidden", "true");
+        document.body.append(preview);
+      }
+      if (dragging) {
+        preview.style.left = `${next.clientX}px`;
+        preview.style.top = `${next.clientY}px`;
+      }
+    };
+    const cleanup = () => {
+      button.removeEventListener("pointermove", move);
+      button.removeEventListener("pointerup", up);
+      button.removeEventListener("pointercancel", cancel);
+      preview?.remove();
+    };
+    const up = (next) => {
+      if (next.pointerId !== pointerId) return;
+      cleanup();
+      if (!dragging) return;
+      next.preventDefault();
+      const bounds = canvas.getBoundingClientRect();
+      if (next.clientX >= bounds.left && next.clientX <= bounds.right && next.clientY >= bounds.top && next.clientY <= bounds.bottom) {
+        addNode(button.dataset.add, screenToWorld(next.clientX, next.clientY));
+      } else announce("Blok tuvalin dışına bırakıldı; eklenmedi.");
+    };
+    const cancel = (next) => { if (next.pointerId === pointerId) cleanup(); };
+    button.addEventListener("pointermove", move);
+    button.addEventListener("pointerup", up);
+    button.addEventListener("pointercancel", cancel);
+  });
 });
 document.querySelectorAll(".cad-help-icon").forEach((link) => {
   const position = () => {
