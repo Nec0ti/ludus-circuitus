@@ -19,6 +19,15 @@ async function touchTap(target) {
   await target.tap();
 }
 
+async function touchTapViaCDP(context, page, target) {
+  const bounds = await target.boundingBox();
+  const session = await context.newCDPSession(page);
+  const touch = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2, radiusX: 3, radiusY: 3, force: 1, id: 1 };
+  await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [touch] });
+  await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await session.detach();
+}
+
 async function touchDrag(context, page, from, to, steps = 8) {
   const session = await context.newCDPSession(page);
   await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: from.x, y: from.y, radiusX: 3, radiusY: 3, force: 1, id: 1 }] });
@@ -219,6 +228,15 @@ test("mobile touch can place toolbar blocks, keep tap-to-add, connect ports, and
     await expect(page.locator('[data-add="xor"]')).toHaveAttribute("aria-description", "Tıklayarak veya dokunarak ekle; mobilde simgesinden sürükleyerek tuvale yerleştir.");
     await touchDrag(context, page, start, drop, 10);
     await expect(page.locator(".node-and")).toHaveCount(1);
+    await touchTap(page.locator('[data-add="or"]'));
+    await expect(page.locator(".node-or")).toHaveCount(1);
+    await touchTapViaCDP(context, page, page.locator('[data-add="or"]'));
+    await expect(page.locator(".node-or")).toHaveCount(2);
+    await touchTap(page.locator('[data-add="nand"]'));
+    await expect(page.locator(".node-nand")).toHaveCount(1);
+    await page.locator('[data-add="or"]').focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".node-or")).toHaveCount(3);
     const placed = await page.locator(".node-and").evaluate((node) => ({ left: parseInt(node.style.left, 10), top: parseInt(node.style.top, 10) }));
     expect(Math.abs(placed.left % 20)).toBe(0);
     expect(Math.abs(placed.top % 20)).toBe(0);
