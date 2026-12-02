@@ -2,6 +2,15 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — 500 blok Atölye performans düzeltmesinin yayın kaydı
+
+- Performans denetimi PR #100 exact head `7e9e5343afeab13db3f54b1b8b39e1fa7f1de5eb` ile merge SHA `dcb0a6f9fbbf8fda1e4d259ed3103ff765584d21` üzerinde main'e alındı. PR CI run `46784806015` başarılı (deploy atlandı); ana dal Pages run `46785049007` build ve deploy adımlarını başarıyla tamamladı. Canlı `/`, `/docs/`, `/playground/` ve `/docs/errors/vl0001/` rotaları HTTP 200 döndü.
+- `.bp` birleştirme/evaluator sınırları doğrulandı: proje başına 8 belge, her belgeye 500 blok/2.000 bağlantı ve flatten edilmiş tasarıma 500 blok. Deterministik 1 giriş + 498 NOT + 1 çıkış örneğinde 500 blok/499 kablo için Atölye giriş tıklaması → iki kare yanıtı iki temel çalıştırmada conventional median 877.75 ve 824.45 ms; düzeltme sonrasında 278.55 ve 283.75 ms oldu. A/B sıralı örnekler ve Node `evaluateProject`/Verilog ölçümleri raporda tutuluyor. 50/250 blok kontrolleri de raporda yer alıyor.
+- Chromium CDP trace'i `renderWires()` içindeki SVG ekleme/DOM koordinat okuma sırasının layout thrashing oluşturduğunu doğruladı: 499 kabloda `Layout`/`UpdateLayoutTree` olayları 504/504'ten 6/6'ya düştü. Düzeltme koordinat okumalarını SVG yazımlarından önce topluyor. 500 blok giriş değişimi ve çıkış doğruluğu için Playwright regresyonu eklendi; süre eşiği eklenmedi.
+- Ortam: NixOS Linux 7.3.0, Intel Core i5-10210U (4 çekirdek/8 iş parçacığı), Node.js v26.12.1, Chromium 156.0.8078.47 headless, 1440×1000. Bu süreler yalnız bu host/tarayıcı koşulunu temsil eder; başka cihaz/tarayıcı ve kullanıcı algısı ölçülmedi, donanımdan bağımsız performans garantisi verilmez.
+- PR exact-head doğrulaması: `npm test` 32/32, Icarus `npm run test:verilog`, CSS build, Jekyll build, Playwright E2E 60/60 ve `git diff --check` başarılı. Ana dal Pages yayını ve canlı rota yanıtları merge sonrasında doğrulandı. Kalıcı CI süre eşiği yoktur; ham yöntem ve kısıtlar [`raports/project-performance-500-blocks-2026-12-02.md`](raports/project-performance-500-blocks-2026-12-02.md) içinde.
+- Bu PR yalnızca `backlog.md` ve `backloglog.md` yayın takibini günceller; ürün kodu veya rapor değiştirmez.
+
 ## 2026-12-02 — TTKB kaynak konumu düzeltmesinin yayın kaydı
 
 - PR #98, merge SHA `ef08e2932b86a3bd18b07ef447758f277f54f2f3` ile main'e alındı; exact PR head `265485392c75376c15bbe002a1b41a0e8040a8a7`. PR CI [run `46782945286`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46782945286) başarılı (deploy atlandı); ana dal Pages [run `46783152176`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46783152176), merge SHA üzerinde başarılı. Dört canlı rota HTTP 200 verdi.
