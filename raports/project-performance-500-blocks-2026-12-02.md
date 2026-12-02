@@ -63,7 +63,15 @@ Düzeltme sonrası 250 ve 500 kontrol ölçümleri yakın çıktı; 250 ölçüm
 
 Runner yalnızca güncel checkout'u ölçer; tarihsel düzeltme-öncesi/sonrası A/B değerlerini veya kaydedilmemiş eski trace'i yeniden oluşturmaz. Önceki ham değerler bu rapordaki tarihli ölçüm kaydı olarak kalır; başka makinede yeni çalıştırmalar farklı çıkabilir.
 
-Kod incelemesinde no-op giriş tıklamasının `output === input` kontrolünden geçebileceği görüldü. Runner şimdi timer başlamadan önceki giriş değerini kaydeder ve her örnekte girişin 0↔1 değiştiğini, ardından çıkışın yeni girişe eşit olduğunu assert eder. Main `0342abb` üzerine alınmış runner head `75c755ca29bfa4eb1d89028b976f0f75a1c0a484` üzerinde iki koşu 30'ar örneğin tamamında geçti. Koşu 1/2 medyanları 50 blokta 44.00/40.10 ms, 250 blokta 143.35/138.55 ms, 500 blokta 281.10/281.60 ms; 500 blok gözlenen en büyük değerleri 332.70/319.00 ms oldu. Bu iki ek koşu aynı NixOS x86_64 / i5-10210U / Chromium 156.0.8078.47 headless host'una aittir ve makine performansı iddiası değildir.
+Kod incelemesinde no-op giriş tıklamasının `output === input` kontrolünden geçebileceği görüldü. Runner timer başlamadan önceki giriş değerini kaydedip her örnekte 0↔1 geçişini, ardından çıkışın yeni girişe eşitliğini doğrular. Bu sürüm #106 sonrası main tabanında runner kodu SHA `56c1916402b6e0d61d3924de674b408d806dd7d9` iken iki kez çalıştırıldı; her koşuda 30/30 ölçüm (her ölçümde toggle ve çıkış eşitliği assertion'ı) geçti.
+
+| Blok | Koşu 1 ham örnek (ms) | Medyan / en büyük | Koşu 2 ham örnek (ms) | Medyan / en büyük |
+| ---: | --- | ---: | --- | ---: |
+| 50 | 39.7, 39.1, 39.5, 39.9, 38.2, 55.1, 42.5, 45.2, 51.9, 37.1 | 39.80 / 55.10 | 37.4, 37.5, 36.6, 39.0, 38.1, 38.3, 39.4, 39.5, 38.1, 36.5 | 38.10 / 39.50 |
+| 250 | 144.5, 142.7, 167.9, 145.9, 143.0, 139.1, 189.8, 148.8, 130.6, 133.3 | 143.75 / 189.80 | 140.6, 138.8, 136.2, 173.8, 141.5, 133.4, 169.1, 139.5, 129.7, 172.3 | 140.05 / 173.80 |
+| 500 | 286.4, 306.5, 270.9, 271.4, 311.0, 281.6, 259.4, 310.4, 258.4, 265.6 | 276.50 / 311.00 | 273.4, 315.2, 278.3, 271.1, 297.3, 266.2, 298.8, 259.8, 322.9, 279.2 | 278.75 / 322.90 |
+
+Her koşuda aynı NixOS x86_64 / Intel i5-10210U / Node v26.12.1 / Chromium 156.0.8078.47 headless, 1440×1000 ortamı kullanıldı. Ham JSON dosyaları `/tmp/ludus-bench-post106-1.json` ve `-2.json` olarak üretildi. Sonuçlar bu hosttaki örnek ölçümlerdir; gerçek mouse gecikmesi veya başka cihazlardaki performans iddiası değildir. #106 sonrası kaynak ve dokümantasyon için exact-head CI henüz bekliyor.
 
 Önkoşul ve komut:
 
