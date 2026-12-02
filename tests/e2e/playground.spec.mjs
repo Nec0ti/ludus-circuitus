@@ -61,6 +61,29 @@ test("main blueprint wires render in the SVG viewport and meet their port center
   expect(mismatches.every((distance) => distance < 0.75), JSON.stringify(mismatches)).toBe(true);
 });
 
+test("simulates and renders at the 500-block blueprint boundary", async ({ page }) => {
+  const nodes = [{ id: "in", type: "input", name: "a", x: 0, y: 0 }], wires = [];
+  let source = "in";
+  for (let index = 0; index < 498; index++) {
+    const id = `n${index}`;
+    nodes.push({ id, type: "not", name: "", x: (index + 1) * 20, y: 0 });
+    wires.push({ from: { node: source, port: "out" }, to: { node: id, port: "in" } });
+    source = id;
+  }
+  nodes.push({ id: "out", type: "output", name: "y", x: 9980, y: 0 });
+  wires.push({ from: { node: source, port: "out" }, to: { node: "out", port: "in" } });
+  await page.addInitScript((documents) => {
+    localStorage.setItem("ludus-circuitus-documents-v1", JSON.stringify(documents));
+    localStorage.setItem("ludus-circuitus-active-document-v1", "top");
+  }, [{ id: "top", name: "top.bp", bp: { version: 1, name: "top", nodes, wires } }]);
+  await page.goto("/playground/");
+  await expect(page.locator("#node-layer .cad-node")).toHaveCount(500);
+  await expect(page.locator("#wire-layer .cad-wire")).toHaveCount(499);
+  await expect(page.locator(".node-output .cad-node-value")).toHaveText("0");
+  await page.locator("#variable-list .cad-variable.is-input").click();
+  await expect(page.locator(".node-output .cad-node-value")).toHaveText("1");
+});
+
 test("blueprint blocks support keyboard selection, grid movement, and deletion", async ({ page }) => {
   await page.goto("/playground/");
   const input = page.locator(".node-input").first();
