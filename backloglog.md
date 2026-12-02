@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Kullanıcıya görünen Türkçe metin denetimi
+
+- Tanıtım, docs, quiz, hata sayfaları ve Atölye etiket/ARIA/tooltip/toast metinlerinde kazara kalmış İngilizce terimler tarandı. Hata kataloğu açıklamasındaki `compiler` sözcüğü, aynı paragrafta zaten tanımlanan Verilog derleyicisine yönelik anlatımda tek başına İngilizce kalıyordu; cümle `bu işlemlere ait hata kodları` şeklinde açıklandı. `Delete` klavye tuşu adı ve HDL/Verilog terimleri değiştirilmedi.
+- `tests/e2e/docs.spec.mjs`, hata kataloğu makalesinde `compiler` sözcüğünün görünmediğini doğruluyor; önceki Verilog derleyicisi açıklaması testi de korunuyor.
+- Yerel kontroller: `npm test` 32/32, `npm run build:css`, `nix shell nixpkgs#jekyll -c jekyll build`, `git diff --check` başarılı. Docs Playwright E2E 14/14 geçti; varsayılan Playwright Chromium Nix hostunda `libglib-2.0.so.0` bulunmadığı için açılamadı, Nix Chromium 156 çalıştırılabilir yolu verilince aynı E2E paketi geçti.
+- Ürün/test değişikliği yalnız hata dokümantasyonu metni ve geri dönüşü engelleyen bir E2E assertion'ıdır. Diğer teknik adları yerelleştirme amacıyla değiştirmedim.
+
 ## 2026-12-02 — Hiyerarşik çok-bit yazmaç izinin bağımsız doğrulaması
 
 - PR [#102](https://github.com/Nec0ti/ludus-circuitus/pull/102), code head `1cd9f1d2d72df65df03094cb21bd79cbe6c24d70`: `tests/project-verilog-oracle.mjs` iki ayrı modül instance'ı olan 4-bit XOR+register projesini ekliyor. `evaluateProject`, `tickProject` ve `resetProject` durum izi, aynı fixture'dan üretilen hiyerarşik Verilog'u Icarus ile karşılaştırıyor. Bu kod head'inde PR CI run `46786826256` build, unit, Icarus, CSS/Jekyll ve Playwright kapılarını başarıyla geçti; deploy PR'da atlandı.
