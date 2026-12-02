@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Hiyerarşik çok-bit yazmaç izinin bağımsız doğrulaması
+
+- PR [#102](https://github.com/Nec0ti/ludus-circuitus/pull/102), code head `1cd9f1d2d72df65df03094cb21bd79cbe6c24d70`: `tests/project-verilog-oracle.mjs` iki ayrı modül instance'ı olan 4-bit XOR+register projesini ekliyor. `evaluateProject`, `tickProject` ve `resetProject` durum izi, aynı fixture'dan üretilen hiyerarşik Verilog'u Icarus ile karşılaştırıyor. Bu kod head'inde PR CI run `46786826256` build, unit, Icarus, CSS/Jekyll ve Playwright kapılarını başarıyla geçti; deploy PR'da atlandı.
+- Dokuz checkpoint ve iki çıkış; başlangıç `X`, reset, yükselen kenarda örnekleme, giriş değişirken yüksek clock fazında tutma, falling edge'de tutma, ikinci yükselen kenar, clock yüksekken asenkron reset, reset bırakılınca saklama ve X bitli giriş durumlarını kapsıyor. Toplam 18 adet 4-bit çıkış örneği karşılaştırıldı. Bu görevde çalışma zamanı kusuru bulunmadı; ürün kodu değişmedi.
+- Yerel kontroller: `npm test` 32/32, Nix Icarus 13.0 PATH ile `npm run test:verilog` içindeki tüm oracle'lar ve yeni hiyerarşik iz geçti; `git diff --check` temiz. Backlog/günlük eklendiği için PR head değişiyor ve tam kapı yeniden çalışacak; merge, main Pages ve canlı rota doğrulaması bekliyor.
+- `research/quality/benchmark-gates.md` yeni kapsama ve sınıra göre güncellendi. Bu, yalnız sabit 4-bit fixture ve izdir; genel formal eşdeğerlik veya donanım/öğrenme etkisi iddiası değildir.
+
 ## 2026-12-02 — 500 blok Atölye performans düzeltmesinin yayın kaydı
 
 - Performans denetimi PR #100 exact head `7e9e5343afeab13db3f54b1b8b39e1fa7f1de5eb` ile merge SHA `dcb0a6f9fbbf8fda1e4d259ed3103ff765584d21` üzerinde main'e alındı. PR CI run `46784806015` başarılı (deploy atlandı); ana dal Pages run `46785049007` build ve deploy adımlarını başarıyla tamamladı. Canlı `/`, `/docs/`, `/playground/` ve `/docs/errors/vl0001/` rotaları HTTP 200 döndü.
