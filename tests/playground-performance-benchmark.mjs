@@ -84,7 +84,7 @@ try {
   const sort = (values) => [...values].sort((a, b) => a - b);
   for (const result of results) {
     const ordered = sort(result.samplesMs);
-    result.medianMs = (ordered[4] + ordered[5]) / 2;
+    result.medianMs = Number(((ordered[4] + ordered[5]) / 2).toFixed(2));
     result.maxMs = ordered.at(-1);
   }
 
