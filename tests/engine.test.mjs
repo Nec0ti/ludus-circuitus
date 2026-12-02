@@ -199,6 +199,13 @@ test("validates vector widths, values, and equal-width connections without coerc
   assert.throws(() => validateBlueprint(mismatch), (error) => error.code === "VL0001");
 });
 
+test("rejects unknown input names and register IDs at the evaluator boundary", () => {
+  const bp = vectorBlueprint("not", 4);
+  assert.throws(() => evaluate(bp, { typo: 0 }), (error) => error.code === "VL5001");
+  assert.throws(() => evaluate(bp, { a: "1010" }, { unknown: 0 }), (error) => error.code === "VL5001");
+  assert.equal(evaluate(bp, { a: "1010" }).outputs.y, "0101");
+});
+
 test("constants, vector mux and unknown-select bit merging follow Verilog semantics", () => {
   const bp = { version: 1, name: "mux_test", nodes: [
     { id: "sel", type: "input", name: "sel", x: 0, y: 0 },
