@@ -216,7 +216,7 @@ test("mobile touch can place toolbar blocks, keep tap-to-add, connect ports, and
 
     await touchTap(page.locator('[data-add="xor"]'));
     await expect(page.locator(".node-xor")).toHaveCount(1);
-    await expect(page.locator('[data-add="xor"]')).toHaveAttribute("aria-description", "Dokunarak ekle; mobilde simgesinden sürükleyerek tuvale yerleştir.");
+    await expect(page.locator('[data-add="xor"]')).toHaveAttribute("aria-description", "Tıklayarak veya dokunarak ekle; mobilde simgesinden sürükleyerek tuvale yerleştir.");
     await touchDrag(context, page, start, drop, 10);
     await expect(page.locator(".node-and")).toHaveCount(1);
     const placed = await page.locator(".node-and").evaluate((node) => ({ left: parseInt(node.style.left, 10), top: parseInt(node.style.top, 10) }));

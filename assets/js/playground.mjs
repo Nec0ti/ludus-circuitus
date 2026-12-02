@@ -944,7 +944,7 @@ $("#step-speed").addEventListener("change", () => { document.documentElement.sty
 document.documentElement.style.setProperty("--cad-signal-duration", `${Number($("#step-speed").value) / 1000}s`);
 document.querySelectorAll("[data-add]").forEach((button) => {
   button.draggable = true;
-  button.setAttribute("aria-description", "Dokunarak ekle; mobilde simgesinden sürükleyerek tuvale yerleştir.");
+  button.setAttribute("aria-description", "Tıklayarak veya dokunarak ekle; mobilde simgesinden sürükleyerek tuvale yerleştir.");
   button.querySelector(".cad-tool-symbol")?.setAttribute("title", "Mobilde simgesinden tutup sürükle");
   button.addEventListener("click", () => addNode(button.dataset.add));
   button.addEventListener("dragstart", (event) => event.dataTransfer.setData("application/x-ludus-block", button.dataset.add));
