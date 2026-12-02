@@ -2,6 +2,15 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — 2204-A resmî materyal tazelik kontrolü
+
+- Başlangıç ana dalı `3b4be0a6ed429a2967630e4451e9edae5d9cc0f6`; main Pages run `46775748241` aynı SHA'da build ve deploy adımlarıyla başarılı.
+- TÜBİTAK'ın güncel 2026–2027 çağrı sayfası, doğrudan [çağrı PDF'si](https://tubitak.gov.tr/sites/default/files/2026-10/2204_A_cagri_duyurusu_2026-2027.pdf) ve [2027 Proje Rehberi](https://tubitak.gov.tr/sites/default/files/2026-10/2204A_proje_rehberi_2027.pdf) yeniden açıldı. Çağrı sayfasında üst TYBS kılavuz kısa bağlantısı 2025–2026 PDF'sine, alt “Kılavuzlar” bağlantısı [2026–2027 kılavuzuna](https://tubitak.gov.tr/sites/default/files/2026-09/tybs_basvuru_kilavuzu_2026-2027.pdf) gidiyor. Alt bağlantıdaki güncel kılavuz §2.3, basılı s. 3, KVKK ve Yapay Zeka kullanım beyanı adımlarını gösteriyor; canlı girişli formun tam metni doğrulanmadı.
+- Ön değerlendirme ve bölge/final kriter linkleri hâlâ `2025` adlı resmî PDF'lere gidiyor. Ağırlıklar bu bağlantılardaki erişilebilir son formlara ait; 2027 için yeni kriter yayımlandığı doğrulanmadı ve ağırlıklar koşullu kaldı. Çağrı §5.2.5, önceki ön değerlendirme puanının yalnız bölge aşaması değerlendirmesine %30 etkisini belirtiyor; başka aşamalara genellenmedi.
+- Çağrı §§4.2.7–4.2.8, MEB paydaşlı araştırmada izin belgesi ile gönüllü/18 yaş altı katılımcı veli onamı belgelerini ister; 2027 rehberi §2.3 insan davranışı deneylerinde yazılı bilgilendirme/onam ve etik kurul iznini açıklar. TTKB'nin güncel SSS'si 2025 yönergesini ve başvuru sistemini göstermeye devam ediyor. Ayrı sayfanın 27.03.2026 güncelleme tarihinden yeni bir hüküm okunamadı; SSS'nin kısa detay bağlantısı bu kontrolde 404 verdi. Bu durum yeni kural yokluğu varsayımı değildir.
+- Araştırma notları ve ölçüt eşlemesi güncellendi; [tazelik raporu](raports/2204-official-materials-freshness-2026-12-02.md) eklendi. Başvuru/ekip uygunluğu, MEB ve etik izin sınıfı, okul onayı, örneklem, onam ve öğrenme ölçümü kararları açık kaldı; hiçbir katılımcı veya veri toplama kararı değiştirilmedi.
+- Docs-only kontrol: `git diff --check` ve `nix shell nixpkgs#jekyll -c jekyll build` başarılı. Ürün testi çalıştırılmadı. Başvuru öncesi canlı TYBS beyanı ve kriter bağlantıları yeniden kontrol edilmeli; danışman/okul/izin merci soruları çözülmedi.
+
 ## 2026-12-02 — `.bp` içe aktarma ve yerel kayıt güven sınırı incelemesi
 
 - İncelenen kaynak tabanı `1c484b407d8fb90cfe00b8b8790c738169589585`; PR #87 sonrasında güvenlik incelemesindeki uygulama/test dosyalarının değişmediği doğrulandı. Ayrıntı [`raports/bp-import-trust-boundary-2026-12-02.md`](raports/bp-import-trust-boundary-2026-12-02.md) içinde.

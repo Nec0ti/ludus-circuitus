@@ -229,6 +229,7 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 - Önceki proje taslağı: İkinci Beyin içindeki `notes/tubitak-fpga-egitim-araci.md` kaydı. Oradaki kapı/doğruluk tablosu önerileri bu depoda henüz uygulama kararı değildir.
 - 2026–2027 2204-A çağrısı ile 2025 MEB Araştırma Uygulama İzinleri Yönergesi/TTKB kılavuzu 2026-11-23'te resmî sayfalardan doğrulandı ve `research/` altında özetlendi. Uygunluk, seçilecek örneklem ili, okul süreçleri ve güncel başvuru belgeleri başvuru anında yeniden teyit edilmeli.
 - TÜBİTAK ön değerlendirme kriter bağlantısı şu anda 2025 formuna yönleniyor. Formun görünen ağırlıkları (problem/soru %20, yöntem %20, yaratıcılık/etki %30, sonuç/tartışma %30) 2027 için kesinleşmiş kabul edilmemeli; yeni form başvurudan önce kontrol edilmeli.
+- 2026-12-02 resmî bağlantı tazelik kontrolü: [güncel 2027 çağrı ve rehber notu](research/tubitak/2027-2204-a.md), [ölçüt eşlemesi](research/tubitak/evaluation-alignment-2027.md) ve [kısa tazelik raporu](raports/2204-official-materials-freshness-2026-12-02.md). TÜBİTAK sayfasındaki üst TYBS kılavuz kısa bağlantısı eski 2025–2026 PDF'sine, alt “Kılavuzlar” bağlantısı 2026–2027 PDF'sine gidiyor. Kriter PDF bağlantıları 2025 adını koruyor; ağırlıklar koşullu. Bu kaynak gözlemi ekip uygunluğu, MEB/etik izni veya ürün kapsamı kararı değildir.
 
 
 ### 2026-11-23 — Üç yüzey için görsel kalite kapıları
@@ -295,6 +296,13 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 - **Resmî kaynakla doğrulandı, sürüm sınırı var:** Çağrı sayfasının şu an bağladığı TYBS başvuru kılavuzu `2025-2026` dosya adında ve 2026 TYBS kılavuzu. §2.4 başvuru ekranında KVKK aydınlatma metni ile “Yapay Zekâ kullanım beyanı” olduğunu söyler. 2027 kılavuzu veya giriş gerektiren canlı formdaki beyan metni/seçenekleri doğrulanmış değildir.
 - **Açık soru:** TTKB'nin 2025 kılavuzu ilgili zorunlu-eğitim öğrencisi MEB izin başvuru yolunda etik kurul belgesi istemiyor; bu, TÜBİTAK'ın 2027 Proje Rehberinde insan deneyi için belirttiği ayrı etik kurul koşulunun uygulanıp uygulanmadığını yanıtlamıyor. Ludus öğrenme quizinin hangi etik sınıfa girdiği danışman/izin merciyle netleştirilmelidir. Bu soru çözülmeden okul katılımcısıyla veri toplama başlamaz.
 - Kaynak ve ayrıntı: [`research/tubitak/2027-2204-a.md`](research/tubitak/2027-2204-a.md), [`research/tubitak/evaluation-alignment-2027.md`](research/tubitak/evaluation-alignment-2027.md). Başvuru sayfası ve 2026 TYBS kılavuzu resmî TÜBİTAK bağlantılarıdır.
+
+### 2026-12-02 — TÜBİTAK ve MEB resmî materyal tazelik kontrolü
+
+- Güncel 2026–2027 çağrı duyurusu ve 2027 proje rehberi doğrudan resmî TÜBİTAK PDF'lerinden kontrol edildi. Sayfadaki TYBS kılavuz kısa bağlantısı eski 2025–2026 PDF'sine giderken alt “Kılavuzlar” bağlantısı güncel 2026–2027 kılavuzunu açıyor; §2.3 KVKK aydınlatma ve Yapay Zeka kullanım beyanı adımlarını gösteriyor. Canlı TYBS formunun tam içeriği oturum açmadan doğrulanmadı.
+- Sayfanın iki değerlendirme formu da `2025` dosya adlarını taşıyor; bu formlardaki kategori ağırlıkları 2027 ölçütü gibi sunulmayacak. 2027 çağrı §5.2.5'in %30 ifadesi yalnızca ön değerlendirme puanının bölge aşaması değerlendirmesindeki etkisi olarak kaydedildi.
+- TTKB'nin güncel SSS'si hâlâ 26.06.2025 yönergesini ve MEB izin sistemini gösteriyor. Ayrı izin sayfası 27.03.2026 güncelleme tarihi taşısa da gövdesinden yeni kural okunamadı; SSS'deki detay kısa bağlantısı erişimde 404 verdi. Bu kaynak sınırlılığı yeni izin kuralı olmadığı anlamına gelmez.
+- Bu tazelik gözlemi ürün kararı değildir. Öğrenci/ekip uygunluğu, örneklem, okul/MEB izni, quiz'in etik sınıflandırması, onam ve katılımcı/veri toplama kararı danışman, okul ve yetkili mercilerle açık kalır. Ayrıntı: [`raports/2204-official-materials-freshness-2026-12-02.md`](raports/2204-official-materials-freshness-2026-12-02.md).
 
 ### 2026-11-24 — Yakın Verilog araçlarında canlı görev gözlemi
 
