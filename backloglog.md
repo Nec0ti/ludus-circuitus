@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — `.bp` içe aktarma ve yerel kayıt güven sınırı incelemesi
+
+- İncelenen kaynak tabanı `1c484b407d8fb90cfe00b8b8790c738169589585`; PR #87 sonrasında güvenlik incelemesindeki uygulama/test dosyalarının değişmediği doğrulandı. Ayrıntı [`raports/bp-import-trust-boundary-2026-12-02.md`](raports/bp-import-trust-boundary-2026-12-02.md) içinde.
+- Import boyut/JSON hataları, `VL6001`/`VL6002` ve validator kodları, önceki belgenin korunması, 8 BP / 500 düğüm / 2.000 bağlantı / 500 genişletilmiş düğüm sınırları, modül (`VL4003`) ve kombinasyonel döngü (`VL1004`), yerel kayıt hata yolu ve DOM metin kullanımı incelendi. Somut açık bulunmadı; bu kapsamlı güvenlik sertifikası değildir.
+- Snapshot üzerinde `npm test` 31/31 geçti. Yerel targeted Playwright koşulmadı: taze Jekyll çıktısı bulunmadı ve `bundle` komutu yoktu. Main Pages CI run `46771254576`, aynı `1c484b4` SHA'sında `npm test`, `npm run test:verilog`, `npm run test:e2e` dahil build/deploy adımlarını başarıyla tamamladı.
+- Rapor ve kayıt değişikliği docs-only PR #89 ile açıldı. Dal `10833ed` güncel main'e yeniden tabanlandı. Head `8ec81abb47acfd49f5545ec128e379065ee0c432` için PR CI run `46774396839` başarılı (`npm run test:e2e` dahil; deploy atlandı). Birleştirme yapılmadı. Bu görev uygulama kodunu, kullanıcı verisini veya localStorage içeriğini değiştirmedi.
+
 ## 2026-12-02 — Başlangıç incelemesi ve metamorfik oracle yayın kayıtları
 
 - GitHub kayıtlarıyla PR #82 merge SHA `bde694a817d4e23aaa3ba25b995a74ae3861b7c1` doğrulandı; PR CI run `46764720241` ve main Pages run `46765003006` başarılı. Oracle'ın kapsamı bir-bitlik yarım toplayıcı, dört giriş vektörü ve tek clock tick ile sınırlı.
@@ -14,7 +21,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - `tests/project-verilog-oracle.mjs` içine modüler 1-bit yarım toplayıcı fixture'ı eklendi. Dört binary giriş vektöründe `evaluateProject` sonuçları beklenen `{sum, carry}` değerleriyle, Icarus ile çalıştırılan üretilmiş Verilog da aynı simülasyon sonuçlarıyla karşılaştırılıyor.
 - Geçici mutant kontrolünde yalnızca üretilen Verilog'daki XOR AND'e çevrildi; oracle uyuşmazlığı yakaladı. Mutasyon geri alındı ve üretim kodu değiştirilmedi.
 - İlk PR test head'i `84fb30f89e85ef1fba31773ca549647f7d8e3d3b` için CI run `46772638203` build başarılı, deploy atlandı. Yerel doğrulama: `npm test` 31/31; `nix shell nixpkgs#iverilog -c npm run test:verilog`; `npm run build:css`; `nix shell nixpkgs#jekyll -c jekyll build`; Nix Chromium ile tam Playwright E2E 59/59; `git diff --check`.
-- PR #88 açık ve birleştirilmedi. Bu kayıt güncellemesi yeni PR head'i oluşturuyor; son head'in CI sonucu henüz bekleniyor. Kapsam yalnız modüler 1-bit yarım toplayıcı fixture'ı ve dört binary vektördür; genel modül doğruluğu veya tüm Verilog davranışı hakkında iddia değildir.
+- PR #88 `10833ed25ade02f98a0deac6f2090d9d050b50db` SHA'sında main'e alındı. Final PR head `2c1746e3cdaaa527aec714e5e0dc227000a314ab` için CI run `46773074702` başarılı, deploy atlandı; main Pages run `46773305252` build ve deploy başarılı. Kapsam yalnız modüler 1-bit yarım toplayıcı fixture'ı ve dört binary vektördür; genel modül doğruluğu veya tüm Verilog davranışı hakkında iddia değildir.
 
 ## 2026-12-02 — Türkçe başlangıç yolu içerik incelemesi
 
