@@ -2,6 +2,14 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — Öğrenme çalışması izin/etik kaynak düzeltmesinin yayın kaydı
+
+- PR #96, merge SHA `db07115898de79b7a2d3aa575986ac2e445d2110` ile main'e alındı; PR head `7873cd83e3940ef4057cae70d82bceb6ac318e67`. PR CI [run `46781040939`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46781040939) aynı exact head'de başarılı (deploy atlandı). Ana dal Pages [run `46781280417`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46781280417), merge SHA `db07115898de79b7a2d3aa575986ac2e445d2110` üzerinde build ve deploy aşamalarını başarıyla tamamladı.
+- Bulguyu dar tut: TTKB 2025 Kılavuzu §2.4 (s. 6) ve SSS 7 (s. 22), danışman aracılığıyla zorunlu eğitim öğrencilerinin MEB araştırma izni başvurusunda etik kurul onay belgesinin başvuru eki olarak istenmediğini söylüyor ([resmî kılavuz](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf)); TTKB'nin [güncel SSS'si](https://ttkb.meb.gov.tr/www/sss.php?DIL=tr) ilgili izin yönergesinin dayanağını 26.06.2025 tarihli Bakan Oluru olarak veriyor. Bu MEB başvurusu ekiyle sınırlı bilgidir; TÜBİTAK etik izin gerekliliğini belirlemez.
+- 2027 TÜBİTAK Proje Rehberi §2.3 (basılı ss. 59–63), etik iznin gerekli olup olmadığını proje sahiplerinin sorumluluğu olarak belirtiyor; tanımladığı insan davranışlarını ölçme deneylerinde destek alınan kurum etik kurulunun yazılı iznini istiyor ([resmî 2027 rehber](https://tubitak.gov.tr/sites/default/files/2026-10/2204A_proje_rehberi_2027.pdf)). Ludus öğrenme çalışmasının bu tanıma girip girmediği çözülmedi; danışman, okul ve ilgili izin merciine bırakıldı. Uygunluk veya etik izin muafiyeti sonucu çıkarılmadı.
+- 2027 Çağrı §§4.2.7–4.2.8 (basılı ss. 7–8), MEB paydaşlarını hedefleyen araştırmada MEB izin belgesinin TYBS'ye yüklenmesini, veri toplama aracına katılan kişilerden imzalı gönüllü katılım formu ve hedef kitlesi 18 yaş altındaki öğrencilerse imzalı veli onamı alınmasını, izin/onamların raporda belirtilip talep halinde saklanmasını söylüyor ([resmî 2026–2027 çağrı](https://tubitak.gov.tr/sites/default/files/2026-10/2204_A_cagri_duyurusu_2026-2027.pdf)).
+- PR #96 yalnız `research/measurement/learning-study.md` dosyasını değiştirdi. Bu yayın-takip PR'ında yalnız `backlog.md` ve `backloglog.md` değişiyor; ürün kodu, katılımcı ve veri toplama akışı değişmedi. Yerel doğrulama: `git diff --check` ve Nix Jekyll build.
+
 ## 2026-12-02 — 2204-A resmî materyal tazelik kontrolü
 
 - Başlangıç ana dalı `3b4be0a6ed429a2967630e4451e9edae5d9cc0f6`; main Pages run `46775748241` aynı SHA'da build ve deploy adımlarıyla başarılı.
