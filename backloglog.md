@@ -2,6 +2,12 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-02 — TTKB kaynak konumu düzeltmesinin yayın kaydı
+
+- PR #98, merge SHA `ef08e2932b86a3bd18b07ef447758f277f54f2f3` ile main'e alındı; exact PR head `265485392c75376c15bbe002a1b41a0e8040a8a7`. PR CI [run `46782945286`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46782945286) başarılı (deploy atlandı); ana dal Pages [run `46783152176`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46783152176), merge SHA üzerinde başarılı. Dört canlı rota HTTP 200 verdi.
+- PR #98'de yalnızca `learning-study.md` içindeki TTKB atıf konumu düzeltildi: etik kurul belgesi istisnası için §2.4, basılı s. 6 ve SSS 7, s. 22. Dayanak [TTKB 2025 Kılavuzu](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf) içinde ilgili noktalardır. TÜBİTAK etik değerlendirmesi veya Ludus çalışmasının izin/etik sınıflandırması değiştirilmedi; karar danışman, okul ve ilgili izin merciine açık kalıyor.
+- Bu takip PR'ında yalnız `backlog.md` ve `backloglog.md` değişiyor; araştırma notu ve ürün kodu değişmiyor. Yerel doğrulama: `git diff --check` ve `nix shell nixpkgs#jekyll -c jekyll build`.
+
 ## 2026-12-02 — Öğrenme çalışması izin/etik kaynak düzeltmesinin yayın kaydı
 
 - PR #96, merge SHA `db07115898de79b7a2d3aa575986ac2e445d2110` ile main'e alındı; PR head `7873cd83e3940ef4057cae70d82bceb6ac318e67`. PR CI [run `46781040939`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46781040939) aynı exact head'de başarılı (deploy atlandı). Ana dal Pages [run `46781280417`](https://github.com/Nec0ti/ludus-circuitus/actions/runs/46781280417), merge SHA `db07115898de79b7a2d3aa575986ac2e445d2110` üzerinde build ve deploy aşamalarını başarıyla tamamladı.
