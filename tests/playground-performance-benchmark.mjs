@@ -64,16 +64,19 @@ try {
     const samples = [];
     for (let index = 0; index < 13; index++) {
       const sample = await page.evaluate(async () => {
+        const before = document.querySelector("#variable-list .cad-variable.is-input .cad-variable-value").textContent.trim();
         const start = performance.now();
         document.querySelector("#variable-list .cad-variable.is-input").click();
         await new Promise(requestAnimationFrame);
         await new Promise(requestAnimationFrame);
         return {
           elapsedMs: Number((performance.now() - start).toFixed(2)),
+          before,
           input: document.querySelector("#variable-list .cad-variable.is-input .cad-variable-value").textContent.trim(),
           output: document.querySelector(".node-output .cad-node-value").textContent.trim()
         };
       });
+      assert.equal(sample.input, sample.before === "0" ? "1" : "0", `${blockCount} blok devrede giriş değeri 0/1 arasında değişmedi`);
       assert.equal(sample.output, sample.input, `${blockCount} blok devrede giriş/çıkış eşleşmedi`);
       if (index >= 3) samples.push(sample.elapsedMs);
     }
