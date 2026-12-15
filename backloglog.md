@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-15 — Öğrenci eğitim oturumu taslağı
+
+- Mevcut altı ders ve ölçüm/quiz taslakları incelendi. Yaklaşık 65 dakikalık öneri `research/measurement/learning-study.md` içine eklendi. Paralel mantık yolları ana bölüm; sinyal ve kapılar ön bilgi, Verilog eşlemesi ve yazmaç kısa ikincil içerik olarak sıralandı.
+- Öneri yaklaşık 20 katılımcı için Ludus ve aynı içerik/süreyle basılı çalışma karşılaştırmasını koruyor; eşit koşul, küçük örneklemin pilot niteliği ve tek grup ön-son testinin nedensel sınırı kaydedildi.
+- Sitedeki `/quiz/` araştırma ön/son testi için kullanılmıyor, çünkü yanıt sonunda çözüm geri bildirimi veriyor. Ayrı geri bildirimsiz test, A/B form incelemesi ve danışman onayı açık kaldı. MEB/etik izin ve onamlar olmadan uygulama yok.
+- `notes.md`, `backlog.md`, `research/measurement/learning-study.md` ve `backloglog.md` güncellendi. `git diff --check` başarılı; uygulama kodu/testleri değişmedi. `research/` Jekyll çıktısında dışlandığı için site derlemesi bu içerikten etkilenmiyor.
+
 ## 2026-12-15 — 2204-A çalışma takvimi taslağı
 
 - Kullanıcının önerdiği akış, kesinleşmemiş bir proje takvimi olarak `notes.md` içine işlendi: 16 Aralık öğretmen görüşmesi; belgeleri 21 Aralık'a kadar tamamlama; izinler uygunsa 22 Aralık gönüllü bilgilendirmesi; onay ve onamlar çıkmışsa 24–25 Aralık oturumları; 28–31 Aralık analiz/rapor; 3 Ocak iç kontrol; 4 Ocak 17.30 son başvuru.

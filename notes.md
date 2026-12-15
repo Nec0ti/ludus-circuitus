@@ -322,6 +322,15 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 
 **Takvim riski:** TTKB'nin güncel SSS'si tek ili kapsayan MEB araştırma izin başvurularının en fazla 15 gün içinde değerlendirildiğini söylüyor. Bu süre garanti hızlı sonuç anlamına gelmez. Evrakların ancak 21 Aralık'ta gönderilmesi hâlinde izin ve dolayısıyla 24–25 Aralık oturumları garanti edilemez; 15 günlük üst süre 4 Ocak sonrasına sarkar. Öğrenci verisi toplamadan önce okul/MEB izni ve gerekli etik karar netleştirilecek. Başvuru tarih aralığı ve son gün saati [2204-A çağrı sayfasında](https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi), MEB değerlendirme süresi [TTKB SSS'sinde](https://ttkb.meb.gov.tr/www/sss.php?DIL=tr) kayıtlıdır.
 
+### 2026-12-15 — Gönüllü eğitim oturumu önerisi
+
+**Durum:** Danışman/alan öğretmeni değerlendirmesine açık yöntem önerisi; kullanıcı veya okul tarafından onaylanmış uygulama protokolü değil. Öğrenci katılımcılarla uygulanması için gerekli izin ve onamlar tamamlanmalıdır.
+
+- Önerilen toplam süre yaklaşık 65 dakika: 3 dk açılış, 10 dk ön-test, 35 dk öğretim, 10 dk son-test ve 5 dk ayrı kullanılabilirlik geri bildirimi.
+- Öğretim akışı, ana kazanım olan bağımsız paralel yolları merkeze alır. Önce 0/1 sinyali ve AND/XOR, sonra ortak A/B girişlerinden beslenen XOR toplam ve AND taşıma yollarının dört giriş durumunda tahmini, blueprint ile `assign` satırlarının eşlemesi, son olarak kısa D-yazmaç-clock gösterimi gelir. Oynat animasyonu ile clock için Tek tik davranışı açıkça ayrılır.
+- Karşılaştırma kararı verilirse yaklaşık 20 gönüllü iki koşula bölünebilir; Ludus ve aynı süreli basılı devre/çalışma kâğıdı akışında içerik, yönerge ve görevler eşit tutulur. Örneklem küçük olduğundan sonuç pilot düzeyinde yorumlanır. Tek grup seçilirse ön-test/son-test artışı Ludus'a nedensel olarak atfedilmez.
+- Sitedeki mevcut `/quiz/` doğru yanıtı ve açıklamayı gösterdiğinden ön/son ölçümde kullanılmamalıdır. Ayrı geri bildirimsiz ölçüm formu gerekir; A/B taslakları danışman incelemesi ve eşdeğerlik kanıtı bekler. Tam sıra ve yöntem [`research/measurement/learning-study.md`](research/measurement/learning-study.md) içinde.
+
 ### 2026-11-24 — Yakın Verilog araçlarında canlı görev gözlemi
 
 - HDLBoard'un canlı tarayıcı arayüzünde Verilog yarım-toplayıcı, sanal kartın SW girişleri ve LED çıkışlarıyla çalıştırıldı; dört ikili vektörün XOR/AND sonuçları doğru izlendi. Bu arayüz kod + kart simülatörüdür; kapı şeması düzenleyicisi değildir.
