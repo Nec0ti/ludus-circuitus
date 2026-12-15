@@ -1075,3 +1075,10 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 
 - PR #112–#113 sonrası ana dal `868a441fb22e08b3ae3db342baec6dee3eff88b6` üzerine PR #111 rebase ediliyor; conflict çözümünde #110, #112 ve #113 backlog/log kayıtları korunuyor.
 - Öğrenme iddiası denetimi raporu ve içerik değişmez. Bu rebase sonrası `git diff --check`, PR body'de doğru base/head ve exact-head CI yeniden doğrulanacak. PR açık ve merge edilmeden incelemeye bırakılacak.
+## 2026-12-15 — TÜBİTAK/MEB boş belge paketi
+
+- 2026–2027 TÜBİTAK 2204-A çağrısı, 2027 proje rehberi, DOCX proje yazım şablonu ve doğru dönem TYBS kılavuzu resmî TÜBİTAK bağlantılarından indirildi. MEB 2025 araştırma izni yönergesi/ekleri ile başvuru kılavuzu TTKB resmî bağlantılarından indirildi.
+- `research/tubitak/forms-2026-2027/README.md` öğretmen görüşmesinde gereken ekleri, başvuru portalını, dosya kaynaklarını ve açık etik/KVKK sorularını etiketliyor. MEB dosyasındaki formlar birleşik yönerge PDF'sinin sonunda; MEB başvurusu çevrim içi.
+- Resmî TTKB kılavuzunda zorunlu eğitim öğrencileri adına danışmanın başvurduğu ve bu öğrenci başvuru yolunda etik kurul belgesinin istenmediği doğrulandı. Bu yalnızca MEB başvuru şartıdır; TÜBİTAK rehberindeki insan katılımcılı çalışma hükmünün bu araştırmaya uygulanması danışmanla açık kalıyor.
+- Doğrulama: `pdfinfo` ile beş PDF'nin sayfa sayıları (MEB 22/13, TÜBİTAK 17/110/13) ve A4 boyutları kontrol edildi; `unzip -t` ile DOCX bütünlüğü geçti. `pdftotext` mevcut ortamda kurulu değil; PDF metin çıkarımı denenmedi. Hiçbir belge doldurulmadı/gönderilmedi, katılımcı verisi kullanılmadı.
+- Değişenler: `research/tubitak/forms-2026-2027/README.md`, altı resmî belge dosyası, `notes.md`, `backlog.md`, `backloglog.md`. Kaynaklar/özet: [`2027-2204-a.md`](research/tubitak/2027-2204-a.md), [TTKB başvuru kılavuzu](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf), [TTKB yönerge ve ekleri](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/10132655_arastirmauygulamaizinleriyonergesiveekleri.pdf).

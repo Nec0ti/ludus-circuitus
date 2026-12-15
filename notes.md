@@ -331,6 +331,17 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 - Karşılaştırma kararı verilirse yaklaşık 20 gönüllü iki koşula bölünebilir; Ludus ve aynı süreli basılı devre/çalışma kâğıdı akışında içerik, yönerge ve görevler eşit tutulur. Örneklem küçük olduğundan sonuç pilot düzeyinde yorumlanır. Tek grup seçilirse ön-test/son-test artışı Ludus'a nedensel olarak atfedilmez.
 - Sitedeki mevcut `/quiz/` doğru yanıtı ve açıklamayı gösterdiğinden ön/son ölçümde kullanılmamalıdır. Ayrı geri bildirimsiz ölçüm formu gerekir; A/B taslakları danışman incelemesi ve eşdeğerlik kanıtı bekler. Tam sıra ve yöntem [`research/measurement/learning-study.md`](research/measurement/learning-study.md) içinde.
 
+### 2026-12-15 — Öğretmen görüşmesi için resmî başvuru belgeleri
+
+**Durum:** TÜBİTAK ve TTKB'nin yayımladığı boş belgeler indirildi; bu kayıt başvuru/izin/onam onayı değildir. Dosya listesi ve kısa kullanım rehberi [`research/tubitak/forms-2026-2027/README.md`](research/tubitak/forms-2026-2027/README.md) içinde.
+
+- TÜBİTAK 2026–2027 çağrı duyurusu, 2027 proje rehberi, DOCX proje yazma şablonu ve 2026–2027 TYBS başvuru kılavuzu `research/tubitak/forms-2026-2027/` içine kaydedildi.
+- MEB 2025 araştırma izni yönergesi/ekleri ve başvuru/değerlendirme kılavuzu aynı klasöre kaydedildi. MEB başvurusu çevrim içi `arastirmaizinleri.meb.gov.tr` üzerinden yapılır; indirilen yönerge PDF'si başvuru formu değildir.
+- TTKB kılavuzuna göre zorunlu eğitim öğrencilerinin 2204-A proje başvurusu danışman aracılığıyla yürür; araştırma/proje bilgileri, danışmanın imzaladığı taahhütname, gönüllü bilgilendirme/onamı, veri toplama aracı ve öğrenci örneklemi varsa veli onamı istenir. Aynı MEB başvuru yolunda etik kurul belgesi istenmediği yazılıdır.
+- Ayrı açık soru: 2027 TÜBİTAK Proje Rehberi'nin insan katılımcılı araştırmalar için yazdığı etik koşul bu quiz/öğrenme ölçümüne nasıl uygulanır? Danışman/ilgili TÜBİTAK birimiyle teyit edilmeli. MEB kılavuzundaki istisna TÜBİTAK şartını kendiliğinden çözmez.
+- MEB rehberi veri toplama aracında katılımcı ad-soyad gibi kimlik bilgilerinin istenmemesini söyler. Yaş/sınıf alanlarının gerekliliği, veriden onam formlarının ayrılması ve veri sorumlusu/KVKK metni hâlâ danışmanla netleştirilecek.
+- PDF'ler `pdfinfo` ile sayfa sayısı bakımından; DOCX `unzip -t` ile bütünlük bakımından kontrol edildi. İçerikler değiştirilmedi, doldurulmadı veya sisteme yüklenmedi.
+
 ### 2026-11-24 — Yakın Verilog araçlarında canlı görev gözlemi
 
 - HDLBoard'un canlı tarayıcı arayüzünde Verilog yarım-toplayıcı, sanal kartın SW girişleri ve LED çıkışlarıyla çalıştırıldı; dört ikili vektörün XOR/AND sonuçları doğru izlendi. Bu arayüz kod + kart simülatörüdür; kapı şeması düzenleyicisi değildir.

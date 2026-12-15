@@ -4,6 +4,8 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
+- [x] 2026-12-15 2026–2027 TÜBİTAK 2204-A çağrı, rehber, rapor şablonu ve TYBS kılavuzu ile MEB 2025 izin yönergesi/ekleri ve başvuru kılavuzu resmî kaynaklardan indirilip [`research/tubitak/forms-2026-2027/README.md`](research/tubitak/forms-2026-2027/README.md) içinde etiketlendi. PDF sayfa sayıları ve DOCX arşivi doğrulandı; formlar doldurulmadı. MEB öğrenci başvuru rotası ve MEB etik kurul istisnası teyit edildi; TÜBİTAK rehberinin proje özelindeki etik sınıflandırması açık.
+
 - [x] 2026-12-02 tanıtım, quiz ve dokümantasyondaki kullanıcıya görünen eğitim/öğrenme kazanımı ifadeleri `dddb06e` ana dalı üzerinde TÜBİTAK kanıt sınırlarıyla denetlendi; ölçülmüş ürün etkisi iddiası bulunmadı, dolayısıyla kullanıcıya görünen metin ve E2E testi değişmedi. Ayrıntı [`learning-claims-evidence-review-2026-12-02.md`](raports/learning-claims-evidence-review-2026-12-02.md), `backloglog.md` içinde. PR #111 rebase takibi: güncel ana dalda exact-head CI bekleniyor; merge yok.
 
 - [x] 2026-12-02 Mobil palette touch drag sonrası tap kaybı düzeltildi. E2E aynı `isMobile`/`hasTouch` context’inde drag→tap→tap, keyboard, cancel, scroll, 20 px snap ve masaüstü HTML5 drag akışlarını doğruluyor. `npm test` 32/32, Icarus oracle, CSS/Jekyll, tam Playwright 61/61, hedefli mobil/desktop testleri geçti. PR #112 exact head `0cdb044d86692f78424fc8b962790671fddbb80b`, CI `46846666726` başarılı (deploy atlandı), merge SHA `1e2718b9aba18aa6939c64bf59091d6a67657c92`, main Pages build/deploy `46847699739` başarılı. Canlı `/playground/` 390×844 isMobile+hasTouch smoke’unda başarılı AND drag→XOR tap=1→AND tap=2→NAND tap=1; her iki AND node 20 px katında. Raf etiketi swipe’ı sayfayı 0→111 px kaydırdı ve blok eklemedi; yedi istek GET, hata/failed request yok. Fiziksel cihaz testi yapılmadı. Ayrıntı backloglog içindeki aynı tarihli kayıtta.
@@ -58,7 +60,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ### İzin ve veri koruma
 
-- [ ] Quiz/ön-son test uygulamasının MEB araştırma izni ve etik kurul bakımından hangi yola girdiğini danışman, okul ve ilgili izin merciiyle teyit et. Bu sınıflandırma netleşmeden katılımcı uygulaması yapma.
+- [ ] TTKB'nin zorunlu eğitim öğrencileri/danışman üzerinden 2204-A başvuru yolu ve bu MEB başvurusunda etik kurul belgesi istenmediği resmî kılavuzdan doğrulandı. Danışmanla ayrıca TÜBİTAK 2027 Proje Rehberi'nin insan katılımcılı araştırma hükmünün bu öğrenme ölçümüne uygulanıp uygulanmadığını netleştir; MEB izni ve gerekli onam/izinler tamamlanmadan uygulama yapma.
 - [ ] 2026-12-16 öğretmen görüşmesinde izin/etik yolunu netleştir ve MEB dosyası hazır olur olmaz başvur. 2026-12-22 gönüllü çağrısı ile 24–25 Aralık oturumları yalnız yazılı onay ve gerekli veli/öğrenci onamları zamanında tamamlanırsa yapılabilir; değilse ertele ve 4 Ocak'a yetişen tamamlanmış araştırma sonucu varmış gibi başvurma.
 - [ ] Onaylı örneklem ve araçlara göre MEB izin dosyasını, tarafsız gönüllü davetini, 18 yaş altı için veli onamını ve öğrencinin kendi gönüllü katılımını hazırla.
 - [ ] Veri sorumlusunu, amaç ve hukuki işleme şartını, en az veri alanlarını, saklama/imha süresini ve başvuru/çekilme akışını netleştir; gerekiyorsa KVKK aydınlatmasını ve açık rızayı ayrı hazırla. Quiz'e ad-soyad koyma.
