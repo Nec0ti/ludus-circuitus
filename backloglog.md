@@ -2,6 +2,13 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-15 — 2204-A çalışma takvimi taslağı
+
+- Kullanıcının önerdiği akış, kesinleşmemiş bir proje takvimi olarak `notes.md` içine işlendi: 16 Aralık öğretmen görüşmesi; belgeleri 21 Aralık'a kadar tamamlama; izinler uygunsa 22 Aralık gönüllü bilgilendirmesi; onay ve onamlar çıkmışsa 24–25 Aralık oturumları; 28–31 Aralık analiz/rapor; 3 Ocak iç kontrol; 4 Ocak 17.30 son başvuru.
+- Kritik bağımlılık açıkça işaretlendi. TTKB SSS tek il için MEB izin değerlendirmesinin en fazla 15 gün sürebileceğini söylüyor. Bu nedenle 21 Aralık başvurusu 4 Ocak'a kadar sonuçlanmayabilir. Yazılı izin ve gerekli etik karar/onamlar olmadan gönüllü çağrısı veya öğrenci uygulaması yapılmayacak.
+- `backlog.md` içindeki danışman, ölçüm aracı, izin ve veri koruma işleri açık kaldı; herhangi bir izin başvurusu yapılmış gibi işaretlenmedi.
+- Değişen dosyalar yalnız `notes.md`, `backlog.md` ve `backloglog.md`. `git diff --check` başarılı. Uygulama testi gerekmiyor; ürün kodu ve veri akışı değişmedi.
+
 ## 2026-12-02 — Kullanıcıya görünen Türkçe metin denetimi
 
 - Tanıtım, docs, quiz, hata sayfaları ve Atölye etiket/ARIA/tooltip/toast metinlerinde kazara kalmış İngilizce terimler tarandı. Hata kataloğu açıklamasındaki `compiler` sözcüğü, aynı paragrafta zaten tanımlanan Verilog derleyicisine yönelik anlatımda tek başına İngilizce kalıyordu; cümle `bu işlemlere ait hata kodları` şeklinde açıklandı. `Delete` klavye tuşu adı ve HDL/Verilog terimleri değiştirilmedi.

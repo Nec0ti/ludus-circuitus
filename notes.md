@@ -304,6 +304,24 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 - TTKB'nin güncel SSS'si hâlâ 26.06.2025 yönergesini ve MEB izin sistemini gösteriyor. Ayrı izin sayfası 27.03.2026 güncelleme tarihi taşısa da gövdesinden yeni kural okunamadı; SSS'deki detay kısa bağlantısı erişimde 404 verdi. Bu kaynak sınırlılığı yeni izin kuralı olmadığı anlamına gelmez.
 - Bu tazelik gözlemi ürün kararı değildir. Öğrenci/ekip uygunluğu, örneklem, okul/MEB izni, quiz'in etik sınıflandırması, onam ve katılımcı/veri toplama kararı danışman, okul ve yetkili mercilerle açık kalır. Ayrıntı: [`raports/2204-official-materials-freshness-2026-12-02.md`](raports/2204-official-materials-freshness-2026-12-02.md).
 
+### 2026-12-15 — 2204-A başvuru takvimi taslağı
+
+**Durum:** Kullanıcının önerdiği tarihlere göre çalışma taslağıdır; danışman, okul, MEB veya etik kurul onayı değildir.
+
+| Tarih | Plan | Koşul / not |
+|---|---|---|
+| 16 Aralık Çarşamba | Öğretmenle görüş; danışmanlığı, okul yönetiminin katılımını, araştırma sorusunu ve MEB/etik izin yolunu netleştir. | İzin/etik sınıflandırması ilk görüşmede sorulmalı. |
+| 17–18 Aralık Perşembe–Cuma | Araştırma protokolünü, ölçüm aracını, gönüllü bilgilendirmesini, veli onamını ve veri saklama/imha planını tamamla; MEB dosyası hazır olur olmaz gönder. | İzin başvurusunu mümkün olan en erken tarihte yapmak gerekiyor. |
+| 19–21 Aralık Cumartesi–Pazartesi | Eksik belge ve okul imzaları için yedek süre. | Başvuruyu 21 Aralık'ta yapmak, tek il için belirtilen en fazla 15 günlük MEB değerlendirme süresini 4 Ocak sonrasına taşıyabilir. |
+| 22 Aralık Salı | Gönüllüleri bilgilendir ve katılım/veli formlarını dağıt. | Yalnız okul/MEB izin süreci bu aşamada bunu onayladıysa. İzin çıkmadan katılımcı çalışmasını başlatma. |
+| 24–25 Aralık Perşembe–Cuma | Planlanan kısa eğitim ve ölçüm oturumları. | Yazılı MEB izni, gerekiyorsa etik izin ve gerekli veli/öğrenci onamları tamamlanmış olmalı. Aksi durumda oturum ertelenir. |
+| 28–31 Aralık Pazartesi–Perşembe | Puanlama, analiz, sınırlılıkların yazılması ve raporun son hâli. | Yalnız geçerli izinle toplanmış veriyi kullan; kişiyi belirleyebilecek ham veriyi yayımlama. |
+| 1 Ocak Cuma | Resmî tatil. | Son teslim işi bu güne bırakılmayacak. |
+| 2–3 Ocak Cumartesi–Pazar | TYBS bilgileri, ekler ve rapor için son kontrol. | İç hedef, 3 Ocak akşamı başvuruyu bitirmek. |
+| 4 Ocak Pazartesi | Son başvuru. | TYBS 17.30'da kapanır. |
+
+**Takvim riski:** TTKB'nin güncel SSS'si tek ili kapsayan MEB araştırma izin başvurularının en fazla 15 gün içinde değerlendirildiğini söylüyor. Bu süre garanti hızlı sonuç anlamına gelmez. Evrakların ancak 21 Aralık'ta gönderilmesi hâlinde izin ve dolayısıyla 24–25 Aralık oturumları garanti edilemez; 15 günlük üst süre 4 Ocak sonrasına sarkar. Öğrenci verisi toplamadan önce okul/MEB izni ve gerekli etik karar netleştirilecek. Başvuru tarih aralığı ve son gün saati [2204-A çağrı sayfasında](https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi), MEB değerlendirme süresi [TTKB SSS'sinde](https://ttkb.meb.gov.tr/www/sss.php?DIL=tr) kayıtlıdır.
+
 ### 2026-11-24 — Yakın Verilog araçlarında canlı görev gözlemi
 
 - HDLBoard'un canlı tarayıcı arayüzünde Verilog yarım-toplayıcı, sanal kartın SW girişleri ve LED çıkışlarıyla çalıştırıldı; dört ikili vektörün XOR/AND sonuçları doğru izlendi. Bu arayüz kod + kart simülatörüdür; kapı şeması düzenleyicisi değildir.
