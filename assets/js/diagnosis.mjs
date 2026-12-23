@@ -1,6 +1,7 @@
 import { evaluate } from "./engine.mjs";
 
 const clone = (value) => structuredClone(value);
+const inputKey = (input) => JSON.stringify(Object.keys(input).sort().map(key => [key, input[key]]));
 const node = (id, type, name = "", x = 0, y = 0, width) => ({ id, type, name, x, y, ...(width ? { width } : {}) });
 const wire = (from, to, port) => ({ from: { node: from, port: "out" }, to: { node: to, port } });
 
@@ -21,25 +22,23 @@ function rippleAdder(bits) {
     if(i<bits-1) wires.push(wire(`g${i}`,`c${i}`,"a"),wire(`h${i}`,`c${i}`,"b"));
     nodes.push(node(`os${i}`,"output",`sum${i}`)); wires.push(wire(`s${i}`,`os${i}`,"in"));
   }
-  const last = bits-1; nodes.push(node("gFinal","and"),node("hFinal","and"),node("cout","or"),node("oc","output","carry"));
-  wires.push(wire(`a${last}`,"gFinal","a"),wire(`b${last}`,"gFinal","b"),wire(`p${last}`,"hFinal","a"),wire(last?`c${last-1}`:"cin","hFinal","b"),wire("gFinal","cout","a"),wire("hFinal","cout","b"),wire("cout","oc","in"));
+  const last = bits-1; nodes.push(node("cout","or"),node("oc","output","carry"));
+  wires.push(wire(`g${last}`,"cout","a"),wire(`h${last}`,"cout","b"),wire("cout","oc","in"));
   return {version:1,name:`ripple_${bits}`,nodes,wires};
 }
 
 function comparator(bits=2) {
   const bp = {version:1,name:"comparator",nodes:[],wires:[]};
   for(let i=0;i<bits;i++) bp.nodes.push(node(`a${i}`,"input",`a${i}`),node(`b${i}`,"input",`b${i}`));
-  bp.nodes.push(node("eq","and"),node("eqout","output","equal"));
+  bp.nodes.push(node("eqout","output","equal"));
   let previousEq;
   for(let i=0;i<bits;i++) {
     bp.nodes.push(node(`x${i}`,"xor"),node(`same${i}`,"not"));
     bp.wires.push(wire(`a${i}`,`x${i}`,"a"),wire(`b${i}`,`x${i}`,"b"),wire(`x${i}`,`same${i}`,"in"));
-    if(i===0) bp.wires.push(wire(`same${i}`,"eq","a")); else { bp.nodes.push(node(`eq${i}`,"and")); bp.wires.push(wire(previousEq,`eq${i}`,"a"),wire(`same${i}`,`eq${i}`,"b")); previousEq=`eq${i}`; }
-    if(i===0) previousEq=`same${i}`;
+    if(i===0) previousEq=`same${i}`; else { bp.nodes.push(node(`eq${i}`,"and")); bp.wires.push(wire(previousEq,`eq${i}`,"a"),wire(`same${i}`,`eq${i}`,"b")); previousEq=`eq${i}`; }
     // greater-than term is a_i AND NOT b_i, gated by equality of all more-significant bits in the complete comparator below.
   }
-  if(bits===1) bp.wires.push(wire("same0","eq","b")); else bp.wires.push(wire(previousEq,"eq","b"));
-  bp.wires.push(wire("eq","eqout","in"));
+  bp.wires.push(wire(previousEq,"eqout","in"));
   // Equality comparator example deliberately isolates the diagnostic from unsupported arithmetic.
   return bp;
 }
@@ -75,16 +74,17 @@ function checkLimits(bp) {
 export function diagnose(bp, faultCases=createFaultCases(bp), observations=[]) {
   checkLimits(bp);
   const inputs=enumerateInputs(bp), cases=faultCases.map(c=>({...c,bp:applyFault(bp,c)}));
-  const table=new Map(cases.map(c=>[c.id,new Map(inputs.map(i=>[JSON.stringify(i),signature(c.bp,i)]))]));
-  let remaining=cases.filter(c=>observations.every(o=>table.get(c.id).get(JSON.stringify(o.inputs))===JSON.stringify(o.expected)));
+  const table=new Map(cases.map(c=>[c.id,new Map(inputs.map(i=>[inputKey(i),signature(c.bp,i)]))]));
+  let remaining=cases.filter(c=>observations.every(o=>table.get(c.id).get(inputKey(o.inputs))===JSON.stringify(o.observed)));
   const groups=[]; const grouped=new Map();
   for(const c of remaining) { const sig=inputs.map(i=>signature(c.bp,i)).join("|"); if(!grouped.has(sig))grouped.set(sig,[]); grouped.get(sig).push(c); }
   for(const members of grouped.values()) groups.push({caseIds:members.map(c=>c.id),candidates:members.filter(c=>c.nodeId).map(({nodeId,originalType,replacementType})=>({nodeId,originalType,replacementType})),indistinguishable:members.length>1,includesHealthy:members.some(c=>!c.nodeId)});
-  let nextInput=null,best=Infinity;
+  const uniqueRemaining=[...new Map(remaining.map(c=>[inputs.map(i=>table.get(c.id).get(JSON.stringify(i))).join("|"),c])).values()];
+  let nextInput=null,best=-1;
   const remainingClasses=new Set(remaining.map(c=>inputs.map(i=>table.get(c.id).get(JSON.stringify(i))).join("|")));
-  if(remainingClasses.size>1) for(const candidate of inputs) { if(observations.some(o=>JSON.stringify(o.inputs)===JSON.stringify(candidate))) continue; const partitions=new Map(); for(const c of remaining){const s=table.get(c.id).get(JSON.stringify(candidate));partitions.set(s,(partitions.get(s)||0)+1);} const worst=Math.max(0,...partitions.values()); if(worst<best){best=worst;nextInput=candidate;} }
-  const resultObs=observations.map(o=>({inputs:o.inputs,expected:o.expected,observed:evaluate(bp,o.inputs).outputs,eliminatedCaseIds:cases.filter(c=>table.get(c.id).get(JSON.stringify(o.inputs))!==JSON.stringify(o.expected)).map(c=>c.id)}));
-  return {groups,observations:resultObs,remainingCaseIds:remaining.map(c=>c.id),solved:groups.length===1&&groups[0].caseIds.length===1,nextInput,strategy:"greedy-minimax"};
+  if(remainingClasses.size>1) for(const candidate of inputs) { if(observations.some(o=>inputKey(o.inputs)===inputKey(candidate))) continue; const vals=uniqueRemaining.map(c=>table.get(c.id).get(inputKey(candidate))); let pairs=0; for(let a=0;a<vals.length;a++)for(let b=a+1;b<vals.length;b++)if(vals[a]!==vals[b])pairs++; if(pairs>best){best=pairs;nextInput=candidate;} }
+  const resultObs=observations.map(o=>({inputs:o.inputs,expected:o.expected,observed:o.observed??evaluate(bp,o.inputs).outputs,eliminatedCaseIds:cases.filter(c=>table.get(c.id).get(inputKey(o.inputs))!==JSON.stringify(o.observed)).map(c=>c.id)}));
+  return {groups,observations:resultObs,remainingCaseIds:remaining.map(c=>c.id),solved:remainingClasses.size===1,nextInput,strategy:"greedy-pair-separation"};
 }
 
 export function measureDiagnosis(bp) {
@@ -92,5 +92,37 @@ export function measureDiagnosis(bp) {
   const cases=createFaultCases(bp), inputs=enumerateInputs(bp), hypotheses=cases.map(c=>({c,bp:applyFault(bp,c)}));
   const groups=new Map(); for(const h of hypotheses){const s=inputs.map(i=>signature(h.bp,i)).join("|");if(!groups.has(s))groups.set(s,[]);groups.get(s).push(h.c.id);}
   const indistinguishableGroups=[...groups.values()].filter(g=>g.length>1);
-  return {exampleId:DIAGNOSIS_EXAMPLES.find(e=>e.blueprint.name===bp.name)?.id??bp.name,inputCount:inputs.length,faultCount:cases.length-1,hypothesisCount:cases.length,indistinguishableGroups,distinguishableFaultCount:cases.length-indistinguishableGroups.reduce((n,g)=>n+g.length-1,0),worstCaseAdaptiveQueries:null,fixedAllInputQueries:inputs.length,groups:[...groups.values()]};
+  const representatives=[...groups.values()].map(ids=>hypotheses.find(h=>h.c.id===ids[0]));
+  const matrix=representatives.map(h=>inputs.map(i=>signature(h.bp,i)));
+  const classCount=representatives.length;
+  function fixedSetSize(limit=inputs.length) {
+    if(classCount<=1)return 0;
+    const pairCount=classCount*(classCount-1)/2, masks=inputs.map((_,j)=>{let mask=0n,k=0;for(let a=0;a<classCount;a++)for(let b=a+1;b<classCount;b++,k++)if(matrix[a][j]!==matrix[b][j])mask|=1n<<BigInt(k);return mask;});
+    const full=(1n<<BigInt(pairCount))-1n;
+    for(let size=1;size<=limit;size++) { let found=false; function visit(start,left,covered){if(found)return;if(left===0){found=covered===full;return;}for(let j=start;j<=masks.length-left;j++)visit(j+1,left-1,covered|masks[j]);}visit(0,size,0n);if(found)return size; }
+    return limit;
+  }
+  let unresolved=new Set();for(let a=0;a<classCount;a++)for(let b=a+1;b<classCount;b++)unresolved.add(`${a},${b}`);
+  const used=new Set(),fixedOrder=[];
+  while(unresolved.size) {let bestInput=-1,bestPairs=0;for(let j=0;j<inputs.length;j++)if(!used.has(j)){let pairs=0;for(const key of unresolved){const [a,b]=key.split(",").map(Number);if(matrix[a][j]!==matrix[b][j])pairs++;}if(pairs>bestPairs){bestPairs=pairs;bestInput=j;}}if(bestInput<0)break;used.add(bestInput);fixedOrder.push(inputs[bestInput]);for(const key of [...unresolved]){const [a,b]=key.split(",").map(Number);if(matrix[a][bestInput]!==matrix[b][bestInput])unresolved.delete(key);}}
+  const fixedGreedyQueries=fixedOrder.length;
+  const fixedDepths=representatives.map((h,index)=>{
+    for(let depth=1;depth<=fixedOrder.length;depth++){
+      const key=idx=>fixedOrder.slice(0,depth).map(input=>matrix[idx][inputs.findIndex(i=>inputKey(i)===inputKey(input))]).join("|");
+      if(representatives.every((_,other)=>other===index||key(other)!==key(index))) return depth;
+    }
+    return null;
+  }).filter(d=>d!==null);
+  const fixedMean=fixedDepths.length?fixedDepths.reduce((a,b)=>a+b,0)/fixedDepths.length:0;
+  const fixedWorst=fixedDepths.length?Math.max(...fixedDepths):0;
+  function treeStats(ids,available) {
+    if(ids.length<=1)return {worst:0,total:0,count:ids.length};
+    let bestJ=-1,bestPairs=-1,bestBuckets=null;
+    for(let j=0;j<inputs.length;j++)if(available.has(j)) {const buckets=new Map();for(const i of ids){const v=matrix[i][j];if(!buckets.has(v))buckets.set(v,[]);buckets.get(v).push(i);}let pairs=0;for(const a of ids)for(const b of ids)if(a<b&&matrix[a][j]!==matrix[b][j])pairs++;if(pairs>bestPairs){bestJ=j;bestPairs=pairs;bestBuckets=buckets;}}
+    if(bestJ<0||bestPairs<=0)return {worst:0,total:0,count:ids.length};
+    const next=new Set(available);next.delete(bestJ);const children=[...bestBuckets.values()].map(bucket=>treeStats(bucket,next));
+    return {worst:1+Math.max(...children.map(c=>c.worst)),total:ids.length+children.reduce((n,c)=>n+c.total,0),count:ids.length};
+  }
+  const adaptive=treeStats(Array.from({length:classCount},(_,i)=>i),new Set(inputs.map((_,i)=>i))), fixedOptimalQueries=inputs.length<=16?fixedSetSize():null;
+  return {exampleId:DIAGNOSIS_EXAMPLES.find(e=>e.blueprint.name===bp.name)?.id??bp.name,inputCount:inputs.length,faultCount:cases.length-1,hypothesisCount:cases.length,indistinguishableGroups,distinguishableFaultCount:classCount,worstCaseAdaptiveQueries:adaptive.worst,meanAdaptiveQueries:classCount?adaptive.total/classCount:0,fixedOptimalQueries,fixedGreedyQueries,worstCaseFixedGreedyQueries:fixedWorst,meanFixedGreedyQueries:fixedMean,fixedClassDepths:fixedDepths,fixedGreedyOrder:fixedOrder,fixedAllInputQueries:inputs.length,greedyRule:"maximum unresolved hypothesis pairs separated; ties use first enumerated input; adaptive recomputes after each observation",groups:[...groups.values()]};
 }
