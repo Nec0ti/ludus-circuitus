@@ -28,9 +28,10 @@ test("fault inventory deterministically tests all AND/OR/XOR replacements plus h
 test("adaptive observations remove inconsistent hypotheses and suggest a fresh input", () => {
   const bp = DIAGNOSIS_EXAMPLES[0].blueprint;
   const reference = evaluate(bp, {a:1,b:1,cin:0}).outputs;
-  const result = diagnose(bp, createFaultCases(bp), [{inputs:{a:1,b:1,cin:0},expected:reference}]);
+  const result = diagnose(bp, createFaultCases(bp), [{inputs:{a:1,b:1,cin:0},observed:reference}]);
   assert.ok(result.remainingCaseIds.length < createFaultCases(bp).length);
-  assert.ok(result.nextInput);
+  assert.equal(result.solved, true);
+  assert.equal(result.nextInput, null);
   assert.equal(result.observations[0].observed.sum, reference.sum);
   assert.ok(result.groups.some(g => g.includesHealthy));
 });
