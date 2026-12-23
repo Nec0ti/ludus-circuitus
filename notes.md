@@ -397,11 +397,11 @@ Kaynak: [`research/tubitak/2027-2204-a.md`](research/tubitak/2027-2204-a.md), ö
 - `VL9999` beklenmeyen çalışma zamanı hataları için güvenli genel mesajdır. Bozuk `.bp` JSON'u ham tarayıcı istisnasını konsola yazmaz.
 - Değişiklik uygulandı; doğrulama/PR/deploy durumu [`backlog.md`](backlog.md) ve [`backloglog.md`](backloglog.md) içindeki aynı tarihli kayıtta tutulur.
 
-### 2026-12-23 — Full-adder hata teşhisi demo önerisi
+### 2026-12-23 — Adaptif tek kapı teşhisi odağı
 
-**Durum:** Öneri/pilot; ürün veya araştırma sorusu kararı değil.
+**Durum:** Kullanıcı adaptif teşhisi proje odağı olarak onayladı. Teknik rapor taslağı teslim edildi; ekip incelemesi, danışman kapsam onayı ve resmî başvuru adımları açık.
 
-Beş kapılı full-adder'da her kapıyı diğer iki AND/OR/XOR türüyle değiştirip 8 giriş vektörünü tarayan tekrar üretilebilir örnek [`research/examples/adder-pilot.mjs`](research/examples/adder-pilot.mjs) içinde. 10 tek-kapı kusurundan carry OR→XOR tüm vektörlerde sağlıklı devreyle aynı davranıyor. Kalan 9 kusur, sağlıklı devre dahil 10 tanı sınıfı oluşturuyor. En küçük sabit teşhis kümesi 4 vektör; adaptif minimax en kötü durumda 3 vektör. Bu, sınırlı demo için adaydır; ürün kapsamı, öğrenme etkisi veya yarışma araştırma sorusu onayı değildir.
+Beş kapılı full-adder'da her kapıyı diğer iki AND/OR/XOR türüyle değiştirip 8 giriş vektörünü tarayan tekrar üretilebilir örnek [`research/examples/adder-pilot.mjs`](research/examples/adder-pilot.mjs) içinde. 10 tek-kapı kusurundan carry OR→XOR tüm vektörlerde sağlıklı devreyle aynı davranıyor. Kalan 9 kusur, sağlıklı devre dahil 10 tanı sınıfı oluşturuyor. En küçük sabit teşhis kümesi 4 vektör; adaptif minimax en kötü durumda 3 vektör. Bu pilot, kullanıcının onayladığı adaptif tek kapı teşhisi odağının başlangıç örneğidir. Ölçümler öğrenci öğrenme etkisi kanıtı değildir; resmî başvuru ve ekip incelemesi tamamlanmamıştır.
 
 ### 2026-12-23 — Tek kapı arızası tanı motoru ölçümü
 
@@ -411,4 +411,4 @@ Beş kapılı full-adder'da her kapıyı diğer iki AND/OR/XOR türüyle değiş
 - `createDiagnosisSession` her oturumda hipotez/girdi davranış tablosunu bir defa kurar. Tanı anahtarları giriş ve çıkış nesnelerinin anahtar sırasından bağımsızdır. Bağlantısız blok ve desteklenmeyen modül türü reddedilir; boş kalan hipotez kümesi çözülmüş gösterilmez.
 - Sınırlar: yalnızca en çok 7 tek bit giriş, 20 AND/OR/XOR adayı, 40 tek bitli desteklenen blok; tek kapı AND/OR/XOR kusurları; tüm ikili girdilerin yazılım simülasyonu. Bu; çoklu arıza, sıralı/modül devreler, gerçek fiziksel arıza teşhisi veya öğrenci öğrenme kazanımı için kanıt değildir.
 - Testler dört örneğin tüm 70 hipotezini replay eder, her bitişte beklenen tam eşdeğerlik sınıfını kontrol eder; dört ölçüm sınırını ve benchmark ortalama/en kötü değerlerini doğrular. Comparator eşitliği ayrıca bağımsız tamsayı karşılaştırmasıyla tüm 16 girişte sınanır. Icarus oracle tüm hipotezlerde 4.840 devre/girdi sonucu karşılaştırır.
-- Rapor bağlamı: [`raports/tybs/rapor-taslagi.pdf`](raports/tybs/rapor-taslagi.pdf). Bu çalışma bir teknik pilot/rapor girdisidir; ürün kapsamı veya yarışma araştırma sorusu kararı değildir.
+- Rapor bağlamı: [`raports/tybs/rapor-taslagi.pdf`](raports/tybs/rapor-taslagi.pdf). Adaptif tek kapı teşhisi proje odağı olarak onaylandı; teknik rapor taslağı teslim edildi. Ekip incelemesi ve resmî başvuru/izin akışı açıktır.
