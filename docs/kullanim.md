@@ -48,7 +48,7 @@ reading_time: 9
     </ol>
     <p>Modül adları benzersiz olmalı ve çağrılar döngü oluşturmamalıdır. Sekmeye çift tıklayarak dosyayı yeniden adlandır; sekmedeki <code>×</code> ile kapat. Kullanılan bir modülü kapatınca onay istenir ve ona bağlı örnek bloklar ile kabloları da kaldırılır. Modülün giriş/çıkış bit genişlikleri, içindeki Giriş/Çıkış bloklarından gelir; ana devrede ilgili port genişliğini eşleştir. Projede en fazla 8 açık blueprint, modül başına 8 giriş ve 8 çıkış, birleşmiş devrede ise en fazla 500 blok desteklenir. Tuvalde modül tek blok görünür; Verilog çıktısında iç mantık üst modüle açılır. Sıralı alt modüller aynı tikte güncellenir.</p>
     <h3>Yerel kayıt ve gizlilik</h3>
-    <p><em>Kaydet</em> açık blueprint dosyalarını bu tarayıcıda birlikte saklar. <em>Dışa aktar</em> yalnız etkin `.bp` dosyasını indirir; projeyi başka cihaza taşırken bağlı modül belgelerini de dışa aktarıp yeniden aç. Blueprint ve quiz verisi sunucuya gönderilmez; katılımcı verisi toplanmaz.</p>
+    <p><em>Kaydet</em> açık blueprint dosyalarını bu tarayıcıda birlikte saklar. <em>Dışa aktar</em> yalnız etkin `.bp` dosyasını indirir; projeyi başka cihaza taşırken bağlı modül belgelerini de dışa aktarıp yeniden aç. Blueprint verisi sunucuya gönderilmez; katılımcı verisi toplanmaz.</p>
 
     <div class="docs-next"><a href="{{ '/docs/bloklar/' | relative_url }}">Sonraki: Blok kataloğu</a></div>
   </article>
