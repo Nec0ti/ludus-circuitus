@@ -349,7 +349,7 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 - 2027 Proje Rehberi §3.2, yeni yazılım/ürün geliştirmede mühendislik tasarım sürecine izin verir ve prototip test/iyileştirme adımlarını tarif eder. Katılımcı eğitimi bütün projeler için evrensel bir başvuru koşulu olarak sayılmıyor.
 - §3.6.12 yazılım projesinde yöntem, ilgili çalışmalar, uygun veri/analiz, bulgu, özgün değer ve tamamlanmış rapor bekliyor. Çağrı da fikir aşamasındaki veya devam eden projeyle başvuru kabul etmiyor.
 - Eğitim oturumu yapılmazsa önerilen soru, aynı blueprint'ten üretilen Verilog ile tarayıcı simülatörünün seçilmiş kapı, genişlik, clock/reset ve modül testlerinde tutarlılığıdır. Öğrenme artışı, kullanılabilirlik veya öğrenci başarısı iddiası bu verilerden çıkarılamaz.
-- Depodaki oracle altyapısı teknik değerlendirme için başlangıç kanıtı sunuyor: seçilmiş 1/2/7/31/32 bit genişliklerde 1.920 vektör-çıktı karşılaştırması, 12 sabit tohumlu 40 kapılı devrede 252 skaler karşılaştırma ve sıralı/hiyerarşik test izleri. Bunlar bu görüşmede yeniden çalıştırılmadı; rapor öncesinde sonuçlar tekrar doğrulanmalı.
+- İlk değerlendirme anında oracle'lar yeniden çalıştırılmamıştı. Daha sonra 23 Aralık'ta kapsam 1–32 bit aralığındaki tüm genişliklere genişletildi ve 12.288 kapı/vektör sonucu Icarus ile eşleşti. Güncel sonuçlar [`research/tubitak/technical-validation-plan-2026-12-23.md`](research/tubitak/technical-validation-plan-2026-12-23.md) içinde.
 - MEB ve etik izin gerekliliği, öğrenci katılımcı çalışması çıkarılırsa gerçek yeni kapsam üzerinden danışmanla yeniden kontrol edilmeli. Danışman onayı ve araştırma sorusu kesinleşmedi.
 - Bir önceki sohbet taslağındaki “pilot değerlendirilecektir” ifadeleri gelecekte yapılacak katılımcı çalışmasını anlatıyordu. Bu çalışma yapılmazsa o özet son başvuru metni olarak kullanılmamalı; gerçek teknik yöntem ve elde edilmiş bulgularla yeniden yazılmalı.
 
@@ -363,6 +363,16 @@ Kaynak: [`research/tubitak/2027-2204-a.md`](research/tubitak/2027-2204-a.md), ö
 - Katılımcısız teknik doğrulama kapsamına geçilirse MEB izin gerekliliği o son kapsama göre danışmanla tekrar teyit edilmeli.
 - TYBS başvurusu, ARBİS güncelliği, rapor PDF'si, portal özeti, yapay zekâ kullanım beyanı ve son başvuru onayı bu bildirim kapsamında henüz doğrulanmış değil.
 - Güncel resmî kaynaklar: [2204-A çağrı sayfası](https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi), [2027 Proje Rehberi](https://tubitak.gov.tr/sites/default/files/2026-10/2204A_proje_rehberi_2027.pdf), [TTKB MEB araştırma izni kılavuzu](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf).
+
+### 2026-12-23 — Katılımcısız teknik rapor yönü
+
+**Kullanıcı yönlendirmesi:** Öğrencilere eğitim verip quiz/ön-son ölçümü yapma planı zaman kısıtı nedeniyle bırakıldı. Kullanıcı mevcut projeyi küçük ve anlamlı bir teknik güncellemeyle iyileştirip güçlü raporla başvurma seçeneğini önerdi. Bu notta katılımcısız teknik doğrulama çalışma yönü olarak ele alınıyor; son araştırma sorusu ve başvuru kapsamı danışman onayından geçmedi.
+
+- Önerilen araştırma sorusu, aynı `.bp` tasarımından çalışan tarayıcı benzetimi ile üretilen Verilog'un 1–32 bit aralığındaki seçilmiş kombinasyonel, sıralı ve hiyerarşik testlerde aynı sonuçları verip vermediğidir.
+- Kapı oracle'ı beş seçili genişlikten 1–32 aralığındaki tüm genişliklere genişletildi. 48 vektör × 8 kapı türü × 32 genişlikte Icarus ile JavaScript evaluator karşılaştırması 12.288/12.288 geçti. Yazmaç kontrolü her genişlikte altı durum noktasını sınadı; 12 sabit tohumlu 40 kapılı devrede 252 skaler çıktı karşılaştırması ve modül/clock testleri de geçti.
+- `npm test` 32/32; Icarus oracle kümesi; CSS derlemesi ve Jekyll sitesi geçti. Tam Playwright E2E bu makinede `libglib-2.0.so.0` eksikliğinden başlatılamadı. Nix Chromium ile deneme indirme aşamasında ilerlemedi ve durduruldu; E2E sonucu geçer sayılmadı.
+- Bu doğrulama formal eşdeğerlik, tüm olası devre/giriş durumlarının kapsamı, fiziksel FPGA/sentez/timing veya öğrenme etkisi kanıtlamaz. Araç doğruluğuyla öğrenci başarısı iddiası kurulamaz.
+- Yöntem ve rapor iskeleti [`research/tubitak/technical-validation-plan-2026-12-23.md`](research/tubitak/technical-validation-plan-2026-12-23.md) içinde. Sonuçlar rapora alınırken yeniden çalıştırılmalı ve ekip tarafından açıklanabilmelidir.
 
 ### 2026-11-24 — Yakın Verilog araçlarında canlı görev gözlemi
 
