@@ -1,6 +1,6 @@
 # Adaptif tek kapı teşhisi: tekrar üretim ve sonuçlar
 
-**Tarih:** 2026-12-23  
+**Tarih:** 2026-12-23
 **Durum:** Kullanıcı adaptif teşhisi proje odağı olarak onayladı. Teknik rapor taslağı teslim edildi; ekip incelemesi ve resmî başvuru adımları açıktır.
 
 ## Kapsam
