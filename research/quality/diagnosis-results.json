@@ -1,0 +1,296 @@
+{
+  "method": "exhaustive binary truth table; all single AND/OR/XOR substitutions and healthy hypothesis",
+  "measurements": [
+    {
+      "exampleId": "full-adder",
+      "inputCount": 8,
+      "faultCount": 10,
+      "hypothesisCount": 11,
+      "indistinguishableGroups": [
+        [
+          "healthy",
+          "carry:or->xor"
+        ]
+      ],
+      "distinguishableFaultCount": 10,
+      "worstCaseAdaptiveQueries": null,
+      "fixedAllInputQueries": 8,
+      "groups": [
+        [
+          "healthy",
+          "carry:or->xor"
+        ],
+        [
+          "p:xor->and"
+        ],
+        [
+          "p:xor->or"
+        ],
+        [
+          "sum:xor->and"
+        ],
+        [
+          "sum:xor->or"
+        ],
+        [
+          "g:and->or"
+        ],
+        [
+          "g:and->xor"
+        ],
+        [
+          "h:and->or"
+        ],
+        [
+          "h:and->xor"
+        ],
+        [
+          "carry:or->and"
+        ]
+      ]
+    },
+    {
+      "exampleId": "ripple-2",
+      "inputCount": 32,
+      "faultCount": 24,
+      "hypothesisCount": 25,
+      "indistinguishableGroups": [
+        [
+          "healthy",
+          "c0:or->xor",
+          "g1:and->or",
+          "g1:and->xor",
+          "h1:and->or",
+          "h1:and->xor",
+          "cout:or->xor"
+        ]
+      ],
+      "distinguishableFaultCount": 19,
+      "worstCaseAdaptiveQueries": null,
+      "fixedAllInputQueries": 32,
+      "groups": [
+        [
+          "healthy",
+          "c0:or->xor",
+          "g1:and->or",
+          "g1:and->xor",
+          "h1:and->or",
+          "h1:and->xor",
+          "cout:or->xor"
+        ],
+        [
+          "p0:xor->and"
+        ],
+        [
+          "p0:xor->or"
+        ],
+        [
+          "s0:xor->and"
+        ],
+        [
+          "s0:xor->or"
+        ],
+        [
+          "g0:and->or"
+        ],
+        [
+          "g0:and->xor"
+        ],
+        [
+          "h0:and->or"
+        ],
+        [
+          "h0:and->xor"
+        ],
+        [
+          "c0:or->and"
+        ],
+        [
+          "p1:xor->and"
+        ],
+        [
+          "p1:xor->or"
+        ],
+        [
+          "s1:xor->and"
+        ],
+        [
+          "s1:xor->or"
+        ],
+        [
+          "gFinal:and->or"
+        ],
+        [
+          "gFinal:and->xor"
+        ],
+        [
+          "hFinal:and->or"
+        ],
+        [
+          "hFinal:and->xor"
+        ],
+        [
+          "cout:or->and"
+        ]
+      ]
+    },
+    {
+      "exampleId": "ripple-3",
+      "inputCount": 128,
+      "faultCount": 34,
+      "hypothesisCount": 35,
+      "indistinguishableGroups": [
+        [
+          "healthy",
+          "c0:or->xor",
+          "c1:or->xor",
+          "g2:and->or",
+          "g2:and->xor",
+          "h2:and->or",
+          "h2:and->xor",
+          "cout:or->xor"
+        ]
+      ],
+      "distinguishableFaultCount": 28,
+      "worstCaseAdaptiveQueries": null,
+      "fixedAllInputQueries": 128,
+      "groups": [
+        [
+          "healthy",
+          "c0:or->xor",
+          "c1:or->xor",
+          "g2:and->or",
+          "g2:and->xor",
+          "h2:and->or",
+          "h2:and->xor",
+          "cout:or->xor"
+        ],
+        [
+          "p0:xor->and"
+        ],
+        [
+          "p0:xor->or"
+        ],
+        [
+          "s0:xor->and"
+        ],
+        [
+          "s0:xor->or"
+        ],
+        [
+          "g0:and->or"
+        ],
+        [
+          "g0:and->xor"
+        ],
+        [
+          "h0:and->or"
+        ],
+        [
+          "h0:and->xor"
+        ],
+        [
+          "c0:or->and"
+        ],
+        [
+          "p1:xor->and"
+        ],
+        [
+          "p1:xor->or"
+        ],
+        [
+          "s1:xor->and"
+        ],
+        [
+          "s1:xor->or"
+        ],
+        [
+          "g1:and->or"
+        ],
+        [
+          "g1:and->xor"
+        ],
+        [
+          "h1:and->or"
+        ],
+        [
+          "h1:and->xor"
+        ],
+        [
+          "c1:or->and"
+        ],
+        [
+          "p2:xor->and"
+        ],
+        [
+          "p2:xor->or"
+        ],
+        [
+          "s2:xor->and"
+        ],
+        [
+          "s2:xor->or"
+        ],
+        [
+          "gFinal:and->or"
+        ],
+        [
+          "gFinal:and->xor"
+        ],
+        [
+          "hFinal:and->or"
+        ],
+        [
+          "hFinal:and->xor"
+        ],
+        [
+          "cout:or->and"
+        ]
+      ]
+    },
+    {
+      "exampleId": "comparator-2",
+      "inputCount": 16,
+      "faultCount": 8,
+      "hypothesisCount": 9,
+      "indistinguishableGroups": [
+        [
+          "eq:and->or",
+          "eq1:and->or"
+        ],
+        [
+          "eq:and->xor",
+          "eq1:and->xor"
+        ]
+      ],
+      "distinguishableFaultCount": 7,
+      "worstCaseAdaptiveQueries": null,
+      "fixedAllInputQueries": 16,
+      "groups": [
+        [
+          "healthy"
+        ],
+        [
+          "eq:and->or",
+          "eq1:and->or"
+        ],
+        [
+          "eq:and->xor",
+          "eq1:and->xor"
+        ],
+        [
+          "x0:xor->and"
+        ],
+        [
+          "x0:xor->or"
+        ],
+        [
+          "x1:xor->and"
+        ],
+        [
+          "x1:xor->or"
+        ]
+      ]
+    }
+  ]
+}
