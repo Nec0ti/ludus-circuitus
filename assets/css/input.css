@@ -74,7 +74,7 @@
 @source "../../playground";
 
 /* Fault diagnosis workshop */
-.fault-dialog { width:min(1120px,calc(100vw - 28px)); max-height:calc(100dvh - 28px); padding:0; border:1px solid #53655a; border-radius:18px; background:#182522; color:#edf0e9; box-shadow:0 28px 90px #050b09cc; overflow:auto; }
+.fault-dialog { width:min(1120px,calc(100vw - 28px)); max-height:calc(100dvh - 28px); margin:auto; padding:0; border:1px solid #53655a; border-radius:18px; background:#182522; color:#edf0e9; box-shadow:0 28px 90px #050b09cc; overflow:auto; }
 .fault-dialog::backdrop { background:#07100edb; backdrop-filter:blur(5px); }
 .fault-shell { padding:clamp(18px,3vw,34px); }
 .fault-head { display:flex; justify-content:space-between; gap:20px; border-bottom:1px solid #34443d; padding-bottom:22px; }
@@ -97,8 +97,8 @@
 .fault-observation strong { grid-column:1/-1; color:#d5a969; }
 .fault-observation code { color:#fff; }
 .fault-candidates { margin-top:14px; color:#b7c2b9; }
-.fault-candidate { display:flex; justify-content:space-between; gap:10px; padding:10px 12px; border-bottom:1px solid #34443d; font-size:.9rem; }
-.fault-candidate small { color:#b7c2b9; }
+.fault-candidate { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 12px; border-bottom:1px solid #34443d; font-size:.9rem; }
+.fault-candidate small { display:block; margin-top:3px; color:#b7c2b9; }
 .fault-result { margin-top:16px; padding:15px; border:1px solid #d5a969; border-radius:12px; background:#302b20; }
 .fault-result h4 { margin:0 0 8px; }
 .fault-result p { margin:.35rem 0; color:#e1dfd3; }
@@ -901,13 +901,15 @@ button.cad-variable:hover { border-color: #738295; }
 }
 @media (max-width: 620px) {
   .cad-app { min-width: 320px; }
-  .cad-topbar { gap: 5px; padding: 6px; }
-  .cad-title { min-width: 113px; }
+  .cad-topbar { gap: 3px; padding: 3px; }
+  .cad-title { min-width: 92px; }
   .cad-title strong { font-size: 9px; }
   .cad-divider, .cad-save-state { display: none; }
   .cad-filename { font-size: 8px; }
-  .cad-history-action { min-width: 28px; padding-inline: 5px; }
+  .cad-history-action { min-width: 24px; padding-inline: 3px; }
   .cad-history-label { display: none; }
+  #open-diagnosis { min-width: 25px; padding-inline: 4px; font-size: 0; }
+  #open-diagnosis::after { content: "?"; font-size: 12px; }
   .cad-exit { margin-left: auto; }
   .cad-simulation-bar { min-height: 82px; flex-wrap: wrap; gap: 5px 9px; padding: 6px; }
   .cad-action { min-height: 28px; padding-inline: 6px; font-size: 9px; }
