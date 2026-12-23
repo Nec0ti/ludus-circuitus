@@ -342,6 +342,19 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 - MEB rehberi veri toplama aracında katılımcı ad-soyad gibi kimlik bilgilerinin istenmemesini söyler. Yaş/sınıf alanlarının gerekliliği, veriden onam formlarının ayrılması ve veri sorumlusu/KVKK metni hâlâ danışmanla netleştirilecek.
 - PDF'ler `pdfinfo` ile sayfa sayısı bakımından; DOCX `unzip -t` ile bütünlük bakımından kontrol edildi. İçerikler değiştirilmedi, doldurulmadı veya sisteme yüklenmedi.
 
+### 2026-12-23 — Katılımcı eğitimi olmadan başvuru seçeneği
+
+**Durum:** Danışmanla değerlendirilmesi gereken kapsam alternatifi. Öğrenci eğitimi veya öğrenme ölçümü yapılacağı kararı değildir.
+
+- 2027 Proje Rehberi §3.2, yeni yazılım/ürün geliştirmede mühendislik tasarım sürecine izin verir ve prototip test/iyileştirme adımlarını tarif eder. Katılımcı eğitimi bütün projeler için evrensel bir başvuru koşulu olarak sayılmıyor.
+- §3.6.12 yazılım projesinde yöntem, ilgili çalışmalar, uygun veri/analiz, bulgu, özgün değer ve tamamlanmış rapor bekliyor. Çağrı da fikir aşamasındaki veya devam eden projeyle başvuru kabul etmiyor.
+- Eğitim oturumu yapılmazsa önerilen soru, aynı blueprint'ten üretilen Verilog ile tarayıcı simülatörünün seçilmiş kapı, genişlik, clock/reset ve modül testlerinde tutarlılığıdır. Öğrenme artışı, kullanılabilirlik veya öğrenci başarısı iddiası bu verilerden çıkarılamaz.
+- Depodaki oracle altyapısı teknik değerlendirme için başlangıç kanıtı sunuyor: seçilmiş 1/2/7/31/32 bit genişliklerde 1.920 vektör-çıktı karşılaştırması, 12 sabit tohumlu 40 kapılı devrede 252 skaler karşılaştırma ve sıralı/hiyerarşik test izleri. Bunlar bu görüşmede yeniden çalıştırılmadı; rapor öncesinde sonuçlar tekrar doğrulanmalı.
+- MEB ve etik izin gerekliliği, öğrenci katılımcı çalışması çıkarılırsa gerçek yeni kapsam üzerinden danışmanla yeniden kontrol edilmeli. Danışman onayı ve araştırma sorusu kesinleşmedi.
+- Bir önceki sohbet taslağındaki “pilot değerlendirilecektir” ifadeleri gelecekte yapılacak katılımcı çalışmasını anlatıyordu. Bu çalışma yapılmazsa o özet son başvuru metni olarak kullanılmamalı; gerçek teknik yöntem ve elde edilmiş bulgularla yeniden yazılmalı.
+
+Kaynak: [`research/tubitak/2027-2204-a.md`](research/tubitak/2027-2204-a.md), özellikle §3.2 ve §3.6.12 bağlantılarına yer veren 23 Aralık kaydı.
+
 ### 2026-11-24 — Yakın Verilog araçlarında canlı görev gözlemi
 
 - HDLBoard'un canlı tarayıcı arayüzünde Verilog yarım-toplayıcı, sanal kartın SW girişleri ve LED çıkışlarıyla çalıştırıldı; dört ikili vektörün XOR/AND sonuçları doğru izlendi. Bu arayüz kod + kart simülatörüdür; kapı şeması düzenleyicisi değildir.
