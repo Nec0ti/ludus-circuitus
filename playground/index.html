@@ -14,6 +14,7 @@ permalink: /playground/
     <button class="cad-menu-item cad-history-action" id="undo-bp" type="button" aria-label="Son değişikliği geri al" title="Geri al (Ctrl+Z)" disabled><span aria-hidden="true">↶</span><span class="cad-history-label"> Geri al</span></button>
     <button class="cad-menu-item cad-history-action" id="redo-bp" type="button" aria-label="Geri alınan değişikliği yinele" title="Yinele (Ctrl+Shift+Z)" disabled><span aria-hidden="true">↷</span><span class="cad-history-label"> Yinele</span></button>
     <button class="cad-menu-item" id="export-bp" type="button">Dışa aktar</button>
+    <button class="cad-menu-item" id="open-diagnosis" type="button">Teşhis et</button>
     <button class="cad-menu-item" id="import-bp" type="button">İçe aktar</button>
     <input id="import-file" type="file" accept=".bp,application/json" hidden>
     <span class="cad-filename mono" id="file-name">top.bp</span>
@@ -111,4 +112,14 @@ permalink: /playground/
     </aside>
   </main>
 </div>
+<dialog class="fault-dialog" id="fault-dialog" aria-labelledby="fault-title">
+  <div class="fault-shell">
+    <header class="fault-head"><div><p class="fault-kicker">Devre Atölyesi / Hata ayıklama</p><h2 id="fault-title">Gizli hatayı bul</h2><p>Bir blokta tek bir kapı türü değişti. Girişleri dene, çıkışları ölç ve olasılıkları daralt.</p></div><button class="btn btn-ghost" id="close-diagnosis" type="button" aria-label="Teşhis penceresini kapat">Kapat</button></header>
+    <section class="fault-controls"><label>Çalışma biçimi<select class="select select-bordered" id="fault-source"><option value="example">Örnek devre</option><option value="current">Açık BP dosyası</option></select></label><label>Devre<select class="select select-bordered" id="fault-example"></select></label><button class="btn btn-primary" id="start-diagnosis" type="button">Gizli hatayı yerleştir</button></section>
+    <div class="fault-layout"><section class="fault-probe"><div class="fault-section-title"><div><span class="fault-step">ÖLÇÜM</span><h3>Girişleri seç</h3></div><span class="badge badge-outline" id="fault-count">Başlatılmadı</span></div><p id="fault-instructions">Bir örnek seçip gizli hatayı yerleştir. Teşhis motoru girişleri önerir.</p><div id="fault-inputs" class="fault-inputs"></div><button class="btn btn-secondary" id="take-probe" type="button" disabled>Devreyi ölç</button><div id="fault-observations" class="fault-observations" aria-live="polite"></div></section>
+      <aside class="fault-side"><div class="fault-section-title"><div><span class="fault-step">OLASILIKLAR</span><h3>Elenen kapılar</h3></div></div><div id="fault-candidates" class="fault-candidates">Ölçüm yaptıkça olasılıklar burada daralır.</div><section id="fault-result" class="fault-result" hidden></section></aside></div>
+    <details class="fault-help"><summary>Bu teşhis nasıl çalışıyor?</summary><p>Her ölçümde aynı girişleri sağlam devreye ve olası tek kapı hatalarına uygularız. Gözlenen çıkışla uyuşmayan olasılıklar elenir. Bazı farklı hatalar her girişte aynı sonucu verebilir; bu durumda eşdeğer oldukları açıklanır.</p></details>
+  </div>
+</dialog>
 <script type="module" src="{{ '/assets/js/playground.mjs' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/diagnosis-ui.mjs' | relative_url }}"></script>
