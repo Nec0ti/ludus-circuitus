@@ -4,6 +4,8 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
+- [~] 23 Aralık 2026 — Uyarlanabilir teşhis, karşılaştırmalı deney ve TYBS rapor paketi hazırlanıyor.
+
 - [x] 2026-12-15 2026–2027 TÜBİTAK 2204-A çağrı, rehber, rapor şablonu ve TYBS kılavuzu ile MEB 2025 izin yönergesi/ekleri ve başvuru kılavuzu resmî kaynaklardan indirilip [`research/tubitak/forms-2026-2027/README.md`](research/tubitak/forms-2026-2027/README.md) içinde etiketlendi. PDF sayfa sayıları ve DOCX arşivi doğrulandı; formlar doldurulmadı. MEB öğrenci başvuru rotası ve MEB etik kurul istisnası teyit edildi; TÜBİTAK rehberinin proje özelindeki etik sınıflandırması açık.
 
 - [x] 2026-12-02 tanıtım, quiz ve dokümantasyondaki kullanıcıya görünen eğitim/öğrenme kazanımı ifadeleri `dddb06e` ana dalı üzerinde TÜBİTAK kanıt sınırlarıyla denetlendi; ölçülmüş ürün etkisi iddiası bulunmadı, dolayısıyla kullanıcıya görünen metin ve E2E testi değişmedi. Ayrıntı [`learning-claims-evidence-review-2026-12-02.md`](raports/learning-claims-evidence-review-2026-12-02.md), `backloglog.md` içinde. PR #111 rebase takibi: güncel ana dalda exact-head CI bekleniyor; merge yok.
