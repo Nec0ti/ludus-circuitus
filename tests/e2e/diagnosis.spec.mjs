@@ -7,10 +7,14 @@ test('teşhis akışı ölçüm alır ve olasılıkları gösterir', async ({ pa
   await expect(dialog).toBeVisible();
   await page.getByRole('button', { name: 'Gizli hatayı yerleştir' }).click();
   await expect(page.locator('#fault-count')).toContainText('olasılık kaldı');
-  await page.getByRole('button', { name: 'Devreyi ölç' }).click();
+  for (let i = 0; i < 8 && await page.getByRole('button', { name: 'Devreyi ölç' }).isEnabled(); i++) {
+    await page.getByRole('button', { name: 'Devreyi ölç' }).click();
+  }
   await expect(page.locator('#fault-observations')).toContainText('beklenen');
   await expect(page.locator('#fault-observations')).toContainText('gözlenen');
-  await expect(page.locator('#fault-candidates .fault-candidate').first()).toBeVisible();
+  await expect(page.locator('#fault-result')).toBeVisible();
+  await page.getByRole('button', { name: 'Gizli hatayı yerleştir' }).click();
+  await expect(page.locator('#fault-observations')).toBeEmpty();
   await page.getByRole('button', { name: 'Teşhis penceresini kapat' }).click();
   await expect(dialog).not.toBeVisible();
 });
