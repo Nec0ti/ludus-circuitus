@@ -1122,3 +1122,10 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Sabit strateji en kötü/ortalama: FA 4/2.4, ripple-2 5/2.7895, ripple-3 5/2.75, comparator 4/3.1429. Adaptif: FA 4/2.4, ripple-2 3/2.5789, ripple-3 3/2.5714, comparator 3/2.8571. Eşdeğer sınıf sayıları 10/19/28/7; eşdeğer arıza ayrıntısı notes.md'dedir.
 - `createDiagnosisSession` tabloyu oturum başına bir kez kurar ve nesne anahtar sırasından bağımsız karşılaştırır. Desteklenmeyen modül blokları ve çıkışlara ulaşmayan bloklar reddedilir. `node --test tests/diagnosis.test.mjs`: 9/9 geçti; Icarus tanı oracle'ı 4.840 devre/girdi eşleşmesi verdi.
 - Doğrulama sınırı: bu, sentetik kombinasyonel ağlarda yazılım hipotezlerinin ve Verilog üretiminin ayrık vektörlerde eşleşmesidir; gerçek donanım, çoklu kusur, genel devre kapsamı veya pedagojik etki kanıtı değildir. Kullanıcı adaptif teşhis odağını onayladı ve teknik rapor taslağı teslim edildi; ekip incelemesi ile resmî başvuru/izin adımları açık.
+
+## 2026-12-23 — Atölye ve TYBS paketi
+
+- Atölyedeki Teşhis penceresi örnek devreyle veya uygun açık BP kopyasıyla çalışıyor. Önerilen giriş değiştirilebilir. Ölçümler ve eşdeğer olasılıklar gösteriliyor.
+- `raports/tybs/` içindeki PDF, DOCX, HTML, özet ve yükleme notu ile `research/quality/diagnosis*` ölçümleri birlikte incelendi. Aynı 175 kelimelik özet kullanıldı.
+- CSS, Jekyll, 41 birim testi, 65 Chromium testi, Icarus Verilog paketi ve 50/250/500 blok performans deneyi geçti. Teşhis için 70 olasılık ve 4.840 devre/giriş birleşimi kontrol edildi. Yöntem öğrenme etkisini ölçmüyor.
+- Öğrencilerin özgün katkısını ve sonuçları danışmanla doğrulama, beyan ve belge kontrolü ile TYBS gönderimi ekibe ait. Başvuru gönderilmedi.
