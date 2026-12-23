@@ -355,6 +355,15 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 
 Kaynak: [`research/tubitak/2027-2204-a.md`](research/tubitak/2027-2204-a.md), özellikle §3.2 ve §3.6.12 bağlantılarına yer veren 23 Aralık kaydı.
 
+### 2026-12-23 — Başvuru evraklarının imzalanması
+
+**Kullanıcı bildirimi:** Ekip belgelerin çıktısını alıp imzaladı. Hangi formların tamamlandığı ve MEB Araştırma Uygulama İzinleri sisteminde başvurunun gönderilip gönderilmediği henüz teyit edilmedi. İmzalı başvuru evrakı, sistemden alınmış onaylı MEB Araştırma Uygulama İzin Belgesi olarak kabul edilmemeli.
+
+- Öğrencilerle quiz/eğitim veya başka bir veri toplama uygulanacaksa, MEB izin sürecinin sonucu ve TÜBİTAK rehberinin proje özelindeki etik koşulu ayrıca doğrulanmalı. İzin/onam belgeleri alınmışsa bunun raporda belirtildiği, 18 yaş altı katılımcılar için veli onamı bulunduğu ve imzalı evrakın saklandığı kontrol edilmeli.
+- Katılımcısız teknik doğrulama kapsamına geçilirse MEB izin gerekliliği o son kapsama göre danışmanla tekrar teyit edilmeli.
+- TYBS başvurusu, ARBİS güncelliği, rapor PDF'si, portal özeti, yapay zekâ kullanım beyanı ve son başvuru onayı bu bildirim kapsamında henüz doğrulanmış değil.
+- Güncel resmî kaynaklar: [2204-A çağrı sayfası](https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi), [2027 Proje Rehberi](https://tubitak.gov.tr/sites/default/files/2026-10/2204A_proje_rehberi_2027.pdf), [TTKB MEB araştırma izni kılavuzu](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf).
+
 ### 2026-11-24 — Yakın Verilog araçlarında canlı görev gözlemi
 
 - HDLBoard'un canlı tarayıcı arayüzünde Verilog yarım-toplayıcı, sanal kartın SW girişleri ve LED çıkışlarıyla çalıştırıldı; dört ikili vektörün XOR/AND sonuçları doğru izlendi. Bu arayüz kod + kart simülatörüdür; kapı şeması düzenleyicisi değildir.
