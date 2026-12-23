@@ -78,6 +78,7 @@ function renderInputs(inputs) {
       const option = document.createElement("option");
       option.value = choice;
       option.textContent = choice;
+      option.selected = choice === String(value);
       select.append(option);
     }
     label.append(select);
@@ -139,9 +140,21 @@ function redraw() {
       (item, index) => `
     <article class="fault-observation">
       <strong>Ölçüm ${index + 1}</strong>
-      <span>Giriş <code>${escapeHtml(JSON.stringify(item.inputs))}</code></span>
-      <span>Beklenen <code>${escapeHtml(JSON.stringify(item.expected))}</code></span>
-      <span>Gözlenen <code>${escapeHtml(JSON.stringify(item.observed))}</code></span>
+    <span>Giriş <code>${escapeHtml(
+      Object.entries(item.inputs)
+        .map(([key, value]) => `${key}=${value}`)
+        .join(" · "),
+    )}</code></span>
+    <span>Beklenen <code>${escapeHtml(
+      Object.entries(item.expected)
+        .map(([key, value]) => `${key}=${value}`)
+        .join(" · "),
+    )}</code></span>
+    <span>Gözlenen <code>${escapeHtml(
+      Object.entries(item.observed)
+        .map(([key, value]) => `${key}=${value}`)
+        .join(" · "),
+    )}</code></span>
     </article>`,
     )
     .join("");
@@ -151,11 +164,15 @@ function redraw() {
   resultPanel.hidden = !solved;
   if (!solved) return;
   const candidate = result.groups[0]?.candidates[0];
-  const title = candidate?.nodeId
-    ? `${escapeHtml(names.get(candidate.nodeId) || candidate.nodeId)} bloğunda ${escapeHtml(candidate.originalType)} → ${escapeHtml(candidate.replacementType)}`
-    : "Devre sağlam görünüyor";
+  const ambiguous =
+    result.groups[0]?.indistinguishable || result.groups[0]?.includesHealthy;
+  const title = ambiguous
+    ? "Bu ölçümler birkaç olasılıkla uyuşuyor"
+    : candidate?.nodeId
+      ? `${escapeHtml(names.get(candidate.nodeId) || candidate.nodeId)} bloğunda ${escapeHtml(candidate.originalType)} → ${escapeHtml(candidate.replacementType)}`
+      : "Devre sağlam görünüyor";
   resultPanel.innerHTML = `<h4>${title}</h4><p>${
-    result.groups[0]?.indistinguishable
+    ambiguous
       ? "Bu hata, eşdeğer kapı değişimleriyle ölçümler kapsamında ayırt edilemiyor."
       : "Ölçümler bu olasılıkla uyuşuyor."
   }</p><p>Sağlam çıkışla gözlenen çıkış karşılaştırılarak uymayan seçenekler elendi.</p>`;
@@ -165,9 +182,9 @@ $("#start-diagnosis").addEventListener("click", () => {
   try {
     healthy = getBlueprint();
     cases = createFaultCases(healthy);
-    if (!cases.length)
+    if (cases.length <= 1)
       throw new Error(
-        "Bu BP içinde sınanabilecek kapı yok. AND, OR, XOR veya NOT bloğu içeren bir devre seç.",
+        "Bu BP içinde sınanabilecek kapı yok. AND, OR veya XOR bloğu içeren bir devre seç.",
       );
     session = createDiagnosisSession(healthy, cases);
     faulty = clone(healthy);
