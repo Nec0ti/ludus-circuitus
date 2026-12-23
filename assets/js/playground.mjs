@@ -57,6 +57,8 @@ let pointCache = new Map();
 let state = { registers: projectState(documents[0]), inputs: {}, tick: 0 };
 
 function activeDocument() { return documents.find((doc) => doc.id === activeId); }
+// The diagnosis panel reads a snapshot and never mutates the active blueprint.
+window.getActiveBlueprintForDiagnosis = () => structuredClone(activeDocument().bp);
 function projectState(doc) { try { return createProjectState(documents, doc.bp.name); } catch { return createState(doc.bp); } }
 function moduleBlueprint(node) { return documents.find((doc) => doc.bp.name === node.module)?.bp; }
 function inputNodes(bp) { return bp.nodes.filter((node) => node.type === "input"); }
