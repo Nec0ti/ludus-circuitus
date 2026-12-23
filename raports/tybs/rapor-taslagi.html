@@ -1,16 +1,236 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
-@page{size:A4;margin:2.5cm}body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1;text-align:justify;color:#111}h1{font-size:16pt;text-align:center;margin:14pt 0}h2{font-size:13pt;margin:16pt 0 7pt}h3{font-size:12pt;margin:10pt 0 5pt}p{margin:6pt 0}table{border-collapse:collapse;width:100%;font-size:10pt;margin:8pt 0}th,td{border:1px solid #777;padding:5pt;vertical-align:top;text-align:left}th{background:#e7edf2}li{margin:4pt 0}.center{text-align:center}.bar{font-family:monospace;white-space:nowrap}.small{font-size:10pt}
-</style></head><body>
-<p><b>Proje Ana Alanı:</b> Yazılım</p><p><b>Proje Tematik Alanı:</b> Algoritma Tasarımı ve Uygulamaları </p>
-<h1>Küçük Kombinasyonel Devrelerde Sabit ve Uyarlamalı Giriş Testleriyle Arıza Tanılama</h1>
-<h2>Yapay Zekâ Araçları Kullanım Beyanı</h2><p><b>Kullanılan araçlar:</b> OpenAI Codex (GPT-6 Luna ve GPT-6.3 Astra; 23 Aralık 2026). <b>Kullanım amacı:</b> kaynak taramasına destek, yöntem ve kodun açıklanması, hesaplama sonuçlarının karşılaştırılması ve Türkçe rapor taslağı. <b>Kullanım kapsamı:</b> araştırma sorusunun netleştirilmesi, mevcut prototipin incelenmesi, yöntem/bulguların yazımı ve düzenleme. <b>İnsan müdahalesi:</b> Bu rapor hazırlanırken kodun üretilmesi, komut satırında çalıştırılması, Icarus Verilog karşılaştırması, sonuçların çözümlemesi ve rapor metninin yazımında yapay zekâ kullanıldı. Bu çalışma akışında öğrenci veya danışmanın bağımsız kod çalıştırdığı ya da sonuçları doğruladığı varsayılmıyor. Öğrenci ve danışmanlar katkıları, her iddiayı ve güncel beyan gerekliliklerini ayrıca doğrulamalıdır; bu metin insan doğrulaması yapıldı dememektedir.</p>
-<h2>Özet</h2><p>Bu çalışmada, küçük kombinasyonel devrelerde tek kapının AND, OR veya XOR türünün değiştirilmesiyle modellenen arızaları, birincil giriş ve çıkış gözlemleriyle tanılamak için sabit ve uyarlamalı test seçimi karşılaştırılmıştır. Dört devre incelenmiştir: tam toplayıcı, iki bit ve üç bit zincirleme elde taşımalı toplayıcı, iki bit eşitlik karşılaştırıcısı. Her devrenin tüm giriş birleşimleri çalıştırılarak sağlıklı ve arızalı davranış izleri hesaplanmış; gözlenebilir eşdeğer sınıflar belirlenmiştir. Sabit test kümesi için açgözlü (greedy) seçim, uyarlamalı yöntem için her gözlemden sonra kalan sınıfları ayıran test seçimi uygulanmıştır. Tam toplayıcıda iki yöntemin en kötü durum ve ortalama test sayısı 4 ve 2,4’tür. Diğer üç devrede uyarlamalı en kötü durum sayısı 3 iken açgözlü (greedy) sabit yöntem sırasıyla 5, 5 ve 4 test kullanmıştır. Birkaç OR→XOR değişikliği, toplamsal devrelerde sağlıklı devreyle aynı dış çıkışları üretmiş ve tanılanabilir hata sayısını azaltmıştır. Ayrı, küçük tam toplayıcı pilotunda tam arama sabit optimumu 4, uyarlamalı optimum derinliği 3 bulmuştur; bu sonuç dört devreli açgözlü (greedy) karşılaştırmadan farklı algoritma ve deneydir. Bulgular ideal Boolean model ve belirtilen tek kapı türü değişiklikleriyle sınırlıdır; fiziksel donanım ve öğrenme etkisi incelenmemiştir.</p><p><b>Anahtar kelimeler:</b> arıza tanılama, kombinasyonel devre, uyarlamalı test, algoritma, Verilog</p>
-<h2>Amaç</h2><p>Amaç, küçük kombinasyonel ağlarda sınırlı bir arıza modelini tanımlayarak, tüm girişleri önceden uygulayan sabit testlerle önceki çıkışa göre sonraki girişi seçen uyarlamalı testlerin tanı maliyetini karşılaştırmaktır. Araştırma sorusu şudur: Dört küçük devrede tek kapı türü değişikliği varsayımı altında uyarlamalı test seçimi, açgözlü (greedy) sabit test kümesine göre en kötü durumda daha az ölçümle gözlenebilir arıza sınıflarını ayırabilir mi? Çalışma algoritmaların bu dört modeldeki davranışına odaklanır; genel devreler veya gerçek donanım için üstünlük iddiası taşımaz.</p>
-<h2>Giriş</h2><p>Bir kombinasyonel devre için test vektörü, giriş birleşimine karşılık gözlenen çıkışları üretir. Arıza tanılamada olası devre davranışları, testlerden oluşan çıkış imzalarıyla birbirinden ayrılmaya çalışılır. Sabit kümede vektörler baştan belirlenir. Uyarlamalı testte sonraki vektör, daha önce görülen çıkışa göre seçilir ve süreç karar ağacıyla gösterilir. Dış çıkışlar bakımından aynı izi üreten iki model, yalnız bu çıkışlar kullanıldığında ayırt edilemez. Kombinasyonel ağlarda tanı testleri ve ayırt edilemez arızalar klasik literatürde ele alınmıştır (Kohavi & Berger, 1975). Uyarlamalı birincil çıkış testi kavramı eğitim kaynağında da açıklanır (Tallinn University of Technology, t.y.). Bu nedenle çalışma yöntemi genel olarak yeni diye sunulmamıştır.</p><p>Verilog ve blok tabanlı öğrenme araçları üzerine yakın dönem çalışmaları, bu projenin eğitim teknolojisi çevresini gösterir (Hsieh et al., 2025); ancak mevcut çalışmada öğrenci öğrenmesi ölçülmemiştir. Proje deposundaki etiketli Verilog örnekleri gerçek kod örnekleri olarak incelendi: paralel kombinasyonel yollar (01_parallel_paths.v), yazmaç (02_register.v) ve onluk sayaç (03_decimal_counter.v). Bunlar test sonuçlarının literatür dayanağı değil, proje içi teknik örneklerdir. Özgünlük iddiası sınırlı tutulmuş, ilgili problemdeki küçük ölçekli karşılaştırma olarak tanımlanmıştır.</p>
-<h2>Yöntem</h2><h3>Ürün bağlamı, devreler ve arıza modeli</h3><p>Ludus Circuitus içindeki çalışan Teşhis etkinliğinde öğrenci bir örnek devre veya kendi BP devresinin anlık görüntüsünü seçebilir. Etkinlik, öğrenci devresini değiştirmeden sağlıklı durum ya da tek kapı türü değiştirilmiş bir gizli durum seçer. Öğrenci önerilen girişi uygulayabilir veya giriş vektörünü kendisi seçebilir; simülatör karşılık gelen çıkışları hesaplar ve gözlemler biriken arıza adayları listesini daraltır. Bu rapor, Teşhis arayüzünün öğrenme başarısını değil, arkasındaki küçük devre modellerinde giriş testi seçimini inceler. Katılımcı kullanımı veya öğrenme verisi toplanmamıştır.</p><p>Dört devre, yapısal kapı ağları olarak modellendi. Teşhis aracı en çok 7 tek bitlik giriş, 20 değiştirilebilir kapı ve toplam 40 blok kabul eder. Dört örnekte sırasıyla 5, 10, 15 ve 3 değiştirilebilir kapı vardır. Her kapı için iki değişim ve her devre için bir sağlam durum ile toplam 70 hipotez sınandı. Her aday ve sağlıklı devre için bütün giriş birleşimlerinin çıkış izleri çıkarıldı. Aynı izli modeller eşdeğer sınıfta birleştirildi. Karşılaştırmada her test, tek bir giriş vektörü uygulanıp tüm birincil çıkışların okunması anlamına gelir.</p><h3>Karşılaştırma yöntemleri</h3><p>İki yöntem de henüz ayırt edilemeyen en çok sınıf çiftini ayıran girişi seçer. Eşitlikte ikili sıralamadaki ilk giriş seçilir. Sabit sıra belirlenirken henüz ayrılmamış tüm çiftler, uyarlamalı seçimde yalnızca gözlemle uyumlu sınıfların çiftleri dikkate alınır. Her iki yöntemde de tek sınıf kaldığında ölçüm durur. Ortalamada her sınıf eşit ağırlıktadır.</p><p>Ayrı tam toplayıcı pilotu farklı, daha küçük bir deneydir: burada sabit alt kümeler tam taranarak en küçük sabit küme; karar ağaçları tam arama ile en küçük en kötü durum derinliği bulunmuştur. Bu pilotta sabit ve uyarlamalı arama için aynı azami test sayısı kullanılmış, her sınıf tek başına kaldığında erken durulmuş, eşit seçimlerde ilk giriş vektörü alınmıştır. Pilot sonucu ana dört devreli açgözlü (greedy) karşılaştırmanın yerine geçmez.</p><p>Hesaplama Boolean simülatöründe yürütüldü. Aynı tanımlı kombinasyonel devreler Icarus Verilog ile doğrulandı; oracle testi 4.840 devre/giriş durumunda Boolean çıkışlarının eşleşmesini denetledi, analog zamanlama veya fiziksel arıza deneyi değildir. Her devrede dış çıkışa ulaşmayan gereksiz kapı adayları arıza modelinden çıkarıldı; böylece test edilen her kapı işlevsel ağın parçasıdır. Bu kapsam ve kod sürümleri proje deposundaki dört devre pilotu ile research/examples/adder-pilot.mjs dosyasında izlenebilir.</p>
-<h2>Proje İş-Zaman Çizelgesi</h2><table><tr><th>İş paketi</th><th>Kasım 2026</th><th>Aralık 2026</th></tr><tr><td>Kaynak taraması ve problem tanımı</td><td>●</td><td>●</td></tr><tr><td>Devre modelleri ve test algoritmaları</td><td>●</td><td>●</td></tr><tr><td>Icarus oracle karşılaştırması ve sonuç gözden geçirme</td><td></td><td>●</td></tr><tr><td>Rapor ve TYBS hazırlığı</td><td></td><td>●</td></tr></table><p class="small">Çalışma aralıkları depo kayıtları ve doğrulama çıktısına göre özetlenmiştir; ekip yüklemeden önce kendi katkı/zaman çizelgesiyle eşleştirsin.</p>
-<h2 style="page-break-before:always">Bulgular</h2><p>Dört devreli karşılaştırmanın sayısal sonuçları Şekil 1 ve Tablo 1’de verilmiştir. Değerler, ilgili devrede gözlenebilir eşdeğer sınıflar üzerindeki en kötü ve ortalama test sayısını gösterir.</p><p><b>Şekil 1. Dört devrede tanı testlerinin en kötü durum uzunluğu</b></p><table><tr><th>Devre</th><th>Sabit greedy</th><th>Uyarlamalı</th></tr><tr><td>Tam toplayıcı</td><td><span class="bar">████ 4</span></td><td><span class="bar">████ 4</span></td></tr><tr><td>2 bit zincirleme elde taşımalı toplayıcı</td><td><span class="bar">█████ 5</span></td><td><span class="bar">███ 3</span></td></tr><tr><td>3 bit zincirleme elde taşımalı toplayıcı</td><td><span class="bar">█████ 5</span></td><td><span class="bar">███ 3</span></td></tr><tr><td>2 bit eşitlik karşılaştırıcısı</td><td><span class="bar">████ 4</span></td><td><span class="bar">███ 3</span></td></tr></table><table><tr><th>Devre</th><th>Ayırt edilebilir sınıf</th><th>Sabit greedy en kötü / ortalama</th><th>Uyarlamalı en kötü / ortalama</th></tr><tr><td>Tam toplayıcı</td><td>10</td><td>4 / 2,400</td><td>4 / 2,400</td></tr><tr><td>2 bit zincirleme elde taşımalı toplayıcı</td><td>19</td><td>5 / 2,789</td><td>3 / 2,579</td></tr><tr><td>3 bit zincirleme elde taşımalı toplayıcı</td><td>28</td><td>5 / 2,750</td><td>3 / 2,571</td></tr><tr><td>2 bit eşitlik karşılaştırıcısı</td><td>7</td><td>4 / 3,143</td><td>3 / 2,857</td></tr></table><p>Tam toplayıcıda uyarlamalı yöntem sabit greedy ile aynı en kötü duruma ulaşmış, diğer üç devrede daha kısa en kötü yol üretmiştir. Toplayıcılardaki bazı OR→XOR değişiklikleri dış çıkış imzasını sağlıklı devreyle aynı bırakmıştır: tam toplayıcıda elde çıkış OR kapısı, iki bit ripple devrede c0/cout OR kapıları, üç bit ripple devrede c0/c1/cout OR kapıları. Bu eşdeğerliğin nedeni, tam toplayıcı elde ifadesindeki iki terimdir: AB ve (A XOR B)Cin. AB=1 olduğunda A XOR B=0 olduğundan bu iki terim hiçbir girişte birlikte 1 olamaz; bu nedenle OR ile XOR aynı elde çıkışını üretir. Bu eşdeğerlikler algılanabilir sınıf sayısını sınırlar; dış çıkış ölçümüyle bu arızaları ayırma iddiası yoktur. Eşitlik karşılaştırıcısında yedi sınıfın tümü tekil çıkmıştır.</p><p><b>Ayrı tam toplayıcı pilotu:</b> Tam aramada sabit küme için sekiz girişin 256 alt kümesi, uyarlamalı seçim için olası karar dalları tarandı. En kötü durumda sabit yöntem 4, uyarlamalı yöntem 3 ölçüm gerektirdi. Açgözlü yöntem ise her iki yaklaşımda da en çok 4, ortalama 2,4 ölçüm gerektirdi. Örnek pilot izi: 010 uygulanıp 00 gözlendiğinde, sonraki seçilen 001 testinde 10 çıkışı 0:AND adayını tek bırakır. Bu örnek, yalnız pilot yürütümünü açıklar.</p>
-<h2>Sonuç ve Tartışma</h2><p>Dört devreli deneyde uyarlamalı yaklaşım, zincirleme elde taşımalı toplayıcılar ve karşılaştırıcı için açgözlü (greedy) sabit kümeye kıyasla en kötü yol uzunluğunu azaltmış; tam toplayıcıda eşit kalmıştır. Ortalama değerler de uyarlamalı ağaçta daha düşüktür. Bu sonuçlar yalnız bu dört Boolean devresi, tanımlanan kapı değiştirme arızaları, açgözlü (greedy) sabit seçim ve kullanılan uyarlamalı bölme kuralı için geçerlidir. Üç bit toplayıcıda en kötü durum 5’ten 3 teste düşer (yüzde 40); ortalama yol ise 2,750’den 2,571’e, yaklaşık yüzde 6,5 düşer. En uzun karar yolundaki kazanç ortalama sınıf maliyetine aynı oranda yansımaz; bu iki ölçü ayrı yorumlanmalıdır. Ayrı tam toplayıcı tam aramalı pilotundaki 4 ve 3 değeri, sabit optimum ile uyarlamalı optimumun farklı maliyet ölçülerini göstermektedir; ana tabloyla çelişki sayılmamalıdır.</p><p>Icarus ile yapılan karşılaştırma mantıksal modelin tutarlılığına destek verir; gerçek fiziksel arıza, gecikme, gürültü, çoklu hata ve donanım tanılaması hakkında kanıt değildir. Açık kapı/short gibi başka arıza türleri ve iç sinyal gözlemleri incelenmemiştir. Greedy sabit yöntemin sonuçları optimum garantisi taşımaz. Sonuçların bağımsız üçüncü taraf kod incelemesi ve daha geniş örneklerle doğrulanması, yöntemin sınırlarını değerlendirmek için sonraki adımdır. Öğrenci katılımcılarla deney veya öğrenme ölçümü yapılmadığından eğitim kazanımı iddiası kurulamaz.</p>
-<h2>Öneriler</h2><ul><li>Sabit açgözlü (greedy) sonuçları küçük devrelerde tam alt küme taramasıyla karşılaştırarak optimalite açığını ölçmek.</li><li>Uyarlamalı ağacın seçtiği her düğümü, tüm giriş vektörlerini ve sınıf imzalarını yayımlayarak yeniden üretilebilirliği güçlendirmek.</li><li>Stuck-at, açık/kısa devre, çoklu arıza ve zamanlama etkilerini ayrı modeller olarak ele almak.</li><li>Fiziksel FPGA deneyi yapılırsa mantıksal model ve donanım ölçümünü ayrı doğrulama katmanları olarak raporlamak.</li><li>Öğrenme etkisi araştırılacaksa ayrı araştırma sorusu, danışman gözetimi ve gerekli izin/onam süreçleriyle ilerlemek.</li></ul>
-<h2>Kaynaklar</h2><p>Hsieh, P.-C., Fang, T.-L., Jin, S., Wang, Y., Funabiki, N., &amp; Fan, Y.-C. (2025). A Verilog programming learning assistant system focused on basic Verilog with a guided learning method. <i>Future Internet, 17</i>(8), 333. https://doi.org/10.3390/fi17080333</p><p>Kohavi, Z., &amp; Berger, I. (1975). Fault diagnosis in combinational tree networks. <i>IEEE Transactions on Computers, C-24</i>(12), 1162–1169. https://doi.org/10.1109/T-C.1975.224142</p><p>Tallinn University of Technology. (t.y.). <i>Fault diagnosis: Adaptive primary output tests and indistinguishable pairs</i> (böl. 3.2–3.3). https://pld.ttu.ee/diagnostika/theory/faultdiagnosis.html</p><p>TÜBİTAK. (2026). <i>2204-A Lise Öğrencileri Araştırma Projeleri Yarışması Proje Rehberi 2026–2027</i>. https://tubitak.gov.tr/sites/default/files/2026-10/2204A_proje_rehberi_2027.pdf</p>
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><title>Devrelerde arıza tanılama</title><style>body{font:12pt "Times New Roman",serif;max-width:16cm;margin:2.5cm auto}p{text-align:justify}table{width:100%;border-collapse:collapse}th,td{padding:5px;border:1px solid #aaa}th{background:#e3ebef}h2,h3{font-size:12pt}</style><body>
+<p><b>Proje Ana Alanı:</b> Yazılım</p>
+<p><b>Proje Tematik Alanı:</b> Algoritma Tasarımı ve Uygulamaları</p>
+<p><b>Proje Adı:</b> Küçük Kombinasyonel Devrelerde Sabit ve Uyarlamalı Giriş Testleriyle Arıza Tanılama</p>
+<h2>Yapay Zekâ Araçları Kullanım Beyanı</h2>
+<p><b>Kullanılan araçlar:</b> OpenAI Codex (GPT-6 Luna ve GPT-6.3 Astra), 23–24 Aralık 2026.</p>
+<p><b>Kullanım amacı:</b> Araştırma sorusunu geliştirmek, devreleri sınamak ve sonuçları raporlamak.</p>
+<p><b>Kullanım kapsamı:</b> Kaynak taramasında, teşhis ve doğrulama kodlarının yazılıp çalıştırılmasında, verilerin analizinde ve rapor metninin hazırlanmasında üretken yapay zekâ kullanıldı.</p>
+<p><b>İnsan müdahalesi:</b> Proje ekibi araştırmanın yönünü belirledi. Ekipten bir öğrenci rapor metnini ve iş-zaman çizelgesini gözden geçirdi.</p>
+<h2>Özet</h2>
+<p><b></b> Bir dijital devrenin beklenenden farklı bir çıkış üretmesi, hangi kapının değiştiğini tek başına göstermez. Bu çalışmada, bir sonraki girişi önceki ölçüme göre seçmenin, önceden belirlenen bir sırayı izlemeye kıyasla tanı için gereken ölçüm sayısını nasıl etkilediği araştırıldı. Ludus Circuitus Devre Atölyesi’nde bir tam toplayıcı, iki ve üç bitlik elde zincirli toplayıcılar ile iki bitlik eşitlik karşılaştırıcısı incelendi. Her devrenin sağlam hâli ve tek bir AND, OR veya XOR kapısının diğer iki türden biriyle değiştirildiği durumlar modellendi. Toplam 70 olasılığın tüm girişlere verdiği yanıtlar karşılaştırıldı. Aynı çıkışları veren olasılıklar birleştirildiğinde 64 davranış sınıfı elde edildi. Her iki yöntem de henüz ayırt edilemeyen en çok sınıf çiftini ayıran girişi seçti. Uyarlamalı seçim, en kötü durumda gereken ölçüm sayısını iki ve üç bitlik toplayıcılarda beşten üçe, karşılaştırıcıda dörtten üçe indirdi. Tam toplayıcıda iki yöntem de en çok dört ölçüm gerektirdi. Üç bitlik toplayıcıda ortalama ölçüm sayısı 2,750’den 2,571’e düştü. Bazı kapı değişiklikleri sağlam devreyle aynı çıkışları verdi. Bu sonuç, dışarıdan yapılan ölçümlerin hangi durumlarda kesin tanı için yetersiz kaldığını gösterdi.</p>
+<p><b>Anahtar Kelimeler:</b> arıza tanılama, mantık kapıları, uyarlamalı test, benzetim, Verilog</p>
+<h2>Amaç</h2>
+<p><b></b> Araştırma sorusu, tek kapı değişimi modelinde önceki çıkışa göre giriş seçmenin dört devrede ortalama ve en yüksek ölçüm sayısını azaltıp azaltmadığıdır. İkinci amaç, bütün girişler denense bile birbirinden ayrılamayan olasılıkları belirlemektir.</p>
+<h2>Giriş</h2>
+<p><b></b> Bir tam toplayıcıda yanlış toplamı görmek kolaydır. Aynı yanlış toplamı birden fazla kapı üretebildiğinde ise değişikliğin yerini bulmak için yeni ölçümler gerekir. Kombinasyonel devrelerde belirli bir girişin ayrı arızalar için ürettiği çıkışları karşılaştırmak, tanı testi tasarımının temel sorunlarından biridir (Kohavi ve Berger, 1975).</p>
+<p><b></b> Bir arızayı saptamak için sağlam devreden farklı bir yanıt bulmak yeterlidir. Arızanın yerini belirlemek için diğer adayların da elenmesi gerekir. Boppana ve Fuchs (1998) sıralı devrelerde ayırt edilemeyen arızaları gruplandırmıştır. Burada bellek içermeyen küçük devreler kullanıldığı için iki adayın eşdeğerliği, bütün girişlere verdikleri yanıtlar karşılaştırılarak doğrudan sınanabilmektedir.</p>
+<p><b></b> Sabit test seçimi, her aday çiftini ayıran en az bir test bulma problemiyle ilişkilidir (De Bontridder ve ark., 2003). Birden çok çıkışı olan devrelerde tek test aynı anda birkaç grubu ayırabilir. Uyarlamalı tanıda sonraki test, bir önceki yanıtın bıraktığı gruba göre seçilir (Tallinn University of Technology, t.y.).</p>
+<p><b></b> Verilog öğretiminde kullanıcıya adım adım rehberlik eden sistemler geliştirilmiştir (Hsieh ve ark., 2025). Bu çalışmanın katkısı, görsel devre düzenleyicisinde her ölçümün hangi adayları elediğini izlenebilir kılmak ve aynı devrelerde iki seçim yönteminin maliyetini karşılaştırmaktır. Öğrencilerle öğrenme deneyi yapılmamıştır.</p>
+<h2>Yöntem</h2>
+<h3>Devreler ve arıza modeli</h3>
+<p><b></b> Kombinasyonel devrede çıkışlar o anda verilen girişlere bağlıdır. Tam toplayıcı iki sayı bitini ve önceki basamaktan gelen eldeyi toplar. İki ve üç bitlik toplayıcılarda bir basamağın elde çıkışı sonraki basamağa bağlanır. Eşitlik karşılaştırıcısı ise iki sayının karşılıklı bitlerinin aynı olup olmadığını sınar.</p>
+<p><b></b> Teşhis aracı en çok 7 tek bitlik giriş, 20 değiştirilebilir kapı ve 40 blok kabul eder. Her deneyde tek bir AND, OR ya da XOR kapısının türü değiştirildi. Kablolar ve diğer kapılar korundu. Karşılaştırıcıdaki NOT kapıları değiştirilmedi. K değiştirilebilir kapı için sağlam durumla birlikte 2K + 1 olasılık oluştu.</p>
+<p><b></b> Atölyede bir örnek ya da açık devrenin kopyası seçilir. Yazılım kopyada gizli bir durum belirler. Kullanıcı önerilen girişleri uygulayabilir veya değerleri değiştirebilir. Benzetici çıkışları hesaplar. Teşhis algoritması gizli kapının kimliğini almadan, uygulanan giriş ve gözlenen çıkışlarla uyumsuz adayları eler. Asıl devre değişmez.</p>
+<h3>Deney düzeni ve ölçüm birimi</h3>
+<p><b></b> Bir ölçüm, bir giriş birleşimi uygulayıp tüm dış çıkışları birlikte okumaktır. Her olasılığın bütün girişlere verdiği sıralı yanıt dizisi çıkarıldı. Dizileri aynı olan olasılıklar tek davranış sınıfında toplandı. Deneyde her olasılık ayrı ayrı gizli durum yapıldı. Böylece arayüzdeki rastgele seçim sonuçları etkilemedi.</p>
+<h3>Tablo 1. Tam taramanın kapsamı</h3>
+<table>
+<tr>
+<th>Devre</th>
+<th>Aday kapı</th>
+<th>Giriş satırı</th>
+<th>Olasılık</th>
+<th>Sınıf</th>
+<th>Devre ve giriş çifti</th>
+</tr>
+<tr>
+<td>Tam toplayıcı</td>
+<td>5</td>
+<td>8</td>
+<td>11</td>
+<td>10</td>
+<td>88</td>
+</tr>
+<tr>
+<td>2 bit toplayıcı</td>
+<td>10</td>
+<td>32</td>
+<td>21</td>
+<td>19</td>
+<td>672</td>
+</tr>
+<tr>
+<td>3 bit toplayıcı</td>
+<td>15</td>
+<td>128</td>
+<td>31</td>
+<td>28</td>
+<td>3.968</td>
+</tr>
+<tr>
+<td>Karşılaştırıcı</td>
+<td>3</td>
+<td>16</td>
+<td>7</td>
+<td>7</td>
+<td>112</td>
+</tr>
+<tr>
+<td>Toplam</td>
+<td>33</td>
+<td>184</td>
+<td>70</td>
+<td>64</td>
+<td>4.840</td>
+</tr>
+</table>
+<h3>Giriş seçimi ve durma koşulu</h3>
+<p><b></b> Her adımda bir girişin puanı, farklı çıkış ürettiği ve henüz ayrılmamış sınıf çiftlerinin sayısıdır. En yüksek puan seçildi. Eşitlikte, girişler devredeki sırayla yazıldığında ikili sayımda önce gelen birleşim kullanıldı. Bu açgözlü kural yalnızca o adımdaki kazancı dikkate alır.</p>
+<p><b></b> Sabit yöntemde sıra deneyden önce oluşturuldu. Her seçimden sonra ayırt edilen çiftler listeden çıkarıldı. Uyarlamalı yöntemde ise gözlenen yanıtla uyuşmayan sınıflar elendi ve kalan çiftler için puanlar yeniden hesaplandı. Her iki yöntemde de tek sınıf kaldığında ölçüm durdu. Ortalama hesaplanırken her sınıfa eşit ağırlık verildi.</p>
+<h3>Doğrulama</h3>
+<p><b></b> Sağlam devreler tüm girişlerde aritmetik toplama veya eşitlik işlemiyle karşılaştırıldı. Her olasılığın üretilen Verilog kodu Icarus Verilog ile derlenip çalıştırıldı (Icarus Verilog, t.y.). Ayrıca devreler blok bağlantılarını okumayan ayrı bir Python programında kapı denklemleriyle kuruldu. Program çıkışları, eşdeğerlik gruplarını, test sırasını ve ölçüm sayılarını yeniden hesapladı.</p>
+<h2>Proje İş-Zaman Çizelgesi</h2>
+<table>
+<tr>
+<th>İş paketi</th>
+<th>Kasım 2026</th>
+<th>Aralık 2026</th>
+</tr>
+<tr>
+<td>Kaynak taraması ve problem tanımı</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>Devre modelleri ve test algoritmaları</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>Icarus Verilog karşılaştırması ve sonuç kontrolü</td>
+<td></td>
+<td>X</td>
+</tr>
+<tr>
+<td>Rapor ve TYBS hazırlığı</td>
+<td></td>
+<td>X</td>
+</tr>
+</table>
+<h2>Bulgular</h2>
+<p><b></b> Benzetici, üretilen Verilog ve ayrı kapı denklemleri 4.840 devre ve giriş çiftinin tamamında aynı çıkışları verdi. Atölyenin önerdiği girişlerle yürütülen 70 denemenin her biri beklenen davranış sınıfında sonlandı.</p>
+<h3>Tablo 2. Bir davranış sınıfını belirlemek için gereken ölçüm sayısı</h3>
+<table>
+<tr>
+<th>Devre</th>
+<th>Sabit en çok</th>
+<th>Uyarlamalı en çok</th>
+<th>Sabit ortalama</th>
+<th>Uyarlamalı ortalama</th>
+</tr>
+<tr>
+<td>Tam toplayıcı</td>
+<td>4</td>
+<td>4</td>
+<td>2,400</td>
+<td>2,400</td>
+</tr>
+<tr>
+<td>2 bit toplayıcı</td>
+<td>5</td>
+<td>3</td>
+<td>2,789</td>
+<td>2,579</td>
+</tr>
+<tr>
+<td>3 bit toplayıcı</td>
+<td>5</td>
+<td>3</td>
+<td>2,750</td>
+<td>2,571</td>
+</tr>
+<tr>
+<td>Karşılaştırıcı</td>
+<td>4</td>
+<td>3</td>
+<td>3,143</td>
+<td>2,857</td>
+</tr>
+</table>
+<h3>Aynı ilk ölçümden iki farklı yol</h3>
+<p><b></b> Tam toplayıcıda girişler A, B, elde girişi ve çıkışlar toplam, elde çıkışı sırasıyla yazıldı. İlk öneri 011 oldu. On sınıfın 45 çiftinden 33’ü bu girişle ayrıldı. 11 yanıtı gözlendiğinde yalnızca son toplam kapısının AND veya OR olması kaldı. Bu iki adayı 001 girişi ayırdı.</p>
+<h3>Tablo 3. Son toplam kapısı XOR yerine AND olduğunda alınan ölçümler</h3>
+<table>
+<tr>
+<th>Adım</th>
+<th>Giriş</th>
+<th>Sağlam</th>
+<th>Gözlenen</th>
+<th>Kalan olasılıklar</th>
+</tr>
+<tr>
+<td>1</td>
+<td>011</td>
+<td>01</td>
+<td>11</td>
+<td>Toplam kapısı AND veya OR</td>
+</tr>
+<tr>
+<td>2</td>
+<td>001</td>
+<td>10</td>
+<td>00</td>
+<td>Toplam kapısı AND</td>
+</tr>
+</table>
+<p><b></b> İlk yanıt 01 olduğunda ise altı olasılık kaldı. Bunların ikisi aynı davranış sınıfındaydı. Algoritma ikinci giriş olarak 110’u önerdi. Sabit sırada ilk yanıt ne olursa olsun ikinci giriş 111 idi.</p>
+<h3>Ölçüm sayısının sınıflara göre dağılımı</h3>
+<p><b></b> Üç bitlik toplayıcıda sabit sıra 28 sınıf için toplam 77, uyarlamalı seçim 72 ölçüm gerektirdi. Altı sınıfta ölçüm sayısı azaldı, 19 sınıfta aynı kaldı, üç sınıfta arttı. Örneğin en düşük basamaktaki ara elde kapısı h0, AND yerine XOR olduğunda sabit sıra iki, uyarlamalı seçim üç ölçüm gerektirdi.</p>
+<h3>Tam arama ile kontrol</h3>
+<p><b></b> Tam toplayıcıda sekiz girişin 256 alt kümesi tarandı. Tüm sınıfları ayıran en küçük sabit küme dört girişten oluştu (001, 010, 011, 110). Olası karar dalları tarandığında en iyi uyarlamalı ağacın en uzun yolu üç ölçüm oldu. Tablo 2’deki açgözlü seçim aynı devrede en çok dört ölçüm kullandı.</p>
+<h2>Sonuç ve Tartışma</h2>
+<p><b></b> Önceki ölçüme göre giriş seçmek, incelenen dört devrenin üçünde hem ortalama hem de en yüksek ölçüm sayısını azalttı. Tam toplayıcıda iki yöntemin ikinci adımları farklı olsa da her sınıf için ölçüm sayıları eşit kaldı. Bu sonuç, giriş sırasının değişmesinin tek başına ölçüm tasarrufu sağlamadığını gösterir.</p>
+<p><b></b> Üç bitlik toplayıcıda en uzun yol beş ölçümden üçe indi. Bu yüzde 40 azalma, en çok ölçüm gerektiren durumu anlatır. Sınıf başına ortalama ise 77/28’den 72/28’e indi. Oransal azalma 5/77, yani yaklaşık yüzde 6,5 oldu. Sınıfların çoğunda ölçüm sayısı değişmediği için iki oran birbirinden farklıdır.</p>
+<h3>Değişen bir kapı neden görünmez kalabilir?</h3>
+<p><b></b> Tam toplayıcının elde çıkışını oluşturan iki ara değer G = A AND B ve H = (A XOR B) AND Cin biçimindedir. G değeri 1 ise A ve B birlikte 1’dir. Bu durumda A XOR B sıfır olur ve H de sıfıra iner. Dolayısıyla G ve H hiçbir girişte aynı anda 1 olamaz.</p>
+<p><b></b> OR ile XOR yalnızca iki giriş de 1 olduğunda farklı sonuç verir. Bu yüzden elde çıkışındaki OR kapısı XOR ile değiştirilse bile tam toplayıcının sekiz giriş satırının hiçbirinde fark görülmez. Aynı durum iki ve üç bitlik toplayıcıların her basamağında ortaya çıktı. Böylece altı değişiklik sağlam devrelerle aynı davranışı verdi. Karşılaştırıcının yedi olasılığı ise birbirinden ayrılabildi.</p>
+<h3>Kapsam ve sınırlılıklar</h3>
+<p><b></b> Deney, bir kapının türünün değiştiği ideal ikili devrelerle sınırlıdır. Gerçek bir karttaki gecikme, kablo kopması ve eş zamanlı arızalar incelenmedi. Ön hesaplama için giriş sayısı n olduğunda her olasılık için 2ⁿ satır gerekir. Ölçüm sayısı, kullanıcıya önerilen denemeleri sayar. Tabloyu hazırlama süresini ve toplam işlem süresini kapsamaz.</p>
+<p><b></b> Örneklerin üçü aynı toplama yapısını paylaşır. Sınıflar eşit ağırlıkla değerlendirildiği için sonuçlar gerçek arızaların görülme sıklığına dayalı bir tahmin sunmaz. Icarus Verilog ve tarayıcı aynı blok tanımını kullanır. Ayrı denklemlerle elde edilen uyum ek bir yazılım kontrolü sağlar. Bu kontroller fiziksel bir devrede yapılan ölçümün yerini tutmaz.</p>
+<h2>Öneriler</h2>
+<p><b></b> Sonraki deneyde farklı yapıdaki devreler aynı kuralla karşılaştırılabilir. Eşit puanlı girişlerin sırası değiştirilerek sonucun seçim sırasına duyarlılığı araştırılabilir. Küçük devrelerde tam arama ile bulunan en kısa ağaçlar, daha hızlı hesaplanan seçim kurallarını değerlendirmek için kullanılabilir.</p>
+<h2>Kaynaklar</h2>
+<p><b></b> Boppana, V., &amp; Fuchs, W. K. (1998). Dynamic fault collapsing and diagnostic test pattern generation for sequential circuits. Proceedings of the 1998 IEEE/ACM International Conference on Computer-Aided Design (ss. 147–154). https://doi.org/10.1109/ICCAD.1998.742865</p>
+<p><b></b> De Bontridder, K. M. J., Halldórsson, B. V., Halldórsson, M. M., Hurkens, C. A. J., Lenstra, J. K., Ravi, R., &amp; Stougie, L. (2003). Approximation algorithms for the test cover problem. Mathematical Programming, 98, 477–491. https://doi.org/10.1007/s10107-003-0414-6</p>
+<p><b></b> Hsieh, P.-C., Fang, T.-L., Jin, S., Wang, Y., Funabiki, N., &amp; Fan, Y.-C. (2025). A Verilog programming learning assistant system focused on basic Verilog with a guided learning method. Future Internet, 17(8), 333. https://doi.org/10.3390/fi17080333</p>
+<p><b></b> Icarus Verilog. (t.y.). Getting started with Icarus Verilog. https://steveicarus.github.io/iverilog/usage/getting_started.html</p>
+<p><b></b> Kohavi, Z., &amp; Berger, I. (1975). Fault diagnosis in combinational tree networks. IEEE Transactions on Computers, C-24(12), 1161–1167. https://doi.org/10.1109/T-C.1975.224159</p>
+<p><b></b> Tallinn University of Technology. (t.y.). Fault diagnosis. https://pld.ttu.ee/diagnostika/theory/faultdiagnosis.html</p>
+<h2>Ekler</h2>
+<h3>Ek 1. Tam toplayıcının ilk ölçümünde sınıfların dağılımı</h3>
+<p><b></b> A = 0, B = 1, Cin = 1 için toplam ve elde çıkışları birlikte okunur. P, A ile B’nin XOR sonucunu, S toplamı, G ve H ara elde değerlerini, C ise son elde çıkışını gösterir. Olasılık sütununda her satırdaki değişiklikler birbirinin alternatifidir.</p>
+<table>
+<tr>
+<th>Çıkış</th>
+<th>Olasılık</th>
+<th>Sınıf</th>
+<th>Gözlemle uyumlu durumlar</th>
+</tr>
+<tr>
+<td>00</td>
+<td>2</td>
+<td>2</td>
+<td>H → XOR veya C → AND</td>
+</tr>
+<tr>
+<td>01</td>
+<td>6</td>
+<td>5</td>
+<td>Sağlam, C → XOR, P → OR, G → OR, G → XOR veya H → OR</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1</td>
+<td>1</td>
+<td>P → AND</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2</td>
+<td>2</td>
+<td>S → AND veya S → OR</td>
+</tr>
+</table>
+<p><b></b> On sınıf için 10 × 9 / 2 = 45 çift vardır. Aynı çıkışı veren gruplarda 1 + 10 + 0 + 1 = 12 çift ayrılmadan kalır. Bu nedenle 011 girişinin puanı 45 − 12 = 33’tür.</p>
 </body></html>
