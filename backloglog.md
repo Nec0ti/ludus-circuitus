@@ -1129,3 +1129,9 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - `raports/tybs/` içindeki PDF, DOCX, HTML, özet ve yükleme notu ile `research/quality/diagnosis*` ölçümleri birlikte incelendi. Aynı 175 kelimelik özet kullanıldı.
 - CSS, Jekyll, 41 birim testi, 65 Chromium testi, Icarus Verilog paketi ve 50/250/500 blok performans deneyi geçti. Teşhis için 70 olasılık ve 4.840 devre/giriş birleşimi kontrol edildi. Yöntem öğrenme etkisini ölçmüyor.
 - Öğrencilerin özgün katkısını ve sonuçları danışmanla doğrulama, beyan ve belge kontrolü ile TYBS gönderimi ekibe ait. Başvuru gönderilmedi.
+
+
+## 2026-12-23 — Standalone quiz sayfasını emekliye ayırma
+
+- Kapsam: quiz sayfasına özgü birim ve E2E testlerini kaldır; Atölye gizlilik akışındaki yerel blueprint depolama, teşhis akışı, EventSource/WebSocket engelleri ve ağ istekleri kontrollerini koru. Yokluk regresyonu `/quiz/`, quiz JS/data varlıklarının 404 olmasını ve navigasyonda bağlantı kalmamasını sınar. README ve kalıcı ölçüm kuralı güncellendi; ders içi alıştırmalar kapsam dışında ve korunur.
+- UI sayfa, script, stil ve gezinme kaldırımı `/root/uifinish` tarafından ayrı yürütülüyor. Bu commit yalnız test ve proje kayıtlarını içerir; entegre test sonucu ana worktree birleşik E2E çalıştırmasından sonra kaydedilecek.

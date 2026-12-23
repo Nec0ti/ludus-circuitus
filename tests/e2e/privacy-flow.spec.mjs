@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { quizForms } from "../../assets/js/quiz-data.mjs";
 
 const keysOf = (value) => Object.keys(value).sort();
 
@@ -91,7 +90,7 @@ function assertBlueprintShape(bp, expectedName) {
   }
 }
 
-test("quiz results stay in page memory while the workbench saves only local blueprints", async ({
+test("workbench diagnosis saves only local blueprints and sends no data", async ({
   page,
   context,
 }, testInfo) => {
@@ -101,12 +100,9 @@ test("quiz results stay in page memory while the workbench saves only local blue
     eventSourceAttempts = [],
     webSocketAttempts = [];
   const allowedStaticPaths = new Set([
-    "/quiz/",
     "/playground/",
     "/assets/css/site.css",
     "/assets/favicon.svg",
-    "/assets/js/quiz.mjs",
-    "/assets/js/quiz-data.mjs",
     "/assets/js/playground.mjs",
     "/assets/js/engine.mjs",
     "/assets/js/project.mjs",
@@ -151,48 +147,6 @@ test("quiz results stay in page memory while the workbench saves only local blue
       await route.close({ code: 1008, reason: "blocked by privacy test" });
     },
   );
-
-  await page.goto("/quiz/");
-  expect(
-    await page
-      .locator("#quiz-form input")
-      .evaluateAll((inputs) => inputs.every((input) => input.type === "radio")),
-  ).toBe(true);
-  await expect(
-    page.locator(
-      "#quiz-form input:not([type=radio]), #quiz-form textarea, #quiz-form select",
-    ),
-  ).toHaveCount(0);
-  for (const question of quizForms.A)
-    await page
-      .locator(
-        `#quiz-questions input[name="${question.id}"][value="${question.answer}"]`,
-      )
-      .check();
-  await page.getByRole("button", { name: "Yanıtlarımı değerlendir" }).click();
-  await expect(page.locator("#quiz-results .quiz-score")).toHaveText(
-    "8/8 doğru · 100/100",
-  );
-  expect(
-    await page.evaluate(() => ({
-      local: localStorage.length,
-      session: sessionStorage.length,
-      cookie: document.cookie,
-    })),
-  ).toEqual({ local: 0, session: 0, cookie: "" });
-  expect(await context.cookies()).toEqual([]);
-  expect(
-    await page.evaluate(async () =>
-      (await indexedDB.databases()).map(({ name }) => name),
-    ),
-  ).toEqual([]);
-
-  await page.reload();
-  await expect(page.locator("#quiz-results")).toBeHidden();
-  await expect(page.locator("#quiz-questions input:checked")).toHaveCount(0);
-  expect(
-    await page.evaluate(() => [localStorage.length, sessionStorage.length]),
-  ).toEqual([0, 0]);
 
   await page.goto("/playground/");
   await page.getByRole("button", { name: "Yeni BP" }).click();
@@ -273,7 +227,7 @@ test("quiz results stay in page memory while the workbench saves only local blue
   const eventSourceBlocked = await page.evaluate(
     () =>
       new Promise((resolve) => {
-        const source = new EventSource("/quiz/");
+        const source = new EventSource("/playground/");
         const timeout = setTimeout(() => {
           source.close();
           resolve(false);
@@ -289,7 +243,7 @@ test("quiz results stay in page memory while the workbench saves only local blue
   expect(eventSourceAttempts).toHaveLength(1);
   expect(eventSourceAttempts[0]).toMatchObject({
     type: "eventsource",
-    path: "/quiz/",
+    path: "/playground/",
   });
 
   const webSocketResult = await page.evaluate(
@@ -307,4 +261,13 @@ test("quiz results stay in page memory while the workbench saves only local blue
   expect(webSocketAttempts).toHaveLength(1);
   expect(webSocketAttempts[0].url).toBe("wss://example.invalid/privacy-probe");
   expect(prohibited).toHaveLength(2);
+});
+
+test("standalone quiz page, scripts, and navigation are retired", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('a[href*="/quiz"]')).toHaveCount(0);
+  for (const path of ["/quiz/", "/assets/js/quiz.mjs", "/assets/js/quiz-data.mjs"]) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(404);
+  }
 });
