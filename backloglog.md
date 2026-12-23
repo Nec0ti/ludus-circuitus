@@ -1108,3 +1108,9 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Doğrulama `npm test` 32/32; `nix shell nixpkgs#iverilog -c npm run test:verilog`; `npm run build:css`; `nix shell nixpkgs#jekyll -c jekyll build` başarılı. `npm run test:e2e` Chromium `libglib-2.0.so.0` eksikliğinden dolayı tüm testleri başlatamadı. Nix Chromium alternatifi 166 MB indirme başlangıcında ilerleme göstermedi, deneme durduruldu. E2E geçer sayılmadı.
 - Ürün uygulama kodu değişmedi; doğrulama kümesi ve rapor planı güncellendi. `research/quality/benchmark-gates.md`, `research/tubitak/2027-2204-a.md`, yeni teknik doğrulama planı, `tests/vector-verilog-oracle.mjs`, `notes.md`, `backlog.md` ve bu günlük değişti. `git diff --check` çalıştırıldı; zorunlu E2E tamamlanamadığı için push yapılmadı.
 - Kanıt `Icarus` ile aynı test vektörlerinde davranış eşleşmesidir. Her olası devre, formal doğrulama, fiziksel FPGA timing/sentez, tüm tarayıcılar veya öğrenci öğrenmesi hakkında sonuç değildir.
+
+## 2026-12-23 — Full-adder teşhis demo önerisi
+
+- Başlangıçtaki algılama deneyi sağlıklı devre sınıfını dahil etmiyordu. Genişletilmiş [`research/examples/adder-pilot.mjs`](research/examples/adder-pilot.mjs) 5 kapıdaki 10 tek-gate substitution ve 8 girdiyi tarar, sağlıklı sınıfı da tanıya dahil eder.
+- Sonuç: `carry OR→XOR` eşdeğer; diğer 9 kusur ve sağlıklı devre dahil 10 ayırt edilebilir sınıf. En küçük sabit tanı vektörleri `001, 010, 011, 110` (4). Adaptif minimax derinliği 3. Örnek iz `p XOR→AND`: `010 → 00`, `001 → 10`, tanı `0:AND`.
+- Doğrulama: Node.js v24 ile script çalıştı ve sonuç assertion'ları geçti. Değişenler: `research/examples/adder-pilot.mjs`, `notes.md`, `backlog.md`, `backloglog.md`. Öneri olarak kaydedildi, ürün/araştırma kararı verilmedi. Commit yerel; push yapılmadı.

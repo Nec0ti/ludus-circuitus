@@ -396,3 +396,9 @@ Kaynak: [`research/tubitak/2027-2204-a.md`](research/tubitak/2027-2204-a.md), ö
 - Hata kataloğu bağlantı/port, bit genişliği/değer, blueprint/adlandırma, modül birleştirme, simülasyon ve dosya/uygulama başlıklarına ayrılır; 19 kodun her birinin bağımsız `/docs/errors/vlxxxx/` sayfası vardır. Ürün harici Verilog compiler veya sentez çalıştırmadığı için bu alanlara sahte hata kodları eklenmez; sinyal adı denetimi kullanıcı-Verilog sözdizimi denetimi değildir.
 - `VL9999` beklenmeyen çalışma zamanı hataları için güvenli genel mesajdır. Bozuk `.bp` JSON'u ham tarayıcı istisnasını konsola yazmaz.
 - Değişiklik uygulandı; doğrulama/PR/deploy durumu [`backlog.md`](backlog.md) ve [`backloglog.md`](backloglog.md) içindeki aynı tarihli kayıtta tutulur.
+
+### 2026-12-23 — Full-adder hata teşhisi demo önerisi
+
+**Durum:** Öneri/pilot; ürün veya araştırma sorusu kararı değil.
+
+Beş kapılı full-adder'da her kapıyı diğer iki AND/OR/XOR türüyle değiştirip 8 giriş vektörünü tarayan tekrar üretilebilir örnek [`research/examples/adder-pilot.mjs`](research/examples/adder-pilot.mjs) içinde. 10 tek-kapı kusurundan carry OR→XOR tüm vektörlerde sağlıklı devreyle aynı davranıyor. Kalan 9 kusur, sağlıklı devre dahil 10 tanı sınıfı oluşturuyor. En küçük sabit teşhis kümesi 4 vektör; adaptif minimax en kötü durumda 3 vektör. Bu, sınırlı demo için adaydır; ürün kapsamı, öğrenme etkisi veya yarışma araştırma sorusu onayı değildir.
