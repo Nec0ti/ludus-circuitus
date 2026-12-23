@@ -333,7 +333,7 @@ export function createDiagnosisSession(bp, faultCases = createFaultCases(bp)) {
             .map((c) => c.id),
         })),
         remainingCaseIds: remaining.map((c) => c.id),
-        solved: uniqueRemaining.length <= 1,
+        solved: uniqueRemaining.length === 1,
         nextInput,
         strategy: "greedy-pair-separation",
       };
