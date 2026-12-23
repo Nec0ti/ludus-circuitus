@@ -416,3 +416,7 @@ Beş kapılı full-adder'da her kapıyı diğer iki AND/OR/XOR türüyle değiş
 - Sınırlar: yalnızca en çok 7 tek bit giriş, 20 AND/OR/XOR adayı, 40 tek bitli desteklenen blok; tek kapı AND/OR/XOR kusurları; tüm ikili girdilerin yazılım simülasyonu. Bu; çoklu arıza, sıralı/modül devreler, gerçek fiziksel arıza teşhisi veya öğrenci öğrenme kazanımı için kanıt değildir.
 - Testler dört örneğin tüm 70 hipotezini replay eder, her bitişte beklenen tam eşdeğerlik sınıfını kontrol eder; dört ölçüm sınırını ve benchmark ortalama/en kötü değerlerini doğrular. Comparator eşitliği ayrıca bağımsız tamsayı karşılaştırmasıyla tüm 16 girişte sınanır. Icarus oracle tüm hipotezlerde 4.840 devre/girdi sonucu karşılaştırır.
 - Rapor bağlamı: [`raports/tybs/rapor-taslagi.pdf`](raports/tybs/rapor-taslagi.pdf). Adaptif tek kapı teşhisi proje odağı olarak onaylandı; teknik rapor taslağı teslim edildi. Ekip incelemesi ve resmî başvuru/izin akışı açıktır.
+
+## 24 Aralık 2026 — Başvuru kimliği ve rapor
+
+Necati, projenin adının Ludus Circuitus, seçilen tematik alanın Oyun ve Oyunlaştırma olduğunu ve raporla iş-zaman çizelgesini incelediğini bildirdi. Ana alan Yazılım. Beyanda resmî şablon örneğindeki gibi ay ve yıl kullanılıyor. Öğrencilerin deneyleri ayrıca tekrarladığı varsayılmadı. Jüri provası başvuru raporundan ayrıldı.

@@ -4,7 +4,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
-- [~] 2026-12-23 — Raporun kaynak ve biçim kontrolü, jüri anlatımı ve bağımsız doğrulama örneği.
+- [x] 2026-12-24 — [Ludus Circuitus raporu](raports/tybs/rapor-taslagi.pdf), [jüri provası](raports/ludus-prova.pdf) ve [64 sınıfın ölçüm izleri](research/quality/siniflar.csv) hazır. Öğrencilerin bağımsız deneyi ve TYBS gönderimi açık.
 - [x] 2026-12-23 — Bağımsız quiz kaldırıldı. Ders içi alıştırmalar ve Atölye gizlilik denetimleri korundu.
 
 - [x] 23 Aralık 2026 — Uyarlanabilir teşhis ve [karşılaştırmalı deney](research/quality/diagnosis.md) tamamlandı. [TYBS rapor taslağı](raports/tybs/rapor-taslagi.pdf) ekip incelemesini bekliyor.

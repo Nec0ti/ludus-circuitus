@@ -1134,3 +1134,9 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 
 - Sayfa, menülerdeki bağlantılar, betikler, veri dosyası ve özel stiller kaldırıldı. Tanıtım sayfası deney sonuçlarına bağlandı. Ders içi alıştırmalar korundu.
 - Eski quiz testlerinin yerine sayfa ve iki betik için 404, menü bağlantıları ve Atölye gizliliği sınandı. CSS ve Jekyll derlemesi, 37 birim testi, 63 tarayıcı testi ve 50/250/500 blok denemeleri geçti. Verilog testleri artık kurulu Icarus aracını doğrudan kullanıyor. Tüm karşılaştırmalar geçti.
+
+## 2026-12-24 — Ludus Circuitus raporu ve jüri provası
+
+- Resmî 2204-A şablonuyla PDF, DOCX, HTML ve 177 kelimelik özet yenilendi. Tema Oyun ve Oyunlaştırma. İç yükleme notu kaldırıldı. Yedi kaynak, ayrı jüri provası ve gerçek katkı beyanı korundu.
+- Deney arşivinden çalıştırılan dokuz test, tam arama, Icarus karşılaştırması ve ayrı Python denklemleri başarılı oldu. 4.840 çıkış vektörü eşleşti. 64 sınıfın yeniden üretilen ölçüm izleri CSV ile aynı. PDF altı sayfa, Times New Roman gömülü. Teslim dosyalarında ad, tema ve özet denetlendi.
+- TYBS kaydı değiştirilmedi. Ekip üyelerinin kendi katkıları ve doğrulama adımları kendilerince beyan edilmelidir.
