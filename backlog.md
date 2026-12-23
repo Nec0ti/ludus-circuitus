@@ -4,6 +4,8 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
+- [~] 2026-12-23 — Standalone quiz sayfası/asset/nav kaldırımı UI worktree’sinde sürüyor. Bu worktree’de quiz özgü testler kaldırıldı; Atölye gizlilik/diagnosis regresyonları ve yokluk kontrolü eklendi; README/kalıcı kapsam metni güncellendi. Birleşik E2E doğrulaması bekliyor; ders içi alıştırmalar korunacak.
+
 - [x] 23 Aralık 2026 — Uyarlanabilir teşhis ve [karşılaştırmalı deney](research/quality/diagnosis.md) tamamlandı. [TYBS rapor taslağı](raports/tybs/rapor-taslagi.pdf) ekip incelemesini bekliyor.
 
 - [x] 2026-12-15 2026–2027 TÜBİTAK 2204-A çağrı, rehber, rapor şablonu ve TYBS kılavuzu ile MEB 2025 izin yönergesi/ekleri ve başvuru kılavuzu resmî kaynaklardan indirilip [`research/tubitak/forms-2026-2027/README.md`](research/tubitak/forms-2026-2027/README.md) içinde etiketlendi. PDF sayfa sayıları ve DOCX arşivi doğrulandı; formlar doldurulmadı. MEB öğrenci başvuru rotası ve MEB etik kurul istisnası teyit edildi; TÜBİTAK rehberinin proje özelindeki etik sınıflandırması açık.
