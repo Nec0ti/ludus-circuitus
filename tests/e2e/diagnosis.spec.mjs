@@ -1,0 +1,26 @@
+import { test, expect } from '@playwright/test';
+
+test('teşhis akışı ölçüm alır ve olasılıkları gösterir', async ({ page }) => {
+  await page.goto('/playground/');
+  await page.getByRole('button', { name: 'Teşhis et' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Gizli hatayı bul' });
+  await expect(dialog).toBeVisible();
+  await page.getByRole('button', { name: 'Gizli hatayı yerleştir' }).click();
+  await expect(page.locator('#fault-count')).toContainText('olasılık kaldı');
+  await page.getByRole('button', { name: 'Devreyi ölç' }).click();
+  await expect(page.locator('#fault-observations')).toContainText('beklenen');
+  await expect(page.locator('#fault-observations')).toContainText('gözlenen');
+  await expect(page.locator('#fault-candidates .fault-candidate').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Teşhis penceresini kapat' }).click();
+  await expect(dialog).not.toBeVisible();
+});
+
+test('dar ekranda teşhis paneli yatay taşmaz', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/playground/');
+  await page.getByRole('button', { name: 'Teşhis et' }).click();
+  const dialog = page.locator('#fault-dialog');
+  await expect(dialog).toBeVisible();
+  const overflow = await dialog.evaluate(el => el.scrollWidth > el.clientWidth);
+  expect(overflow).toBe(false);
+});
