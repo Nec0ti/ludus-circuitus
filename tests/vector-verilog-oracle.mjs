@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { evaluate, generateVerilog, X } from "../assets/js/engine.mjs";
 
-const widths = [1, 2, 7, 31, 32];
+const widths = Array.from({ length: 32 }, (_, index) => index + 1);
 const types = ["and", "nand", "or", "nor", "xor", "xnor", "not", "mux"];
 const nextRandom = (() => {
   let state = 0x5eedc0de;
@@ -112,7 +112,7 @@ try {
         return value === X ? "x" : String(value).toLowerCase();
       });
     });
-    assert.deepEqual(actual, expected, `widths 1,2,7,31,32; gate vectors at row ${index}`);
+    assert.deepEqual(actual, expected, `widths 1-32; gate vectors at row ${index}`);
   }
 
   const regBench = [
@@ -143,7 +143,7 @@ try {
     K: widths.map((width) => "1".repeat(width)).join("|"),
     A: widths.map((width) => "0".repeat(width)).join("|")
   });
-  console.log(`Icarus Verilog: 1/2/7/31/32-bit kapı oracle'ı (${48 * widths.length * types.length} sonuç), X-select MUX ve eşzamanlı yazmaç/reset eşleşti.`);
+  console.log(`Icarus Verilog: 1-32-bit kapı oracle'ı (${48 * widths.length * types.length} kapı/vektör karşılaştırması), 32 genişlikte yazmaç başlangıç/sıfırlama/tik/tutma durumları eşleşti.`);
 } finally {
   await rm(dir, { recursive: true, force: true });
 }

@@ -5,6 +5,7 @@ Bu klasör, Ludus Circuitus'un ürün ve TÜBİTAK araştırma kararlarını day
 ## Dizilim
 
 - [`tubitak/2027-2204-a.md`](tubitak/2027-2204-a.md): 2026–2027 lise yarışma çağrısı, kurallar, araştırma tasarımı ve zaman riski.
+- [`tubitak/forms-2026-2027/README.md`](tubitak/forms-2026-2027/README.md): öğretmen görüşmesi ve başvuru hazırlığı için resmî boş TÜBİTAK/MEB belgeleri, kullanım amacı ve etik başvuru ayrımı.
 - [`tubitak/evaluation-alignment-2027.md`](tubitak/evaluation-alignment-2027.md): güncel kriter ağırlıkları, Ludus kanıtları, açık araştırma/etik işleri ve kaynakların tarih durumu.
 - [`tubitak/project-mastery-rehearsal.md`](tubitak/project-mastery-rehearsal.md): teknik akış, testlerin sınırları ve dürüst katkı anlatımı için öğrencilerin kendi başlarına dolduracağı prova kartı.
 - [`references/index.md`](references/index.md): Unreal Blueprint, Unity, Verilog/HDL ve FPGA donanım modeli kaynak haritası.

@@ -4,6 +4,10 @@ Bu dosya proje hakkında paylaşılan bilgilerin düzenlendiği çalışma belle
 
 > Güncel kararlar dosyanın başındaki son tarihli proje yönünde yer alır. Aşağıdaki tarihli notlar, yazıldıkları gündeki karar ve uygulama durumunun tarihçesidir; sonraki kayıtlar önceki teknik kapsamı değiştirebilir.
 
+## 23 Aralık 2026 — Araştırma odağı
+
+Necati bağımsız quiz sayfasını kaldırma kararı aldı. Ders içi alıştırmalar kaldı. Güncel başvuru dört devrede sabit ve uyarlanabilir ölçüm sırasını karşılaştırıyor. Önceki katılımcı çalışması planları tarihsel kayıttır.
+
 ## Proje fikri
 
 **Çalışma tanımı:** Ludus Circuitus, Verilog öğrenmeye görsel bloklarla başlanan; kullanıcının oluşturduğu blueprint'i gerçek Verilog kodu ve devre davranışıyla yan yana gösteren açık kaynaklı bir eğitim projesidir. Unreal Engine Blueprint fikri, çok modüllü proje kurma deneyimine ilham veriyor.
@@ -304,6 +308,76 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 - TTKB'nin güncel SSS'si hâlâ 26.06.2025 yönergesini ve MEB izin sistemini gösteriyor. Ayrı izin sayfası 27.03.2026 güncelleme tarihi taşısa da gövdesinden yeni kural okunamadı; SSS'deki detay kısa bağlantısı erişimde 404 verdi. Bu kaynak sınırlılığı yeni izin kuralı olmadığı anlamına gelmez.
 - Bu tazelik gözlemi ürün kararı değildir. Öğrenci/ekip uygunluğu, örneklem, okul/MEB izni, quiz'in etik sınıflandırması, onam ve katılımcı/veri toplama kararı danışman, okul ve yetkili mercilerle açık kalır. Ayrıntı: [`raports/2204-official-materials-freshness-2026-12-02.md`](raports/2204-official-materials-freshness-2026-12-02.md).
 
+### 2026-12-15 — 2204-A başvuru takvimi taslağı
+
+**Durum:** Kullanıcının önerdiği tarihlere göre çalışma taslağıdır; danışman, okul, MEB veya etik kurul onayı değildir.
+
+| Tarih | Plan | Koşul / not |
+|---|---|---|
+| 16 Aralık Çarşamba | Öğretmenle görüş; danışmanlığı, okul yönetiminin katılımını, araştırma sorusunu ve MEB/etik izin yolunu netleştir. | İzin/etik sınıflandırması ilk görüşmede sorulmalı. |
+| 17–18 Aralık Perşembe–Cuma | Araştırma protokolünü, ölçüm aracını, gönüllü bilgilendirmesini, veli onamını ve veri saklama/imha planını tamamla; MEB dosyası hazır olur olmaz gönder. | İzin başvurusunu mümkün olan en erken tarihte yapmak gerekiyor. |
+| 19–21 Aralık Cumartesi–Pazartesi | Eksik belge ve okul imzaları için yedek süre. | Başvuruyu 21 Aralık'ta yapmak, tek il için belirtilen en fazla 15 günlük MEB değerlendirme süresini 4 Ocak sonrasına taşıyabilir. |
+| 22 Aralık Salı | Gönüllüleri bilgilendir ve katılım/veli formlarını dağıt. | Yalnız okul/MEB izin süreci bu aşamada bunu onayladıysa. İzin çıkmadan katılımcı çalışmasını başlatma. |
+| 24–25 Aralık Perşembe–Cuma | Planlanan kısa eğitim ve ölçüm oturumları. | Yazılı MEB izni, gerekiyorsa etik izin ve gerekli veli/öğrenci onamları tamamlanmış olmalı. Aksi durumda oturum ertelenir. |
+| 28–31 Aralık Pazartesi–Perşembe | Puanlama, analiz, sınırlılıkların yazılması ve raporun son hâli. | Yalnız geçerli izinle toplanmış veriyi kullan; kişiyi belirleyebilecek ham veriyi yayımlama. |
+| 1 Ocak Cuma | Resmî tatil. | Son teslim işi bu güne bırakılmayacak. |
+| 2–3 Ocak Cumartesi–Pazar | TYBS bilgileri, ekler ve rapor için son kontrol. | İç hedef, 3 Ocak akşamı başvuruyu bitirmek. |
+| 4 Ocak Pazartesi | Son başvuru. | TYBS 17.30'da kapanır. |
+
+**Takvim riski:** TTKB'nin güncel SSS'si tek ili kapsayan MEB araştırma izin başvurularının en fazla 15 gün içinde değerlendirildiğini söylüyor. Bu süre garanti hızlı sonuç anlamına gelmez. Evrakların ancak 21 Aralık'ta gönderilmesi hâlinde izin ve dolayısıyla 24–25 Aralık oturumları garanti edilemez; 15 günlük üst süre 4 Ocak sonrasına sarkar. Öğrenci verisi toplamadan önce okul/MEB izni ve gerekli etik karar netleştirilecek. Başvuru tarih aralığı ve son gün saati [2204-A çağrı sayfasında](https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi), MEB değerlendirme süresi [TTKB SSS'sinde](https://ttkb.meb.gov.tr/www/sss.php?DIL=tr) kayıtlıdır.
+
+### 2026-12-15 — Gönüllü eğitim oturumu önerisi
+
+**Durum:** Danışman/alan öğretmeni değerlendirmesine açık yöntem önerisi; kullanıcı veya okul tarafından onaylanmış uygulama protokolü değil. Öğrenci katılımcılarla uygulanması için gerekli izin ve onamlar tamamlanmalıdır.
+
+- Önerilen toplam süre yaklaşık 65 dakika: 3 dk açılış, 10 dk ön-test, 35 dk öğretim, 10 dk son-test ve 5 dk ayrı kullanılabilirlik geri bildirimi.
+- Öğretim akışı, ana kazanım olan bağımsız paralel yolları merkeze alır. Önce 0/1 sinyali ve AND/XOR, sonra ortak A/B girişlerinden beslenen XOR toplam ve AND taşıma yollarının dört giriş durumunda tahmini, blueprint ile `assign` satırlarının eşlemesi, son olarak kısa D-yazmaç-clock gösterimi gelir. Oynat animasyonu ile clock için Tek tik davranışı açıkça ayrılır.
+- Karşılaştırma kararı verilirse yaklaşık 20 gönüllü iki koşula bölünebilir; Ludus ve aynı süreli basılı devre/çalışma kâğıdı akışında içerik, yönerge ve görevler eşit tutulur. Örneklem küçük olduğundan sonuç pilot düzeyinde yorumlanır. Tek grup seçilirse ön-test/son-test artışı Ludus'a nedensel olarak atfedilmez.
+- Sitedeki mevcut `/quiz/` doğru yanıtı ve açıklamayı gösterdiğinden ön/son ölçümde kullanılmamalıdır. Ayrı geri bildirimsiz ölçüm formu gerekir; A/B taslakları danışman incelemesi ve eşdeğerlik kanıtı bekler. Tam sıra ve yöntem [`research/measurement/learning-study.md`](research/measurement/learning-study.md) içinde.
+
+### 2026-12-15 — Öğretmen görüşmesi için resmî başvuru belgeleri
+
+**Durum:** TÜBİTAK ve TTKB'nin yayımladığı boş belgeler indirildi; bu kayıt başvuru/izin/onam onayı değildir. Dosya listesi ve kısa kullanım rehberi [`research/tubitak/forms-2026-2027/README.md`](research/tubitak/forms-2026-2027/README.md) içinde.
+
+- TÜBİTAK 2026–2027 çağrı duyurusu, 2027 proje rehberi, DOCX proje yazma şablonu ve 2026–2027 TYBS başvuru kılavuzu `research/tubitak/forms-2026-2027/` içine kaydedildi.
+- MEB 2025 araştırma izni yönergesi/ekleri ve başvuru/değerlendirme kılavuzu aynı klasöre kaydedildi. MEB başvurusu çevrim içi `arastirmaizinleri.meb.gov.tr` üzerinden yapılır; indirilen yönerge PDF'si başvuru formu değildir.
+- TTKB kılavuzuna göre zorunlu eğitim öğrencilerinin 2204-A proje başvurusu danışman aracılığıyla yürür; araştırma/proje bilgileri, danışmanın imzaladığı taahhütname, gönüllü bilgilendirme/onamı, veri toplama aracı ve öğrenci örneklemi varsa veli onamı istenir. Aynı MEB başvuru yolunda etik kurul belgesi istenmediği yazılıdır.
+- Ayrı açık soru: 2027 TÜBİTAK Proje Rehberi'nin insan katılımcılı araştırmalar için yazdığı etik koşul bu quiz/öğrenme ölçümüne nasıl uygulanır? Danışman/ilgili TÜBİTAK birimiyle teyit edilmeli. MEB kılavuzundaki istisna TÜBİTAK şartını kendiliğinden çözmez.
+- MEB rehberi veri toplama aracında katılımcı ad-soyad gibi kimlik bilgilerinin istenmemesini söyler. Yaş/sınıf alanlarının gerekliliği, veriden onam formlarının ayrılması ve veri sorumlusu/KVKK metni hâlâ danışmanla netleştirilecek.
+- PDF'ler `pdfinfo` ile sayfa sayısı bakımından; DOCX `unzip -t` ile bütünlük bakımından kontrol edildi. İçerikler değiştirilmedi, doldurulmadı veya sisteme yüklenmedi.
+
+### 2026-12-23 — Katılımcı eğitimi olmadan başvuru seçeneği
+
+**Durum:** Danışmanla değerlendirilmesi gereken kapsam alternatifi. Öğrenci eğitimi veya öğrenme ölçümü yapılacağı kararı değildir.
+
+- 2027 Proje Rehberi §3.2, yeni yazılım/ürün geliştirmede mühendislik tasarım sürecine izin verir ve prototip test/iyileştirme adımlarını tarif eder. Katılımcı eğitimi bütün projeler için evrensel bir başvuru koşulu olarak sayılmıyor.
+- §3.6.12 yazılım projesinde yöntem, ilgili çalışmalar, uygun veri/analiz, bulgu, özgün değer ve tamamlanmış rapor bekliyor. Çağrı da fikir aşamasındaki veya devam eden projeyle başvuru kabul etmiyor.
+- Eğitim oturumu yapılmazsa önerilen soru, aynı blueprint'ten üretilen Verilog ile tarayıcı simülatörünün seçilmiş kapı, genişlik, clock/reset ve modül testlerinde tutarlılığıdır. Öğrenme artışı, kullanılabilirlik veya öğrenci başarısı iddiası bu verilerden çıkarılamaz.
+- İlk değerlendirme anında oracle'lar yeniden çalıştırılmamıştı. Daha sonra 23 Aralık'ta kapsam 1–32 bit aralığındaki tüm genişliklere genişletildi ve 12.288 kapı/vektör sonucu Icarus ile eşleşti. Güncel sonuçlar [`research/tubitak/technical-validation-plan-2026-12-23.md`](research/tubitak/technical-validation-plan-2026-12-23.md) içinde.
+- MEB ve etik izin gerekliliği, öğrenci katılımcı çalışması çıkarılırsa gerçek yeni kapsam üzerinden danışmanla yeniden kontrol edilmeli. Danışman onayı ve araştırma sorusu kesinleşmedi.
+- Bir önceki sohbet taslağındaki “pilot değerlendirilecektir” ifadeleri gelecekte yapılacak katılımcı çalışmasını anlatıyordu. Bu çalışma yapılmazsa o özet son başvuru metni olarak kullanılmamalı; gerçek teknik yöntem ve elde edilmiş bulgularla yeniden yazılmalı.
+
+Kaynak: [`research/tubitak/2027-2204-a.md`](research/tubitak/2027-2204-a.md), özellikle §3.2 ve §3.6.12 bağlantılarına yer veren 23 Aralık kaydı.
+
+### 2026-12-23 — Başvuru evraklarının imzalanması
+
+**Kullanıcı bildirimi:** Ekip belgelerin çıktısını alıp imzaladı. Hangi formların tamamlandığı ve MEB Araştırma Uygulama İzinleri sisteminde başvurunun gönderilip gönderilmediği henüz teyit edilmedi. İmzalı başvuru evrakı, sistemden alınmış onaylı MEB Araştırma Uygulama İzin Belgesi olarak kabul edilmemeli.
+
+- Öğrencilerle quiz/eğitim veya başka bir veri toplama uygulanacaksa, MEB izin sürecinin sonucu ve TÜBİTAK rehberinin proje özelindeki etik koşulu ayrıca doğrulanmalı. İzin/onam belgeleri alınmışsa bunun raporda belirtildiği, 18 yaş altı katılımcılar için veli onamı bulunduğu ve imzalı evrakın saklandığı kontrol edilmeli.
+- Katılımcısız teknik doğrulama kapsamına geçilirse MEB izin gerekliliği o son kapsama göre danışmanla tekrar teyit edilmeli.
+- TYBS başvurusu, ARBİS güncelliği, rapor PDF'si, portal özeti, yapay zekâ kullanım beyanı ve son başvuru onayı bu bildirim kapsamında henüz doğrulanmış değil.
+- Güncel resmî kaynaklar: [2204-A çağrı sayfası](https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi), [2027 Proje Rehberi](https://tubitak.gov.tr/sites/default/files/2026-10/2204A_proje_rehberi_2027.pdf), [TTKB MEB araştırma izni kılavuzu](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf).
+
+### 2026-12-23 — Katılımcısız teknik rapor yönü
+
+**Kullanıcı yönlendirmesi:** Öğrencilere eğitim verip quiz/ön-son ölçümü yapma planı zaman kısıtı nedeniyle bırakıldı. Kullanıcı mevcut projeyi küçük ve anlamlı bir teknik güncellemeyle iyileştirip güçlü raporla başvurma seçeneğini önerdi. Bu notta katılımcısız teknik doğrulama çalışma yönü olarak ele alınıyor; son araştırma sorusu ve başvuru kapsamı danışman onayından geçmedi.
+
+- Önerilen araştırma sorusu, aynı `.bp` tasarımından çalışan tarayıcı benzetimi ile üretilen Verilog'un 1–32 bit aralığındaki seçilmiş kombinasyonel, sıralı ve hiyerarşik testlerde aynı sonuçları verip vermediğidir.
+- Kapı oracle'ı beş seçili genişlikten 1–32 aralığındaki tüm genişliklere genişletildi. 48 vektör × 8 kapı türü × 32 genişlikte Icarus ile JavaScript evaluator karşılaştırması 12.288/12.288 geçti. Yazmaç kontrolü her genişlikte altı durum noktasını sınadı; 12 sabit tohumlu 40 kapılı devrede 252 skaler çıktı karşılaştırması ve modül/clock testleri de geçti.
+- `npm test` 32/32; Icarus oracle kümesi; CSS derlemesi ve Jekyll sitesi geçti. Tam Playwright E2E bu makinede `libglib-2.0.so.0` eksikliğinden başlatılamadı. Nix Chromium ile deneme indirme aşamasında ilerlemedi ve durduruldu; E2E sonucu geçer sayılmadı.
+- Bu doğrulama formal eşdeğerlik, tüm olası devre/giriş durumlarının kapsamı, fiziksel FPGA/sentez/timing veya öğrenme etkisi kanıtlamaz. Araç doğruluğuyla öğrenci başarısı iddiası kurulamaz.
+- Yöntem ve rapor iskeleti [`research/tubitak/technical-validation-plan-2026-12-23.md`](research/tubitak/technical-validation-plan-2026-12-23.md) içinde. Sonuçlar rapora alınırken yeniden çalıştırılmalı ve ekip tarafından açıklanabilmelidir.
+
 ### 2026-11-24 — Yakın Verilog araçlarında canlı görev gözlemi
 
 - HDLBoard'un canlı tarayıcı arayüzünde Verilog yarım-toplayıcı, sanal kartın SW girişleri ve LED çıkışlarıyla çalıştırıldı; dört ikili vektörün XOR/AND sonuçları doğru izlendi. Bu arayüz kod + kart simülatörüdür; kapı şeması düzenleyicisi değildir.
@@ -326,3 +400,19 @@ Sürekli tümleşim (CI) ve push engeli bu taslaklar kararlaştırıldıktan son
 - Hata kataloğu bağlantı/port, bit genişliği/değer, blueprint/adlandırma, modül birleştirme, simülasyon ve dosya/uygulama başlıklarına ayrılır; 19 kodun her birinin bağımsız `/docs/errors/vlxxxx/` sayfası vardır. Ürün harici Verilog compiler veya sentez çalıştırmadığı için bu alanlara sahte hata kodları eklenmez; sinyal adı denetimi kullanıcı-Verilog sözdizimi denetimi değildir.
 - `VL9999` beklenmeyen çalışma zamanı hataları için güvenli genel mesajdır. Bozuk `.bp` JSON'u ham tarayıcı istisnasını konsola yazmaz.
 - Değişiklik uygulandı; doğrulama/PR/deploy durumu [`backlog.md`](backlog.md) ve [`backloglog.md`](backloglog.md) içindeki aynı tarihli kayıtta tutulur.
+
+### 2026-12-23 — Adaptif tek kapı teşhisi odağı
+
+**Durum:** Kullanıcı adaptif teşhisi proje odağı olarak onayladı. Teknik rapor taslağı teslim edildi; ekip incelemesi, danışman kapsam onayı ve resmî başvuru adımları açık.
+
+Beş kapılı full-adder'da her kapıyı diğer iki AND/OR/XOR türüyle değiştirip 8 giriş vektörünü tarayan tekrar üretilebilir örnek [`research/examples/adder-pilot.mjs`](research/examples/adder-pilot.mjs) içinde. 10 tek-kapı kusurundan carry OR→XOR tüm vektörlerde sağlıklı devreyle aynı davranıyor. Kalan 9 kusur, sağlıklı devre dahil 10 tanı sınıfı oluşturuyor. En küçük sabit teşhis kümesi 4 vektör; adaptif minimax en kötü durumda 3 vektör. Bu pilot, kullanıcının onayladığı adaptif tek kapı teşhisi odağının başlangıç örneğidir. Ölçümler öğrenci öğrenme etkisi kanıtı değildir; resmî başvuru ve ekip incelemesi tamamlanmamıştır.
+
+### 2026-12-23 — Tek kapı arızası tanı motoru ölçümü
+
+- `assets/js/diagnosis.mjs`, dört eğitim örneğinde sağlıklı devreyi ve her AND/OR/XOR kapısının diğer iki türle tek tek değiştirilmesini hipotez olarak tarar. Tam tarama 70 hipotezdir (11 + 21 + 31 + 7); giriş uzayları 8, 32, 128 ve 16 vektördür.
+- Eşdeğerlik sınıfları sırasıyla 10, 19, 28 ve 7. Sağlıklı devreyle ayırt edilemeyen bozukluklar: tam toplayıcıda `carry OR→XOR`; ripple-2'de `c0 OR→XOR` ve `cout OR→XOR`; ripple-3'te `c0`, `c1`, `cout OR→XOR`. 2 bit karşılaştırıcıdaki yedi hipotez ayrı sınıflardır.
+- Sabit greedy stratejinin (çiftlerin en çoğunu ayıran vektör; eşitlikte ilk enumerate edilen) en kötü/ortalama sorgu derinliği devre sırasıyla 4/2.4, 5/2.7895, 5/2.75 ve 4/3.1429. Gözleme göre yeniden seçim yapan greedy stratejide 4/2.4, 3/2.5789, 3/2.5714 ve 3/2.8571. Ortalamalar ayırt edilebilir sınıflara eşit ağırlık verir. Veriler `research/quality/diagnosis-results.json` ve `.csv` içinde.
+- `createDiagnosisSession` her oturumda hipotez/girdi davranış tablosunu bir defa kurar. Tanı anahtarları giriş ve çıkış nesnelerinin anahtar sırasından bağımsızdır. Bağlantısız blok ve desteklenmeyen modül türü reddedilir; boş kalan hipotez kümesi çözülmüş gösterilmez.
+- Sınırlar: yalnızca en çok 7 tek bit giriş, 20 AND/OR/XOR adayı, 40 tek bitli desteklenen blok; tek kapı AND/OR/XOR kusurları; tüm ikili girdilerin yazılım simülasyonu. Bu; çoklu arıza, sıralı/modül devreler, gerçek fiziksel arıza teşhisi veya öğrenci öğrenme kazanımı için kanıt değildir.
+- Testler dört örneğin tüm 70 hipotezini replay eder, her bitişte beklenen tam eşdeğerlik sınıfını kontrol eder; dört ölçüm sınırını ve benchmark ortalama/en kötü değerlerini doğrular. Comparator eşitliği ayrıca bağımsız tamsayı karşılaştırmasıyla tüm 16 girişte sınanır. Icarus oracle tüm hipotezlerde 4.840 devre/girdi sonucu karşılaştırır.
+- Rapor bağlamı: [`raports/tybs/rapor-taslagi.pdf`](raports/tybs/rapor-taslagi.pdf). Adaptif tek kapı teşhisi proje odağı olarak onaylandı; teknik rapor taslağı teslim edildi. Ekip incelemesi ve resmî başvuru/izin akışı açıktır.

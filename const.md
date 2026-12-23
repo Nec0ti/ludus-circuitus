@@ -14,7 +14,7 @@ Bu dosya kalıcı ürün ve çalışma kurallarını tutar. Bu kurallar Necati'n
 - RISC-V bu projede işlemci veya assembly kapsamı kararı değildir; yalnızca örnek olarak anılmıştır. Öğretim amacı doğrultusunda temel dijital mantık/Verilog blokları geliştirilecek, tam CPU/ISA veya assembly ortamı eklenmeyecektir.
 - İçerik ve etkileşimler ortaokul düzeyindeki bir başlangıç öğrencisinin de takip edebileceği sadelikte tasarlanmalıdır. Arayüzde onluk değerlerle çalışmak uygundur; donanımın ikili mantıkla çalıştığı saklanmamalı, ikilik gösterim gerektiğinde sade bir köprüyle açıklanmalıdır.
 - İlk ürün web tarayıcısında çalışır; masaüstü uygulaması ve fiziksel FPGA kartına yükleme MVP kapsamı dışındadır. Tarayıcıda benzetim ve Verilog çıktısı yeterlidir.
-- Öğrenme kazanımı bir quiz/test ile ölçülebilir olacak şekilde kurulmalıdır. Ölçülmemiş bir etki iddiası sonuç gibi sunulmaz.
+- Ders içi alıştırmalar öğrenmeyi destekleyebilir; ölçüm aracı ve uygun veri olmadan öğrenme kazanımı kanıtlandı diye sunulmaz. Ölçülmemiş bir etki iddiası sonuç gibi sunulmaz.
 
 ## Blueprint ve Devre Atölyesi modeli
 

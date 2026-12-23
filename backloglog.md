@@ -2,6 +2,20 @@
 
 Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontrollerin yapıldığını ve açık kalanları yaz.
 
+## 2026-12-15 — Öğrenci eğitim oturumu taslağı
+
+- Mevcut altı ders ve ölçüm/quiz taslakları incelendi. Yaklaşık 65 dakikalık öneri `research/measurement/learning-study.md` içine eklendi. Paralel mantık yolları ana bölüm; sinyal ve kapılar ön bilgi, Verilog eşlemesi ve yazmaç kısa ikincil içerik olarak sıralandı.
+- Öneri yaklaşık 20 katılımcı için Ludus ve aynı içerik/süreyle basılı çalışma karşılaştırmasını koruyor; eşit koşul, küçük örneklemin pilot niteliği ve tek grup ön-son testinin nedensel sınırı kaydedildi.
+- Sitedeki `/quiz/` araştırma ön/son testi için kullanılmıyor, çünkü yanıt sonunda çözüm geri bildirimi veriyor. Ayrı geri bildirimsiz test, A/B form incelemesi ve danışman onayı açık kaldı. MEB/etik izin ve onamlar olmadan uygulama yok.
+- `notes.md`, `backlog.md`, `research/measurement/learning-study.md` ve `backloglog.md` güncellendi. `git diff --check` başarılı; uygulama kodu/testleri değişmedi. `research/` Jekyll çıktısında dışlandığı için site derlemesi bu içerikten etkilenmiyor.
+
+## 2026-12-15 — 2204-A çalışma takvimi taslağı
+
+- Kullanıcının önerdiği akış, kesinleşmemiş bir proje takvimi olarak `notes.md` içine işlendi: 16 Aralık öğretmen görüşmesi; belgeleri 21 Aralık'a kadar tamamlama; izinler uygunsa 22 Aralık gönüllü bilgilendirmesi; onay ve onamlar çıkmışsa 24–25 Aralık oturumları; 28–31 Aralık analiz/rapor; 3 Ocak iç kontrol; 4 Ocak 17.30 son başvuru.
+- Kritik bağımlılık açıkça işaretlendi. TTKB SSS tek il için MEB izin değerlendirmesinin en fazla 15 gün sürebileceğini söylüyor. Bu nedenle 21 Aralık başvurusu 4 Ocak'a kadar sonuçlanmayabilir. Yazılı izin ve gerekli etik karar/onamlar olmadan gönüllü çağrısı veya öğrenci uygulaması yapılmayacak.
+- `backlog.md` içindeki danışman, ölçüm aracı, izin ve veri koruma işleri açık kaldı; herhangi bir izin başvurusu yapılmış gibi işaretlenmedi.
+- Değişen dosyalar yalnız `notes.md`, `backlog.md` ve `backloglog.md`. `git diff --check` başarılı. Uygulama testi gerekmiyor; ürün kodu ve veri akışı değişmedi.
+
 ## 2026-12-02 — Kullanıcıya görünen Türkçe metin denetimi
 
 - Tanıtım, docs, quiz, hata sayfaları ve Atölye etiket/ARIA/tooltip/toast metinlerinde kazara kalmış İngilizce terimler tarandı. Hata kataloğu açıklamasındaki `compiler` sözcüğü, aynı paragrafta zaten tanımlanan Verilog derleyicisine yönelik anlatımda tek başına İngilizce kalıyordu; cümle `bu işlemlere ait hata kodları` şeklinde açıklandı. `Delete` klavye tuşu adı ve HDL/Verilog terimleri değiştirilmedi.
@@ -1061,3 +1075,62 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 
 - PR #112–#113 sonrası ana dal `868a441fb22e08b3ae3db342baec6dee3eff88b6` üzerine PR #111 rebase ediliyor; conflict çözümünde #110, #112 ve #113 backlog/log kayıtları korunuyor.
 - Öğrenme iddiası denetimi raporu ve içerik değişmez. Bu rebase sonrası `git diff --check`, PR body'de doğru base/head ve exact-head CI yeniden doğrulanacak. PR açık ve merge edilmeden incelemeye bırakılacak.
+## 2026-12-15 — TÜBİTAK/MEB boş belge paketi
+
+- 2026–2027 TÜBİTAK 2204-A çağrısı, 2027 proje rehberi, DOCX proje yazım şablonu ve doğru dönem TYBS kılavuzu resmî TÜBİTAK bağlantılarından indirildi. MEB 2025 araştırma izni yönergesi/ekleri ile başvuru kılavuzu TTKB resmî bağlantılarından indirildi.
+- `research/tubitak/forms-2026-2027/README.md` öğretmen görüşmesinde gereken ekleri, başvuru portalını, dosya kaynaklarını ve açık etik/KVKK sorularını etiketliyor. MEB dosyasındaki formlar birleşik yönerge PDF'sinin sonunda; MEB başvurusu çevrim içi.
+- Resmî TTKB kılavuzunda zorunlu eğitim öğrencileri adına danışmanın başvurduğu ve bu öğrenci başvuru yolunda etik kurul belgesinin istenmediği doğrulandı. Bu yalnızca MEB başvuru şartıdır; TÜBİTAK rehberindeki insan katılımcılı çalışma hükmünün bu araştırmaya uygulanması danışmanla açık kalıyor.
+- Doğrulama: `pdfinfo` ile beş PDF'nin sayfa sayıları (MEB 22/13, TÜBİTAK 17/110/13) ve A4 boyutları kontrol edildi; `unzip -t` ile DOCX bütünlüğü geçti. `pdftotext` mevcut ortamda kurulu değil; PDF metin çıkarımı denenmedi. Hiçbir belge doldurulmadı/gönderilmedi, katılımcı verisi kullanılmadı.
+- Değişenler: `research/tubitak/forms-2026-2027/README.md`, altı resmî belge dosyası, `notes.md`, `backlog.md`, `backloglog.md`. Kaynaklar/özet: [`2027-2204-a.md`](research/tubitak/2027-2204-a.md), [TTKB başvuru kılavuzu](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf), [TTKB yönerge ve ekleri](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/10132655_arastirmauygulamaizinleriyonergesiveekleri.pdf).
+
+## 2026-12-23 — Öğrenci eğitimi olmadan yazılım projesi seçeneği
+
+- TÜBİTAK 2027 Proje Rehberi §§3.2 ve 3.6.12 ile 2026–2027 çağrı sayfası tekrar kontrol edildi. Rehber yeni yazılım/ürün için mühendislik tasarım sürecini ve prototip test/iyileştirmeyi tarif ediyor. Öğrenci eğitim oturumu tüm projeler için evrensel koşul olarak sayılmıyor. Yazılım projesi için yöntem, uygun veri/analiz, ilgili çalışmalar, özgün değer ve bulgular bekleniyor. Çağrı tamamlanmış çalışma istiyor.
+- Ludus için olası alternatif, öğrenme etkisi sorusunu seçilmiş blueprint/Verilog/simülatör tutarlılığını ölçen teknik tasarım sorusuna çevirmek. Mevcut depodaki oracle kapsamı 1/2/7/31/32 bit genişliklerde 1.920 vektör/çıkış karşılaştırmasını, 12 seeded 40 kapılı devrede 252 skaler karşılaştırmayı ve register/clock/reset/hiyerarşi izlerini içeriyor. Bu görüşmede testler yeniden çalıştırılmadı.
+- Kapsam danışman tarafından onaylanmadı. Teknik testlerden öğrenci öğrenme sonucu çıkarılamaz. Katılımcı çalışması çıkarılırsa MEB/etik izin uygunluğu gerçek kapsam üzerinden tekrar incelenmelidir. Önceki sohbet özeti gelecekte yapılacak pilotu anlattığından, katılımcı çalışması yapılmazsa son başvuru sürümüne alınmamalıdır.
+- Değişenler: `research/tubitak/2027-2204-a.md`, `notes.md`, `backlog.md`, `backloglog.md`. Doğrulama kaynak ve repo belgelerinin incelenmesi ile `git diff --check` kapsamındadır. Uygulama testleri ve benchmarklar çalıştırılmadı.
+- Resmî kaynaklar: [2027 Proje Rehberi §§3.2 ve 3.6.12](https://tubitak.gov.tr/sites/default/files/2026-10/2204A_proje_rehberi_2027.pdf), [2204-A çağrı sayfası](https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi).
+
+## 2026-12-23 — İmzalı belgelerden TYBS teslimine kalan adımlar
+
+- Kullanıcı, ekip belgeleri yazdırıp imzaladığını bildirdi. Hangi evrakların imzalandığı, MEB portal başvurusunun gönderilip gönderilmediği ve izin kararının çıkıp çıkmadığı teyit edilmedi.
+- Güncel TÜBİTAK çağrısına göre MEB paydaşlarını hedefleyen araştırmada portal başvurusu sonucu alınan MEB Araştırma Uygulama İzin Belgesi PDF olarak TYBS'ye yüklenmelidir. Katılımcı öğrenciler için imzalı gönüllü katılım formu ve 18 yaş altı öğrenciler için veli onamı alınmalı, bu bilgi rapora yazılmalı, formlar talep hâlinde sunulmak üzere saklanmalıdır.
+- TTKB kılavuzunda zorunlu eğitim öğrencilerinin TÜBİTAK 2204-A öğrenci projesi başvurusunu danışmanın çevrim içi yapması ve o MEB yolunda etik kurul belgesi aranmaması belirtiliyor. TÜBİTAK 2027 Proje Rehberi ise insan deneyleri ve araştırma etiğine ilişkin ayrı koşullar koyuyor; bu nedenle MEB başvuru istisnası TÜBİTAK'ın proje özelindeki etik kararını tek başına çözmüyor.
+- TYBS'ye rapor dışında öğrenci/danışman ARBİS güncelliği, proje bilgileri, 150–250 kelimelik özet, en çok beş anahtar kelime, yapay zekâ kullanım beyanı, yüklemeler ve nihai “Onayla” adımı kalıyor. TYBS kılavuzu raporu 2–20 sayfalık PDF olarak tarif ediyor. Çağrı kapanışı 4 Ocak 2027 17.30.
+- Doğrulama: 2026–2027 resmî TÜBİTAK çağrı sayfası, 2026–2027 TYBS kılavuzu, 2027 Proje Rehberi ve TTKB 2025 başvuru kılavuzu canlı olarak kontrol edildi. MEB/TYBS hesaplarına girilmedi, başvuru durumu görüntülenmedi, hiçbir izin veya başvuru gönderilmedi. `git diff --check` geçti. Uygulama testi bu belge kontrolü için gerekli değil.
+- Kaynaklar: [TÜBİTAK çağrı sayfası](https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi), [2027 TYBS başvuru kılavuzu](https://tubitak.gov.tr/sites/default/files/2026-09/tybs_basvuru_kilavuzu_2026-2027.pdf), [2027 Proje Rehberi, §§3.2 ve 3.6.12 dahil](https://tubitak.gov.tr/sites/default/files/2026-10/2204A_proje_rehberi_2027.pdf), [TTKB MEB başvuru kılavuzu](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf).
+
+## 2026-12-23 — Katılımcısız teknik doğrulama ve rapor yönü
+
+- Kullanıcı, öğrencilere eğitim verip quiz/ön-son ölçümü yapma planının zaman nedeniyle bittiğini bildirdi. Ürün içi quiz kalabilir; öğrenci araştırma ölçümü veya öğrenme etkisi başvuru raporuna alınmayacak. Katılımcısız mühendislik tasarımı, danışmanla kesinleştirilecek güncel çalışma yönü oldu.
+- Araştırma sorusu taslağı, aynı `.bp` tasarımından çalışan tarayıcı benzetimi ile üretilen Verilog'un 1–32 bit aralığındaki seçilmiş kombinasyonel, sıralı ve hiyerarşik testlerde aynı sonuçları verip vermediğidir. Rapor iskeleti ve sınırlılıklar `research/tubitak/technical-validation-plan-2026-12-23.md` içinde.
+- `tests/vector-verilog-oracle.mjs` genişliği 1–32 aralığındaki her değere çıkardı. 32 genişlik × 48 deterministik vektör × 8 kapı = 12.288 kapı/vektör sonucu Icarus 13.0 ile eşleşti. Her genişlikte altı yazmaç durum noktası, toplam 192 genişlik/durum gözlemi geçti. Ek olarak 12 seeded 40-kapılı devrede 252 skaler karşılaştırma ve paralel yol/modül oracle'ları geçti.
+- Doğrulama `npm test` 32/32; `nix shell nixpkgs#iverilog -c npm run test:verilog`; `npm run build:css`; `nix shell nixpkgs#jekyll -c jekyll build` başarılı. `npm run test:e2e` Chromium `libglib-2.0.so.0` eksikliğinden dolayı tüm testleri başlatamadı. Nix Chromium alternatifi 166 MB indirme başlangıcında ilerleme göstermedi, deneme durduruldu. E2E geçer sayılmadı.
+- Ürün uygulama kodu değişmedi; doğrulama kümesi ve rapor planı güncellendi. `research/quality/benchmark-gates.md`, `research/tubitak/2027-2204-a.md`, yeni teknik doğrulama planı, `tests/vector-verilog-oracle.mjs`, `notes.md`, `backlog.md` ve bu günlük değişti. `git diff --check` çalıştırıldı; zorunlu E2E tamamlanamadığı için push yapılmadı.
+- Kanıt `Icarus` ile aynı test vektörlerinde davranış eşleşmesidir. Her olası devre, formal doğrulama, fiziksel FPGA timing/sentez, tüm tarayıcılar veya öğrenci öğrenmesi hakkında sonuç değildir.
+
+## 2026-12-23 — Full-adder teşhis demo önerisi
+
+- Başlangıçtaki algılama deneyi sağlıklı devre sınıfını dahil etmiyordu. Genişletilmiş [`research/examples/adder-pilot.mjs`](research/examples/adder-pilot.mjs) 5 kapıdaki 10 tek-gate substitution ve 8 girdiyi tarar, sağlıklı sınıfı da tanıya dahil eder.
+- Sonuç: `carry OR→XOR` eşdeğer; diğer 9 kusur ve sağlıklı devre dahil 10 ayırt edilebilir sınıf. En küçük sabit tanı vektörleri `001, 010, 011, 110` (4). Adaptif minimax derinliği 3. Örnek iz `p XOR→AND`: `010 → 00`, `001 → 10`, tanı `0:AND`.
+- Doğrulama: Node.js v24 ile script çalıştı ve sonuç assertion'ları geçti. Değişenler: `research/examples/adder-pilot.mjs`, `notes.md`, `backlog.md`, `backloglog.md`. Öneri olarak kaydedildi, ürün/araştırma kararı verilmedi. Commit yerel; push yapılmadı.
+
+## 2026-12-23 — Dört örnekli tek kapı teşhis doğrulaması
+
+- Kapsam: full-adder, 2/3 bit ripple adder ve 2 bit comparator; her örnekte sağlıklı devre ve tüm tek AND/OR/XOR tür değiştirmeleri, toplam 70 hipotez. Ölçümler `research/quality/diagnosis-results.json` ve CSV'ye yazıldı; ayrıntılı bulgular/varsayımlar `notes.md` içindedir. Rapor taslağı bağlantısı [`raports/tybs/rapor-taslagi.pdf`](raports/tybs/rapor-taslagi.pdf).
+- Replay testi her hipotezi adaptif stratejide yeniden yürütüp bitişte tam eşdeğerlik sınıfını doğrular; ≤4 sorgu koşulunu ve sınıf ağırlıklı ortalama/en kötü derinliklerin benchmark ile eşleşmesini denetler. Comparator'ın 16 girdisi bağımsız tamsayı eşitliğiyle kontrol edilir. Giriş/çıkış anahtar sırası ters çevrilmiş gözlemler de kapsanır; sıfır kalan hipotez çözülmüş değildir.
+- Sabit strateji en kötü/ortalama: FA 4/2.4, ripple-2 5/2.7895, ripple-3 5/2.75, comparator 4/3.1429. Adaptif: FA 4/2.4, ripple-2 3/2.5789, ripple-3 3/2.5714, comparator 3/2.8571. Eşdeğer sınıf sayıları 10/19/28/7; eşdeğer arıza ayrıntısı notes.md'dedir.
+- `createDiagnosisSession` tabloyu oturum başına bir kez kurar ve nesne anahtar sırasından bağımsız karşılaştırır. Desteklenmeyen modül blokları ve çıkışlara ulaşmayan bloklar reddedilir. `node --test tests/diagnosis.test.mjs`: 9/9 geçti; Icarus tanı oracle'ı 4.840 devre/girdi eşleşmesi verdi.
+- Doğrulama sınırı: bu, sentetik kombinasyonel ağlarda yazılım hipotezlerinin ve Verilog üretiminin ayrık vektörlerde eşleşmesidir; gerçek donanım, çoklu kusur, genel devre kapsamı veya pedagojik etki kanıtı değildir. Kullanıcı adaptif teşhis odağını onayladı ve teknik rapor taslağı teslim edildi; ekip incelemesi ile resmî başvuru/izin adımları açık.
+
+## 2026-12-23 — Atölye ve TYBS paketi
+
+- Atölyedeki Teşhis penceresi örnek devreyle veya uygun açık BP kopyasıyla çalışıyor. Önerilen giriş değiştirilebilir. Ölçümler ve eşdeğer olasılıklar gösteriliyor.
+- `raports/tybs/` içindeki PDF, DOCX, HTML, özet ve yükleme notu ile `research/quality/diagnosis*` ölçümleri birlikte incelendi. Aynı 175 kelimelik özet kullanıldı.
+- CSS, Jekyll, 41 birim testi, 65 Chromium testi, Icarus Verilog paketi ve 50/250/500 blok performans deneyi geçti. Teşhis için 70 olasılık ve 4.840 devre/giriş birleşimi kontrol edildi. Yöntem öğrenme etkisini ölçmüyor.
+- Öğrencilerin özgün katkısını ve sonuçları danışmanla doğrulama, beyan ve belge kontrolü ile TYBS gönderimi ekibe ait. Başvuru gönderilmedi.
+
+## 2026-12-23 — Bağımsız quiz kaldırıldı
+
+- Sayfa, menülerdeki bağlantılar, betikler, veri dosyası ve özel stiller kaldırıldı. Tanıtım sayfası deney sonuçlarına bağlandı. Ders içi alıştırmalar korundu.
+- Eski quiz testlerinin yerine sayfa ve iki betik için 404, menü bağlantıları ve Atölye gizliliği sınandı. CSS ve Jekyll derlemesi, 37 birim testi, 63 tarayıcı testi ve 50/250/500 blok denemeleri geçti. Verilog testleri artık kurulu Icarus aracını doğrudan kullanıyor. Tüm karşılaştırmalar geçti.

@@ -1,0 +1,5 @@
+exampleId,inputCount,faultCount,hypothesisCount,distinguishableFaultCount,worstCaseFixedGreedyQueries,meanFixedGreedyQueries,worstCaseAdaptiveQueries,meanAdaptiveQueries,fixedOptimalQueries,fixedAllInputQueries
+"full-adder",8,10,11,10,4,2.4,4,2.4,4,8
+"ripple-2",32,20,21,19,5,2.789473684210526,3,2.5789473684210527,"",32
+"ripple-3",128,30,31,28,5,2.75,3,2.5714285714285716,"",128
+"comparator-2",16,6,7,7,4,3.142857142857143,3,2.857142857142857,4,16

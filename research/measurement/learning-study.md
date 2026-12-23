@@ -58,6 +58,28 @@ Bu kararlar araştırma tasarımına yön verir; okul/MEB izni, danışman onay�
 
 Bu öneri araştırma planlaması içindir; yeterli örneklem, ölçüm geçerliği veya istatistiksel çıkarım garantisi vermez. Uygunluk/veri toplama protokolünü danışman ve okul yönetimi onaylamalıdır.
 
+### Eğitim oturumu taslağı
+
+**Durum:** 2026-12-15'te kullanıcıya sunulmak ve danışman/alan öğretmeniyle gözden geçirilmek üzere hazırlandı. Yaklaşık 65 dakika önerisi araştırma taslağıdır; TÜBİTAK'ın zorunlu tuttuğu bir ders süresi değildir. MEB/etik izin ve onamlar tamamlanmadan gönüllülere uygulanamaz.
+
+| Bölüm | Süre | Uygulama |
+|---|---:|---|
+| Açılış | 3 dk | Aynı kısa yönergeyi oku, gönüllülük/çekilme hakkını hatırlat ve kişisel ad yerine izinli çalışma kodunu kullan. |
+| Ön-test | 10 dk | Ayrı, geri bildirimsiz ölçüm formunu uygula. İpucu, cevap veya doğruluk geri bildirimi verme. |
+| 0 ve 1 sinyalleri | 5 dk | Tek bitlik giriş/çıkış üzerinden 0 ve 1'i gündelik bir düğme örneğiyle anlat. |
+| AND ve XOR | 6 dk | İki girişin dört durumunu kısa tabloyla göster. AND'in “ikisi de 1”, XOR'un “farklı” kuralını karşılaştır. |
+| Paralel yollar | 12 dk | A ve B'yi XOR ve AND kapılarına birlikte bağla. Öğrenciler `00`, `01`, `10`, `11` için `toplam` ve `taşıma` çıkışlarını önce tahmin etsin, sonra devreyi Atölye'de kursun ve mantıksal sinyal animasyonuyla kontrol etsin. Ana kazanım bu bölüm olsun. |
+| Bloktan Verilog'a | 6 dk | Kurulan iki yolu `assign toplam = A ^ B;` ve `assign tasima = A & B;` satırlarıyla eşleştir. Satır sırasının iki bağımsız donanım yolunu yazılım komutları gibi sıraya koymadığını açıkla. |
+| Saat ve yazmaç | 6 dk | Tek bitlik D→yazmaç→Q örneğinde D değişirken Q'nun tuttuğunu, yükselen clock kenarında güncellendiğini göster. Atölye'deki Oynat animasyonunun clock tiki olmadığını, Tek tik'in kenarı oluşturduğunu özellikle ayır. Bu bölüm ikincil kazanımı tanıtır. |
+| Son-test | 10 dk | Ön-testten farklı, eşlenmiş formu kullan. Doğru yanıtları ve açıklamaları ancak tüm ölçüm tamamlandıktan sonra paylaş. |
+| Kısa deneyim formu | 5 dk | Kullanımın anlaşılır olup olmadığını sor. Bu cevapları öğrenme puanına katma. |
+
+**Karşılaştırmalı düzen seçilirse:** Yaklaşık 20 gönüllü, izin ve onam sonrasında yaklaşık 10'ar kişilik iki koşula rastgele ayrılabilir. Ludus koşulu yukarıdaki akışı Atölye'de yapar. Karşılaştırma koşulu aynı açıklamaları, aynı örnekleri, aynı süreyi ve aynı yönergeyi basılı devre/çalışma kâğıdıyla izler. Aynı uygulayıcı ve mümkün olduğunca aynı ortam kullanılmalı. Koşulları farklı günlere tek tek atamak gün etkisini yöntemle karıştırabilir; mümkünse iki koşul aynı gün paralel yürütülmeli veya iki güne dengeli dağıtılmalıdır. Son-testler bittikten sonra karşılaştırma grubuna da Atölye'yi deneme fırsatı verilebilir. Bu büyüklükte iki grup yalnız pilot karşılaştırma sağlar, güçlü veya genellenebilir etki kanıtı sayılmaz.
+
+**Yedek düzen:** İki koşul izin, katılımcı sayısı veya okul düzeni bakımından mümkün olmazsa aynı grupta ön-test → Ludus oturumu → son-test yapılabilir. Bu durumda puan değişimi betimlenir; artışın tek başına Ludus'tan kaynaklandığı iddia edilmez.
+
+**Ölçme aracı uyarısı:** Sitedeki mevcut `/quiz/` yanıt bitince açıklamalı geri bildirim verdiği için araştırma ön/son testi olarak kullanılmamalı. Ayrı kâğıt formu veya cevapları son-test bitene kadar göstermeyen araştırma kopyası gerekir. Mevcut A/B taslakları geçerliği ve formlar arası eşdeğerliği kanıtlanmış değildir; öğretmen incelemesi gerekir. Sekiz soruluk kısa ikincil alt ölçekler keşfedici yorumlanmalı.
+
 ## Başvuruda veri toplama dosyaları
 
 2025 TTKB kılavuzunun zorunlu eğitim öğrencileri/2204-A yolu için listelediği dosyalar: Araştırma/Proje Bilgileri; danışmanın imzaladığı MEB izin taahhütnamesi; Ayrıntılı Bilgilendirme ve Gönüllü Katılım Formu; gerçek veri toplama aracı (ön/son test ve protokol); öğrenci katılımcı varsa Veli Onam Formu. Yeniden kullanılan ölçeğin kullanım izni/kaynak durumu da açıklanmalıdır. Kılavuz, bu başvuru yolunda MEB başvurusu eki olarak etik kurul onay belgesi istenmediğini açıkça belirtiyor ([TTKB Kılavuzu, §2.4, s. 6 ve SSS 7, s. 22](https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_07/19211911_arastirmauygulamaizinleribasvuruvedegerlendirmekilavuzu.pdf)).
