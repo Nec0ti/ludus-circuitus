@@ -4,6 +4,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
+- [x] 2026-12-24 — Ekip görevleri ve Kasım–Aralık 2026 araç kullanım dönemi rapor ve teslim paketinde güncellendi.
 - [x] 2026-12-24 — [Ludus Circuitus raporu](raports/tybs/rapor-taslagi.pdf), [jüri provası](raports/ludus-prova.pdf) ve [64 sınıfın ölçüm izleri](research/quality/siniflar.csv) hazır. Öğrencilerin bağımsız deneyi ve TYBS gönderimi açık.
 - [x] 2026-12-23 — Bağımsız quiz kaldırıldı. Ders içi alıştırmalar ve Atölye gizlilik denetimleri korundu.
 

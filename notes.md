@@ -420,3 +420,5 @@ Beş kapılı full-adder'da her kapıyı diğer iki AND/OR/XOR türüyle değiş
 ## 24 Aralık 2026 — Başvuru kimliği ve rapor
 
 Necati, projenin adının Ludus Circuitus, seçilen tematik alanın Oyun ve Oyunlaştırma olduğunu ve raporla iş-zaman çizelgesini incelediğini bildirdi. Ana alan Yazılım. Beyanda resmî şablon örneğindeki gibi ay ve yıl kullanılıyor. Öğrencilerin deneyleri ayrıca tekrarladığı varsayılmadı. Jüri provası başvuru raporundan ayrıldı.
+
+24 Aralık 2026 tarihli kullanıcı açıklamasına göre ekipte bir öğrenci yapay zekâ destekli yazılım geliştirmeyi, diğeri araştırma ve rapor yazımını üstlendi. Araç kullanım dönemi Kasım–Aralık 2026. İsimli kopya yalnızca yerelde tutulur.

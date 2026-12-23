@@ -1140,3 +1140,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - Resmî 2204-A şablonuyla PDF, DOCX, HTML ve 177 kelimelik özet yenilendi. Tema Oyun ve Oyunlaştırma. İç yükleme notu kaldırıldı. Yedi kaynak, ayrı jüri provası ve gerçek katkı beyanı korundu.
 - Deney arşivinden çalıştırılan dokuz test, tam arama, Icarus karşılaştırması ve ayrı Python denklemleri başarılı oldu. 4.840 çıkış vektörü eşleşti. 64 sınıfın yeniden üretilen ölçüm izleri CSV ile aynı. PDF altı sayfa, Times New Roman gömülü. Teslim dosyalarında ad, tema ve özet denetlendi.
 - TYBS kaydı değiştirilmedi. Ekip üyelerinin kendi katkıları ve doğrulama adımları kendilerince beyan edilmelidir.
+
+## 2026-12-24 — Görev dağılımı ve kullanım dönemi
+
+Raporun PDF, DOCX ve HTML sürümleri ile yerel ZIP güncellendi. Araç katkıları ve ekip sorumlulukları ayrı belirtildi. İsimli sürüm depo dışında hazırlandı. İki PDF altı sayfa, özet değişmedi, ilk sayfa dışındaki sayfaların görüntüleri aynı. TYBS gönderimi yapılmadı.
