@@ -1,20 +1,221 @@
-import { evaluate } from './engine.mjs';
-import { DIAGNOSIS_EXAMPLES, createFaultCases, diagnose } from './diagnosis.mjs';
-const $ = (s) => document.querySelector(s);
-const dialog=$('#fault-dialog'), source=$('#fault-source'), example=$('#fault-example'), start=$('#start-diagnosis'), take=$('#take-probe');
-let healthy, faulty, cases=[], observations=[], hidden=null, current=null;
-const clone=(v)=>structuredClone(v);
-const escape=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-for(const item of DIAGNOSIS_EXAMPLES){const o=document.createElement('option');o.value=item.id;o.textContent=item.title;example.append(o)}
-$('#open-diagnosis').addEventListener('click',()=>dialog.showModal());
-$('#close-diagnosis').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-source.addEventListener('change',()=>{example.disabled=source.value==='current'});
-function bpForStart(){if(source.value==='current'){if(!window.getActiveBlueprintForDiagnosis)throw Error('Açık blueprint alınamadı.');return window.getActiveBlueprintForDiagnosis()}return clone(DIAGNOSIS_EXAMPLES.find(x=>x.id===example.value).blueprint)}
-function renderInputs(inputs){const wrap=$('#fault-inputs');wrap.replaceChildren();for(const [name,value] of Object.entries(inputs||{})){const label=document.createElement('label');label.className='fault-bit';label.textContent=name;const select=document.createElement('select');select.className='select select-bordered';const values=String(value).length>1?Array.from({length:2**String(value).length},(_,i)=>i.toString(2).padStart(String(value).length,'0')):['0','1'];for(const v of values){const op=document.createElement('option');op.value=v;op.textContent=v;select.append(op)}select.dataset.signal=name;label.append(select);wrap.append(label)}}
-function redraw(){const result=diagnose(healthy,cases,observations.map(o=>({inputs:o.inputs,expected:o.observed})));$('#fault-count').textContent=`${result.remainingCaseIds.length} olasılık kaldı`;$('#fault-instructions').textContent=result.nextInput?'Önerilen girişleri uygula ya da değerleri değiştirip ölç.':'Ölçümler tamamlandı. Kalan olasılıkları incele.';if(result.nextInput)renderInputs(result.nextInput);else $('#fault-inputs').replaceChildren();take.disabled=!result.nextInput;
- const names=new Map(healthy.nodes.map(n=>[n.id,n.name||n.id]));$('#fault-candidates').innerHTML=result.groups.map(g=>g.candidates.map(c=>`<div class="fault-candidate"><span>${escape(names.get(c.nodeId)||'Sağlam devre')} <small>${c.originalType} → ${c.replacementType}</small></span>${g.indistinguishable?'<span class="badge badge-warning">eşdeğer</span>':''}</div>`).join('')).join('')||'Uyan hata kalmadı.';
- $('#fault-observations').innerHTML=observations.map((o,i)=>`<div class="fault-observation"><span>${i+1}. ölçüm · giriş ${escape(JSON.stringify(o.inputs))}<br>beklenen ${escape(JSON.stringify(o.expected))} · gözlenen ${escape(JSON.stringify(o.observed))}<br><small>${(result.observations[i]?.eliminatedCaseIds||[]).map(id=>{const c=cases.find(item=>item.id===id);return c?.nodeId?`${names.get(c.nodeId)||c.nodeId}: ${c.originalType}→${c.replacementType}`:'sağlam devre'}).map(escape).join(' · ')||'Olasılık elenmedi'}</small></span></div>`).join('');
- const solved=result.solved || !result.nextInput;const panel=$('#fault-result');panel.hidden=!solved;if(solved){const c=result.groups[0]?.candidates[0];panel.innerHTML=`<h4>${c?.nodeId?`${escape(names.get(c.nodeId)||c.nodeId)} bloğunda ${escape(c.originalType)} → ${escape(c.replacementType)}`:(result.groups[0]?.indistinguishable?'Eşdeğer hatalar kaldı':'Devre sağlam görünüyor')}</h4><p>${result.groups[0].indistinguishable?'Bu hata başka kapı değişimleriyle ölçümler kapsamında eşdeğer.':'Ölçümler bu tek olasılıkla uyuşuyor.'}</p><p>Kapı değişimi, girişlerin mantıksal birleşimini değiştirir. Her ölçümde beklenen çıkışla gözlenen çıkışı karşılaştırarak diğer olasılıkları eledin.</p>`}}
-start.addEventListener('click',()=>{try{healthy=bpForStart();cases=createFaultCases(healthy);if(!cases.length)throw Error('Bu BP içinde desteklenen değiştirilebilir kapı bulunamadı.');faulty=clone(healthy);hidden=cases[Math.floor(Math.random()*cases.length)];const gate=faulty.nodes.find(n=>n.id===hidden.nodeId);gate.type=hidden.replacementType;observations=[];current=healthy;$('#fault-result').hidden=true;redraw()}catch(err){$('#fault-instructions').textContent=err.message;}});
-take.addEventListener('click',()=>{const inputs=Object.fromEntries([...$('#fault-inputs').querySelectorAll('select')].map(s=>[s.dataset.signal,Number(s.value)]));const expected=evaluate(healthy,inputs).outputs, observed=evaluate(faulty,inputs).outputs;observations.push({inputs,expected,observed});redraw()});
+import { evaluate } from "./engine.mjs";
+import {
+  DIAGNOSIS_EXAMPLES,
+  createDiagnosisSession,
+  createFaultCases,
+} from "./diagnosis.mjs";
+
+const $ = (selector) => document.querySelector(selector);
+const dialog = $("#fault-dialog");
+const source = $("#fault-source");
+const example = $("#fault-example");
+const takeProbe = $("#take-probe");
+let healthy = null;
+let faulty = null;
+let cases = [];
+let observations = [];
+let session = null;
+
+const clone = (value) => structuredClone(value);
+const escapeHtml = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[character],
+  );
+
+for (const item of DIAGNOSIS_EXAMPLES) {
+  const option = document.createElement("option");
+  option.value = item.id;
+  option.textContent = item.title;
+  example.append(option);
+}
+
+$("#open-diagnosis").addEventListener("click", () => dialog.showModal());
+$("#close-diagnosis").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
+source.addEventListener("change", () => {
+  example.disabled = source.value === "current";
+});
+
+function getBlueprint() {
+  if (source.value === "current") {
+    if (!window.getActiveBlueprintForDiagnosis)
+      throw new Error("Açık BP dosyası alınamadı.");
+    return window.getActiveBlueprintForDiagnosis();
+  }
+  return clone(
+    DIAGNOSIS_EXAMPLES.find((item) => item.id === example.value).blueprint,
+  );
+}
+
+function renderInputs(inputs) {
+  const container = $("#fault-inputs");
+  container.replaceChildren();
+  for (const [name, value] of Object.entries(inputs ?? {})) {
+    const label = document.createElement("label");
+    label.className = "fault-bit";
+    label.append(document.createTextNode(name));
+    const select = document.createElement("select");
+    select.className = "select select-bordered";
+    select.dataset.signal = name;
+    const width = String(value).length;
+    const choices =
+      width > 1
+        ? Array.from({ length: 2 ** width }, (_, index) =>
+            index.toString(2).padStart(width, "0"),
+          )
+        : ["0", "1"];
+    for (const choice of choices) {
+      const option = document.createElement("option");
+      option.value = choice;
+      option.textContent = choice;
+      select.append(option);
+    }
+    label.append(select);
+    container.append(label);
+  }
+}
+
+function showError(message) {
+  $("#fault-result").hidden = true;
+  $("#fault-instructions").textContent = message;
+  $("#fault-instructions").classList.add("fault-error");
+}
+
+function redraw() {
+  const result = session.diagnose(
+    observations.map((item) => ({
+      inputs: item.inputs,
+      observed: item.observed,
+    })),
+  );
+  const names = new Map(
+    healthy.nodes.map((node) => [node.id, node.name || node.id]),
+  );
+  $("#fault-count").textContent =
+    `${result.remainingCaseIds.length} olasılık kaldı`;
+  $("#fault-instructions").classList.remove("fault-error");
+  $("#fault-instructions").textContent = result.nextInput
+    ? "Önerilen girişlerle ölç veya değerleri değiştirip sonucu gözle."
+    : "Yeni ölçüm gerekmiyor. Kalan olasılıkları incele.";
+  if (result.nextInput) renderInputs(result.nextInput);
+  else $("#fault-inputs").replaceChildren();
+  takeProbe.disabled = !result.nextInput;
+
+  $("#fault-candidates").innerHTML =
+    result.groups
+      .map((group) =>
+        [
+          ...(group.includesHealthy ? [{ healthy: true }] : []),
+          ...group.candidates,
+        ]
+          .map((candidate) => {
+            const name = candidate.healthy
+              ? "Sağlam devre"
+              : escapeHtml(names.get(candidate.nodeId) || candidate.nodeId);
+            const change = candidate.healthy
+              ? "Değişiklik yok"
+              : candidate.nodeId
+                ? `${escapeHtml(candidate.originalType)} → ${escapeHtml(candidate.replacementType)}`
+                : "Değişiklik yok";
+            return `<div class="fault-candidate"><span>${name}<small>${change}</small></span>${group.indistinguishable ? '<span class="badge badge-warning">eşdeğer</span>' : ""}</div>`;
+          })
+          .join(""),
+      )
+      .join("") ||
+    '<p class="fault-empty">Bu ölçümlerle uyuşan olasılık kalmadı. Girişi değiştirip yeniden ölç.</p>';
+
+  $("#fault-observations").innerHTML = observations
+    .map(
+      (item, index) => `
+    <article class="fault-observation">
+      <strong>Ölçüm ${index + 1}</strong>
+      <span>Giriş <code>${escapeHtml(JSON.stringify(item.inputs))}</code></span>
+      <span>Beklenen <code>${escapeHtml(JSON.stringify(item.expected))}</code></span>
+      <span>Gözlenen <code>${escapeHtml(JSON.stringify(item.observed))}</code></span>
+    </article>`,
+    )
+    .join("");
+
+  const resultPanel = $("#fault-result");
+  const solved = result.solved || !result.nextInput;
+  resultPanel.hidden = !solved;
+  if (!solved) return;
+  const candidate = result.groups[0]?.candidates[0];
+  const title = candidate?.nodeId
+    ? `${escapeHtml(names.get(candidate.nodeId) || candidate.nodeId)} bloğunda ${escapeHtml(candidate.originalType)} → ${escapeHtml(candidate.replacementType)}`
+    : "Devre sağlam görünüyor";
+  resultPanel.innerHTML = `<h4>${title}</h4><p>${
+    result.groups[0]?.indistinguishable
+      ? "Bu hata, eşdeğer kapı değişimleriyle ölçümler kapsamında ayırt edilemiyor."
+      : "Ölçümler bu olasılıkla uyuşuyor."
+  }</p><p>Sağlam çıkışla gözlenen çıkış karşılaştırılarak uymayan seçenekler elendi.</p>`;
+}
+
+$("#start-diagnosis").addEventListener("click", () => {
+  try {
+    healthy = getBlueprint();
+    cases = createFaultCases(healthy);
+    if (!cases.length)
+      throw new Error(
+        "Bu BP içinde sınanabilecek kapı yok. AND, OR, XOR veya NOT bloğu içeren bir devre seç.",
+      );
+    session = createDiagnosisSession(healthy, cases);
+    faulty = clone(healthy);
+    const hidden = cases[Math.floor(Math.random() * cases.length)];
+    if (hidden.nodeId) {
+      const gate = faulty.nodes.find((node) => node.id === hidden.nodeId);
+      gate.type = hidden.replacementType;
+    }
+    observations = [];
+    $("#fault-result").hidden = true;
+    $("#fault-observations").replaceChildren();
+    redraw();
+  } catch (error) {
+    showError(error.message || "Teşhis başlatılamadı.");
+  }
+});
+
+takeProbe.addEventListener("click", () => {
+  try {
+    const inputs = Object.fromEntries(
+      [...$("#fault-inputs").querySelectorAll("select")].map((select) => [
+        select.dataset.signal,
+        Number(select.value),
+      ]),
+    );
+    const expected = evaluate(healthy, inputs).outputs;
+    const observed = evaluate(faulty, inputs).outputs;
+    observations.push({ inputs, expected, observed });
+    redraw();
+  } catch (error) {
+    showError(error.message || "Bu girişlerle devre ölçülemedi.");
+  }
+});
+
+$("#reset-diagnosis").addEventListener("click", () => {
+  healthy = null;
+  faulty = null;
+  cases = [];
+  observations = [];
+  session = null;
+  $("#fault-count").textContent = "Başlatılmadı";
+  $("#fault-inputs").replaceChildren();
+  $("#fault-observations").replaceChildren();
+  $("#fault-candidates").textContent =
+    "Ölçüm yaptıkça olasılıklar burada daralır.";
+  $("#fault-instructions").classList.remove("fault-error");
+  $("#fault-instructions").textContent =
+    "Bir örnek seçip gizli hatayı yerleştir. Önerilen girişleri değiştirerek de ölçebilirsin.";
+  $("#fault-result").hidden = true;
+  takeProbe.disabled = true;
+});
