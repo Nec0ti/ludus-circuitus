@@ -1,0 +1,10 @@
+TYBS yükleme öncesi takım notu
+
+1. Öğrenci ve danışman adlarını, okul bilgilerini ve her kişinin yaptığı işi doğrulayın. Bu taslakta kişi/katkı uydurulmamıştır.
+2. Resmî rapor şablonundaki proje ana alanı ve tematik alanı doldurun. Başlık 15 kelime sınırını, özet 150–250 kelime ve en fazla beş anahtar kelime koşulunu kontrol edin. rapor-taslagi.pdf 5 sayfadır.
+3. ÜYZ beyanındaki araç, sürüm, tarih, kullanım amacı/kapsamı ve insan doğrulamasını ekiple teyit edin. Güncel TYBS ekranında ayrı Yapay Zekâ Kullanım Beyanı alanı varsa metni oraya da doğru biçimde girin.
+4. Rapor DOCX ve PDF sürümünü güncel resmi şablonla satır satır karşılaştırın. Portalın resmi şablonu/biçimi geçerlidir.
+5. Testi raporlanan kod sürümünde yeniden çalıştırın, commit/hash ve Node.js sürümünü belgeleyin. Bağımsız test yapılmadıysa yapılmış gibi yazmayın.
+6. Başvuru gönderilmeden önce danışman ve öğrenciler tüm iddiaları, atıfları ve katkı beyanını gözden geçirsin.
+
+Rapor ekindeki iç inceleme listesi bu dosyada tutulmalıdır; son PDF/DOCX içinde bırakılmamalıdır.
