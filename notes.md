@@ -4,6 +4,10 @@ Bu dosya proje hakkında paylaşılan bilgilerin düzenlendiği çalışma belle
 
 > Güncel kararlar dosyanın başındaki son tarihli proje yönünde yer alır. Aşağıdaki tarihli notlar, yazıldıkları gündeki karar ve uygulama durumunun tarihçesidir; sonraki kayıtlar önceki teknik kapsamı değiştirebilir.
 
+## 23 Aralık 2026 — Araştırma odağı
+
+Necati bağımsız quiz sayfasını kaldırma kararı aldı. Ders içi alıştırmalar kaldı. Güncel başvuru dört devrede sabit ve uyarlanabilir ölçüm sırasını karşılaştırıyor. Önceki katılımcı çalışması planları tarihsel kayıttır.
+
 ## Proje fikri
 
 **Çalışma tanımı:** Ludus Circuitus, Verilog öğrenmeye görsel bloklarla başlanan; kullanıcının oluşturduğu blueprint'i gerçek Verilog kodu ve devre davranışıyla yan yana gösteren açık kaynaklı bir eğitim projesidir. Unreal Engine Blueprint fikri, çok modüllü proje kurma deneyimine ilham veriyor.

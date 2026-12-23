@@ -4,7 +4,7 @@ Bu dosya güncel iş panosudur. Yalnızca açık kararları ve son doğrulama du
 
 ## Açık işler
 
-- [~] 2026-12-23 — Standalone quiz sayfası/asset/nav kaldırımı UI worktree’sinde sürüyor. Bu worktree’de quiz özgü testler kaldırıldı; Atölye gizlilik/diagnosis regresyonları ve yokluk kontrolü eklendi; README/kalıcı kapsam metni güncellendi. Birleşik E2E doğrulaması bekliyor; ders içi alıştırmalar korunacak.
+- [x] 2026-12-23 — Bağımsız quiz kaldırıldı. Ders içi alıştırmalar ve Atölye gizlilik denetimleri korundu.
 
 - [x] 23 Aralık 2026 — Uyarlanabilir teşhis ve [karşılaştırmalı deney](research/quality/diagnosis.md) tamamlandı. [TYBS rapor taslağı](raports/tybs/rapor-taslagi.pdf) ekip incelemesini bekliyor.
 

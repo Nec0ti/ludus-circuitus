@@ -1130,8 +1130,7 @@ Her görevden sonra tarihli bir kayıt ekle. Nelerin değiştiğini, hangi kontr
 - CSS, Jekyll, 41 birim testi, 65 Chromium testi, Icarus Verilog paketi ve 50/250/500 blok performans deneyi geçti. Teşhis için 70 olasılık ve 4.840 devre/giriş birleşimi kontrol edildi. Yöntem öğrenme etkisini ölçmüyor.
 - Öğrencilerin özgün katkısını ve sonuçları danışmanla doğrulama, beyan ve belge kontrolü ile TYBS gönderimi ekibe ait. Başvuru gönderilmedi.
 
+## 2026-12-23 — Bağımsız quiz kaldırıldı
 
-## 2026-12-23 — Standalone quiz sayfasını emekliye ayırma
-
-- Kapsam: quiz sayfasına özgü birim ve E2E testlerini kaldır; Atölye gizlilik akışındaki yerel blueprint depolama, teşhis akışı, EventSource/WebSocket engelleri ve ağ istekleri kontrollerini koru. Yokluk regresyonu `/quiz/`, quiz JS/data varlıklarının 404 olmasını ve navigasyonda bağlantı kalmamasını sınar. README ve kalıcı ölçüm kuralı güncellendi; ders içi alıştırmalar kapsam dışında ve korunur.
-- UI sayfa, script, stil ve gezinme kaldırımı `/root/uifinish` tarafından ayrı yürütülüyor. Bu commit yalnız test ve proje kayıtlarını içerir; entegre test sonucu ana worktree birleşik E2E çalıştırmasından sonra kaydedilecek.
+- Sayfa, menülerdeki bağlantılar, betikler, veri dosyası ve özel stiller kaldırıldı. Tanıtım sayfası deney sonuçlarına bağlandı. Ders içi alıştırmalar korundu.
+- Eski quiz testlerinin yerine sayfa ve iki betik için 404, menü bağlantıları ve Atölye gizliliği sınandı. CSS ve Jekyll derlemesi, 37 birim testi, 63 tarayıcı testi ve 50/250/500 blok denemeleri geçti. Verilog testleri artık kurulu Icarus aracını doğrudan kullanıyor. Tüm karşılaştırmalar geçti.
