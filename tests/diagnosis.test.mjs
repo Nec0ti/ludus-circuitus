@@ -94,41 +94,130 @@ test("adder examples match independent integer addition on every input vector", 
   }
 });
 
-test("comparator has seven distinct classes and each diagnosis strategy replays each class", () => {
-  const bp = DIAGNOSIS_EXAMPLES.find((e) => e.id === "comparator-2").blueprint;
-  const cases = createFaultCases(bp);
-  const measurement = measureDiagnosis(bp);
-  assert.equal(measurement.distinguishableFaultCount, 7);
-  assert.equal(measurement.indistinguishableGroups.length, 0);
-  const session = createDiagnosisSession(bp, cases);
-  for (const target of cases) {
-    const result = session.diagnose([]);
-    let observations = [];
-    while (!result.solved && result.nextInput) {
-      const observed = evaluate(
-        target.nodeId
-          ? {
-              ...bp,
-              nodes: bp.nodes.map((n) =>
-                n.id === target.nodeId
-                  ? { ...n, type: target.replacementType }
-                  : n,
-              ),
-            }
-          : bp,
-        result.nextInput,
-      ).outputs;
-      observations.push({ inputs: result.nextInput, observed });
-      const next = session.diagnose(observations);
-      assert.ok(next.remainingCaseIds.includes(target.id));
-      if (next.solved) break;
-      assert.ok(next.nextInput);
-      Object.assign(result, next);
+test("all example classes replay to their exact groups in at most four adaptive measures", () => {
+  for (const { id, blueprint: bp } of DIAGNOSIS_EXAMPLES) {
+    const cases = createFaultCases(bp);
+    const measurement = measureDiagnosis(bp);
+    const session = createDiagnosisSession(bp, cases);
+    const classDepths = new Map();
+    const classSignatures = new Map();
+    for (const c of cases) {
+      const changed = c.nodeId
+        ? {
+            ...bp,
+            nodes: bp.nodes.map((n) =>
+              n.id === c.nodeId ? { ...n, type: c.replacementType } : n,
+            ),
+          }
+        : bp;
+      const signature = session.inputs
+        .map((input) => JSON.stringify(evaluate(changed, input).outputs))
+        .join("|");
+      if (!classSignatures.has(signature)) classSignatures.set(signature, []);
+      classSignatures.get(signature).push(c.id);
     }
+    for (const target of cases) {
+      const targetBp = target.nodeId
+        ? {
+            ...bp,
+            nodes: bp.nodes.map((n) =>
+              n.id === target.nodeId
+                ? { ...n, type: target.replacementType }
+                : n,
+            ),
+          }
+        : bp;
+      const expectedClass = classSignatures.get(
+        session.inputs
+          .map((input) => JSON.stringify(evaluate(targetBp, input).outputs))
+          .join("|"),
+      );
+      let observations = [];
+      let result = session.diagnose(observations);
+      let measures = 0;
+      while (!result.solved && result.nextInput) {
+        const observed = evaluate(targetBp, result.nextInput).outputs;
+        observations.push({
+          inputs: Object.fromEntries(
+            Object.entries(result.nextInput).reverse(),
+          ),
+          observed: Object.fromEntries(Object.entries(observed).reverse()),
+        });
+        result = session.diagnose(observations);
+        measures++;
+        assert.ok(
+          result.remainingCaseIds.includes(target.id),
+          `${id}/${target.id}`,
+        );
+        assert.ok(measures <= 4, `${id}/${target.id} exceeded four measures`);
+      }
+      assert.equal(result.solved, true, `${id}/${target.id}`);
+      assert.deepEqual(
+        [...result.remainingCaseIds].sort(),
+        [...expectedClass].sort(),
+        `${id}/${target.id} exact class`,
+      );
+      const classKey = [...expectedClass].sort().join("|");
+      if (!classDepths.has(classKey)) classDepths.set(classKey, measures);
+    }
+    assert.equal(
+      Math.max(...classDepths.values()),
+      measurement.worstCaseAdaptiveQueries,
+      `${id} worst depth`,
+    );
     assert.ok(
-      session.diagnose(observations).remainingCaseIds.includes(target.id),
+      Math.abs(
+        [...classDepths.values()].reduce((sum, depth) => sum + depth, 0) /
+          classDepths.size -
+          measurement.meanAdaptiveQueries,
+      ) < 1e-12,
+      `${id} class-weighted mean`,
     );
   }
+});
+
+test("arithmetic examples and comparator match independent models on every input", () => {
+  const bp = DIAGNOSIS_EXAMPLES.find((e) => e.id === "comparator-2").blueprint;
+  assert.equal(measureDiagnosis(bp).distinguishableFaultCount, 7);
+  for (const input of enumerateInputs(bp)) {
+    const a = input.a0 + 2 * input.a1;
+    const b = input.b0 + 2 * input.b1;
+    assert.equal(
+      evaluate(bp, input).outputs.equal,
+      Number(a === b),
+      JSON.stringify(input),
+    );
+  }
+  for (const example of DIAGNOSIS_EXAMPLES.filter(
+    (e) => e.id.startsWith("ripple-") || e.id === "full-adder",
+  )) {
+    const bits =
+      example.id === "full-adder" ? 1 : Number(example.id.split("-")[1]);
+    for (const inputs of enumerateInputs(example.blueprint)) {
+      const a = Array.from(
+        { length: bits },
+        (_, i) => inputs[`a${i}`] ?? inputs.a,
+      ).reduce((v, b, i) => v + (b << i), 0);
+      const b = Array.from(
+        { length: bits },
+        (_, i) => inputs[`b${i}`] ?? inputs.b,
+      ).reduce((v, b, i) => v + (b << i), 0);
+      const expected = a + b + inputs.cin;
+      const actual = evaluate(example.blueprint, inputs).outputs;
+      for (let i = 0; i < bits; i++)
+        assert.equal(actual[`sum${i}`] ?? actual.sum, (expected >> i) & 1);
+      assert.equal(actual.carry, (expected >> bits) & 1);
+    }
+  }
+});
+
+test("empty remaining hypothesis set is not solved", () => {
+  const bp = DIAGNOSIS_EXAMPLES[0].blueprint;
+  const result = createDiagnosisSession(bp).diagnose([
+    { inputs: { a: 0, b: 0, cin: 0 }, observed: { sum: 1, carry: 1 } },
+  ]);
+  assert.deepEqual(result.remainingCaseIds, []);
+  assert.equal(result.solved, false);
 });
 
 test("diagnosis rejects disconnected and module blocks before enumeration", () => {
