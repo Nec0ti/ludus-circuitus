@@ -1,10 +1,9 @@
-TYBS yükleme öncesi takım notu
+TYBS yükleme öncesi ekip kontrol notu
 
-1. Öğrenci ve danışman adlarını, okul bilgilerini ve her kişinin yaptığı işi doğrulayın. Bu taslakta kişi/katkı uydurulmamıştır.
-2. Resmî rapor şablonundaki proje ana alanı ve tematik alanı doldurun. Başlık 15 kelime sınırını, özet 150–250 kelime ve en fazla beş anahtar kelime koşulunu kontrol edin. rapor-taslagi.pdf 5 sayfadır.
-3. ÜYZ beyanındaki araç, sürüm, tarih, kullanım amacı/kapsamı ve insan doğrulamasını ekiple teyit edin. Güncel TYBS ekranında ayrı Yapay Zekâ Kullanım Beyanı alanı varsa metni oraya da doğru biçimde girin.
-4. Rapor DOCX ve PDF sürümünü güncel resmi şablonla satır satır karşılaştırın. Portalın resmi şablonu/biçimi geçerlidir.
-5. Testi raporlanan kod sürümünde yeniden çalıştırın, commit/hash ve Node.js sürümünü belgeleyin. Bağımsız test yapılmadıysa yapılmış gibi yazmayın.
-6. Başvuru gönderilmeden önce danışman ve öğrenciler tüm iddiaları, atıfları ve katkı beyanını gözden geçirsin.
-
-Rapor ekindeki iç inceleme listesi bu dosyada tutulmalıdır; son PDF/DOCX içinde bırakılmamalıdır.
+- Resmî şablondaki ana alan “Yazılım” olarak yazıldı. Tematik alan “Algoritma Tasarımı ve Uygulamaları” öneri olarak raporda işaretlidir; ekip ve danışman güncel TYBS seçeneklerinden doğrulayıp gerekirse değiştirmelidir.
+- Başlık 10 kelimedir. Özet 150–250 kelime hedefiyle yazılmış, beş anahtar kelime kullanılmıştır. TYBS’nin güncel sayaçları son kontroldür.
+- Rapor şablonunun bölüm sırası izlendi. Resmî rehberin yazılım ve örnek proje raporu bölümleri gözden geçirildi. Örnekler biçimi anlamaya yarar; proje özgünlüğünün kanıtı olarak kullanılmadı.
+- Dört devreli karşılaştırma greedy sabit test seçimi ile uyarlamalı karar ağacını karşılaştırır. Ayrı `research/examples/adder-pilot.mjs` deneyi, tam aramalı sabit optimumu (4) ve uyarlamalı optimum derinliği (3) verir. İki deneyin sonuçları farklı algoritma/hedeflere aittir; raporda ayrı anlatılmıştır.
+- Yeniden üretim ve doğrulama için `tests/diagnosis-benchmark.mjs`, `tests/diagnosis-oracle.mjs` ve `research/examples/adder-pilot.mjs` incelensin. Node.js v24.21.0 ile, Icarus Verilog oracle 4.840 devre/giriş durumunu doğruladı. Ekip yüklemeden önce ilgili dosyaları ve rapordaki sayıları yeniden çalıştırıp kendi sonuçlarıyla eşleştirmelidir.
+- Üretken yapay zekâ (OpenAI Codex; GPT-6 Luna ve GPT-6.3 Astra, 23 Aralık 2026) raporun araştırma sorusunu netleştirme, kaynak taramasına destek, kod/yöntem açıklama, analiz karşılaştırması ve metin taslağı aşamalarında yoğun biçimde kullanıldı. Bu raporun önemli bölümleri Codex tarafından yazıldı. Öğrenci katkısı uydurulmadı. Her öğrenci/danışman kendi yaptığı işi, yapay zekâ aracının sürüm/tarih/kapsam ayrıntılarını ve insan doğrulamasını bağımsız teyit edip güncel TÜBİTAK beyan alanına uygunlaştırmalıdır.
+- İsim, okul, katılımcı ve veri uydurulmadı. Öğrenci katılımcı deneyi veya öğrenme kazanımı ölçümü yapılmadı. Rapor başvuruya yüklenmeden önce öğrenci ve danışman tüm teknik iddiaları, kaynakçayı ve katkı beyanını gözden geçirmelidir.
